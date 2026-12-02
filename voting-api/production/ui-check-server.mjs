@@ -8,7 +8,21 @@ import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import worker from './worker.mjs';
 const RealDate = Date;
+const storageNamespace = `mta-exit:qa:${crypto.randomUUID()}`;
 let clock = '2027-01-02T12:00:00Z';
+let configText;
+let configStartedAt;
+async function readClock() {
+ const text = await readFile('/tmp/mta-ui-clock.json', 'utf8');
+ const state = JSON.parse(text);
+ if (text !== configText) {
+  configText = text;
+  configStartedAt = RealDate.now();
+ }
+ const elapsed = state.running ? RealDate.now() - configStartedAt : 0;
+ clock = new RealDate(RealDate.parse(state.clock) + elapsed).toISOString();
+ return state;
+}
 globalThis.Date = class extends RealDate { constructor(...args) {super(...(args.length ? args : [clock]));} static now(){return RealDate.parse(clock);} };
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
@@ -18,11 +32,11 @@ const root=fileURLToPath(new URL('../../application/dist',import.meta.url));
 createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://127.0.0.1:5175');
  if(url.pathname==='/qa-control') {
-  const state=JSON.parse(await readFile('/tmp/mta-ui-clock.json','utf8'));
-  clock=state.clock; res.end(JSON.stringify({clock,count:db.prepare('SELECT COUNT(*) n FROM submissions').get().n}));return;
+  await readClock();
+   res.end(JSON.stringify({clock,count:db.prepare('SELECT COUNT(*) n FROM submissions').get().n}));return;
  }
  if(url.pathname.startsWith('/qa-api/')) {
-  const state=JSON.parse(await readFile('/tmp/mta-ui-clock.json','utf8'));clock=state.clock;
+  const state=await readClock();
   if(state.fail){res.writeHead(503,{'Content-Type':'application/json'});res.end('{}');return;}
   const chunks=[]; for await(const c of req)chunks.push(c);
   const response=await worker.fetch(new Request('https://mta-exit-voting.cloaks-chimps-6e.workers.dev'+url.pathname.slice(7),{method:req.method,headers:{'Content-Type':'application/json',Origin:'https://unpixelated-ideas.github.io'},...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
@@ -31,7 +45,7 @@ createServer(async(req,res)=>{try{
  const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
  if(!path.startsWith(root+'/')){res.writeHead(403);res.end();return;}
  let body=await readFile(path);const ext=extname(path);
- if(ext==='.js')body=Buffer.from(body.toString().replaceAll('https://mta-exit-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
+ if(ext==='.js')body=Buffer.from(body.toString().replaceAll('mta-exit:v2',storageNamespace).replaceAll('https://mta-exit-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
  res.writeHead(200,{'Content-Type':({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'})[ext]||'application/octet-stream'});res.end(body);
  }catch(error){res.writeHead(500);res.end(String(error));}
 }).listen(5175,'127.0.0.1',()=>console.log('Local isolated production UI QA: http://127.0.0.1:5175'));

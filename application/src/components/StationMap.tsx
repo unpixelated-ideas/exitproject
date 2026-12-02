@@ -36,7 +36,7 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
             const point: L.LatLngTuple = [latitude, longitude];
             points.push(point);
             const marker = L.marker(point, {
-                icon: L.divIcon({ className: 'entrance-marker', html: '+', iconSize: [28, 28], iconAnchor: [14, 14] }),
+                icon: L.divIcon({ className: 'entrance-marker', html: '+', iconSize: [44, 44], iconAnchor: [22, 22] }),
                 keyboard: !readOnly, interactive: !readOnly, riseOnHover: true,
             }).addTo(map);
             if (!readOnly) marker.on('click', () => select.current?.(entrance.id));
@@ -44,7 +44,7 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
         }
         const fit = () => {
             map.invalidateSize();
-            map.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 20 });
+            map.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 20, animate: false });
         };
         fit();
         const observer = new ResizeObserver(fit);
@@ -59,17 +59,20 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
             if (!element || !marker) continue;
             const number = assignments[entrance.id];
             const selected = selectedExitId === entrance.id;
-            element.textContent = number === undefined ? '+' : String(number);
+            const badge = document.createElement('span');
+            badge.textContent = number === undefined ? '+' : String(number);
+            badge.setAttribute('aria-hidden', 'true');
+            element.replaceChildren(badge);
             element.classList.toggle('numbered', number !== undefined);
             element.classList.toggle('is-selected', selected);
-            const description = entrance.description[lang];
+            const description = entrance.description[i18n.language === 'es' ? 'es' : lang] ?? entrance.description.en;
             const label = `${description}. ${number === undefined ? t('unassigned') : t('exit', { number })}`;
             element.setAttribute('aria-label', label);
             element.title = label;
             if (!readOnly) {
                 element.setAttribute('role', 'button');
                 element.setAttribute('aria-pressed', String(selected));
-                element.setAttribute('aria-controls', `select-${entrance.id}`);
+                element.setAttribute('aria-controls', `picker-${entrance.id}`);
                 element.onkeydown = event => {
                     if (event.key === ' ') { event.preventDefault(); select.current?.(entrance.id); }
                 };
@@ -78,10 +81,10 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
             const tooltip = document.createElement('span');
             tooltip.textContent = description;
             if (marker.getTooltip()) marker.setTooltipContent(tooltip);
-            else marker.bindTooltip(tooltip, { direction: 'top', offset: [0, -14] });
+            else marker.bindTooltip(tooltip, { direction: 'top', offset: [0, -18] });
             if (selected) marker.openTooltip(); else marker.closeTooltip();
         }
-    }, [station, assignments, selectedExitId, lang, t, readOnly]);
+    }, [station, assignments, selectedExitId, lang, i18n.language, t, readOnly]);
 
     const hasCoordinates = station.exits.some(e => e.coordinates);
     return <div className="map-wrap">

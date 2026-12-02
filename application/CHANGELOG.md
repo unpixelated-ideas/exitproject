@@ -1,5 +1,14 @@
 # Update Log
 
+## v0.9.2: December 1, 2026
+
+- Added Spanish language support.
+- Redesigned the user interface.
+- Fixed visual inconsistencies in arrival boards.
+- Added a countdown to the start of voting.
+- Added measures to handle overlapping voting periods.
+- Updated how the archive displays stations that have not yet been voted on.
+
 ## v0.9.1: November 27, 2026
 
 - Redesigned the welcome modal for better usability.

@@ -1,8 +1,9 @@
-import { availableVotingPeriods } from '../data/schedule';
+import { availableVotingPeriods, periodCutoff } from '../data/schedule';
 import { validBallot } from '../domain/voting';
 import type { SubmissionService, VotingPeriod } from '../domain/types';
 import { storage } from './storage';
 export const productionApi = 'https://mta-exit-voting.cloaks-chimps-6e.workers.dev';
+export const productionMode = import.meta.env?.PROD && window.location.origin === 'https://unpixelated-ideas.github.io';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export class VotingError extends Error {
     constructor(public code: string) { super(code); }
@@ -11,19 +12,20 @@ export function savedReceipt(periodId: string): string | null {
     const receipt = storage.read(`production:receipt:${periodId}`);
     return typeof receipt === 'string' && /^VOTE-[a-f0-9-]{36}$/.test(receipt) ? receipt : null;
 }
-export async function openProductionPeriods(signal?: AbortSignal, fetcher: typeof fetch = fetch): Promise<{ periods: VotingPeriod[]; validFor: number }> {
+export type OpenPeriodSnapshot = { periods: VotingPeriod[]; serverNow: number };
+
+export async function openProductionPeriods(signal?: AbortSignal, fetcher: typeof fetch = fetch): Promise<OpenPeriodSnapshot> {
     const response = await fetcher(`${productionApi}/periods`, { credentials: 'omit', cache: 'no-store', signal });
     if (!response.ok) throw new VotingError('unavailable');
     const data = await response.json();
     if (data.environment !== 'production' || !Array.isArray(data.periods) || !Number.isFinite(Date.parse(data.serverNow))) throw new VotingError('unavailable');
     const periods: VotingPeriod[] = data.periods.map((item: { id: string; startsAt: string; closesAt: string; stationIds: string[] }) => {
         const expected = item && Object.hasOwn(availableVotingPeriods, item.id) ? availableVotingPeriods[item.id] : undefined;
-        if (!expected || Date.parse(item.startsAt) > Date.parse(data.serverNow) || Date.parse(item.closesAt) <= Date.parse(data.serverNow) || item.startsAt !== expected.startsAt || Date.parse(item.closesAt) !== Date.parse(expected.endsAt) + 1000
+        if (!expected || Date.parse(item.startsAt) > Date.parse(data.serverNow) || Date.parse(item.closesAt) <= Date.parse(data.serverNow) || item.startsAt !== expected.startsAt || Date.parse(item.closesAt) !== periodCutoff(expected)
             || !Array.isArray(item.stationIds) || [...item.stationIds].sort().join('|') !== [...expected.stationIds].sort().join('|')) throw new VotingError('unavailable');
         return { ...expected, id: item.id, mock: false };
     });
-    const validFor = Math.min(2_147_000_000, ...data.periods.map((p: { closesAt: string }) => Date.parse(p.closesAt) - Date.parse(data.serverNow)));
-    return { periods, validFor: Math.max(0, validFor) };
+    return { periods, serverNow: Date.parse(data.serverNow) };
 }
 export function createProductionSubmission(fetcher: typeof fetch = fetch, persistence = storage): SubmissionService {
     return { async submit(period, stations, ballot) {

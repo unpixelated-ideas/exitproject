@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import directory from '../src/data/archive-directory.json';
-import { availableVotingPeriods, votingPeriodDates } from '../src/data/schedule.ts';
+import { availableVotingPeriods, periodCutoff, periodStatus, votingPeriodDates } from '../src/data/schedule.ts';
 import { allScheduledStations, stationProvider } from '../src/data/stations.ts';
 import { assignNumber, isComplete, validBallot } from '../src/domain/voting.ts';
 import { submissionService } from '../src/services/submission.ts';
@@ -43,14 +43,25 @@ test('all 54 ballots match the Archive and cover every station and entrance once
     assert.equal(exits.filter(exit => exit.type === 'Elevator').length, 102);
 });
 
-test('period ranges preserve the extended April special and year-end cutoff', () => {
+test('all ballot windows begin and end at the correct Eastern civil time', () => {
+    const eastern = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short', timeStyle: 'medium' });
     for (const date of votingPeriodDates) {
         const period = availableVotingPeriods[date];
-        assert.equal(period.startsAt.slice(0, 10), date);
-        const duration = new Date(period.endsAt).getTime() - new Date(period.startsAt).getTime() + 1000;
-        assert.equal(duration, (date === '2027-01-01' ? 3 : date === '2027-04-01' ? 20 : date === '2027-12-27' ? 5 : 7) * 86400000, date);
+        const opens = Date.parse(period.startsAt);
+        const cutoff = periodCutoff(period);
+        const nextWeek = new Date(Date.parse(date) + 7 * 86_400_000).toISOString().slice(0, 10);
+        const special = date === '2027-01-01' || date === '2027-04-01';
+        assert.equal(eastern.format(opens), `${date} 00:00:0${special ? 1 : 0}`);
+        assert.equal(eastern.format(cutoff), `${nextWeek} 00:00:00`);
+        assert.equal(periodStatus(period, opens - 1), 'upcoming');
+        assert.equal(periodStatus(period, opens), 'open');
+        assert.equal(periodStatus(period, cutoff - 1), 'open');
+        assert.equal(periodStatus(period, cutoff), 'closed');
     }
-    assert.equal(availableVotingPeriods['2027-12-27'].endsAt.slice(0, 10), '2027-12-31');
+    for (const [date, hours] of [['2027-03-08', 167], ['2027-11-01', 169]] as const) {
+        const period = availableVotingPeriods[date];
+        assert.equal(periodCutoff(period) - Date.parse(period.startsAt), hours * 3_600_000);
+    }
 });
 
 test('largest complex supports labels beyond Z, every number, and simulated submission', async () => {

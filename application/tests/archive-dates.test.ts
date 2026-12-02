@@ -32,11 +32,11 @@ test('rolling months clamp at month ends, including leap years and year rollover
     assert.equal(archiveDateVisibility('2028-01-04', new Date('2027-12-20T12:00:00Z')), 'month');
 });
 
-test('April 1 remains hidden until UTC April 1, matching the voting calendar', () => {
-    for (const now of ['2027-02-01T12:00:00Z', '2027-03-01T12:00:00Z', '2027-03-18T12:00:00Z', '2027-03-31T23:59:59.999Z']) {
+test('April 1 remains hidden until the official opening', () => {
+    for (const now of ['2027-02-01T12:00:00Z', '2027-03-01T12:00:00Z', '2027-03-18T12:00:00Z', '2027-04-01T04:00:00.999Z']) {
         assert.equal(archiveDateVisibility('2027-04-01', new Date(now)), 'hidden');
     }
-    for (const now of ['2027-04-01T00:00:00Z', '2027-04-02T12:00:00Z']) {
+    for (const now of ['2027-04-01T04:00:01Z', '2027-04-02T12:00:00Z']) {
         assert.equal(archiveDateVisibility('2027-04-01', new Date(now)), 'full');
     }
 });
@@ -56,14 +56,14 @@ for (const [language, resource, fullDate, month] of [
         const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
         context.after(() => server.close());
         const { ArchiveTable } = await server.ssrLoadModule('/src/components/ArchiveTable.tsx');
-        const html = renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(ArchiveTable)));
+        const html = renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(ArchiveTable, { now: Date.now() })));
         const cells = [...html.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map(match => [...match[0].matchAll(/<td(?: [^>]*)?>([\s\S]*?)<\/td>/g)].at(-1)![1]);
         const plain = (cell: string) => cell.replace(/<[^>]*>/g, '');
         assert.equal(cells.length, 444);
-        assert.ok(cells.some(cell => plain(cell) === fullDate));
+        assert.ok(cells.some(cell => plain(cell).startsWith(fullDate)));
         assert.ok(cells.some(cell => plain(cell).includes(month) && cell.includes('day-only')));
         assert.ok(cells.some(cell => plain(cell) === '' && cell.includes('archive-date-blackout')));
-        assert.ok(cells.every(cell => !cell.includes('2027')));
+        assert.ok(cells.every(cell => !plain(cell).includes('2027')));
         assert.ok(html.includes(`aria-label="${resource.directory.dateNotRevealed}"`));
         assert.ok(!html.includes('archive-method'));
     });

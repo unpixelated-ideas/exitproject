@@ -6,7 +6,7 @@ import stations from '../data/mta-stations.json';
 
 type Schedule = { patterns: [string, string[]][]; trips: Record<string, number | null>; names: Record<string, string> };
 const root = 'https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs';
-const aliases: Record<string, string> = { SI: 'SIR', GS: 'S', FS: 'S', H: 'S', '6X': '6', '7X': '7', FX: 'F' };
+const aliases: Record<string, string> = { SI: 'SIR', SS: 'SIR', GS: 'S', FS: 'S', H: 'S', '6X': '6', '7X': '7', FX: 'F' };
 const feedRoutes: Record<string, string[]> = {
   '': ['1', '2', '3', '4', '5', '6', '7', 'GS'], '-ace': ['A', 'C', 'E', 'H'],
   '-bdfm': ['B', 'D', 'F', 'M'], '-g': ['G'], '-jz': ['J', 'Z'], '-l': ['L'],

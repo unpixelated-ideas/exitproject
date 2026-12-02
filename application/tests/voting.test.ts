@@ -9,13 +9,24 @@ import { demoPeriod, january4Period, april1Period, availableVotingPeriods } from
 import { submissionService } from '../src/services/submission.ts';
 import en from '../src/locales/en.json';
 import ko from '../src/locales/ko.json';
+import es from '../src/locales/es.json';
 test('duplicate and out-of-range numbers cannot be assigned; clearing frees a number', () => { const s = stations[0]; const [a, b] = s.exits; const first = assignNumber(s, {}, a.id, 2); assert.deepEqual(assignNumber(s, first, b.id, 2), first); for (const n of [0, s.exits.length + 1, 1.5, NaN])
     assert.deepEqual(assignNumber(s, first, b.id, n), first); const cleared = assignNumber(s, first, a.id); assert.deepEqual(assignNumber(s, cleared, b.id, 2), { [b.id]: 2 }); });
 test('completion requires exactly one unique valid number per physical exit', () => { const s = stations[0]; const a = Object.fromEntries(s.exits.map((e, i) => [e.id, i + 1])); assert.equal(isComplete(s, a), true); assert.equal(isComplete(s, { ...a, unknown: 1 }), false); assert.equal(isComplete(s, { ...a, [s.exits[0].id]: 2 }), false); assert.equal(isComplete(s, {}), false); });
 test('one-exit station follows normal rules', () => { const s = oneExitStation; assert.equal(isComplete(s, {}), false); assert.equal(isComplete(s, assignNumber(s, {}, s.exits[0].id, 1)), true); assert.deepEqual(assignNumber(s, {}, s.exits[0].id, 2), {}); });
 test('corrupt stored drafts are safely normalized', () => { assert.deepEqual(sanitizeBallot(stations, null), {}); const s = stations[0]; const clean = sanitizeBallot(stations, { [s.id]: { [s.exits[0].id]: 1, [s.exits[1].id]: 1, unknown: 8 } }); assert.deepEqual(clean[s.id], { [s.exits[0].id]: 1 }); });
 test('mock submission validates all stations before returning a receipt', async () => { await assert.rejects(submissionService.submit(demoPeriod, stations, {})); const ballot = Object.fromEntries(stations.map(s => [s.id, Object.fromEntries(s.exits.map((e, i) => [e.id, i + 1]))])); assert.ok(validBallot(stations, ballot)); assert.match((await submissionService.submit(demoPeriod, stations, ballot)).receipt, /^DEMO-/); });
-test('English and Korean contain matching translation keys', () => { function keys(o: unknown, p = ''): string[] { return o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => keys(v, `${p}.${k}`)) : [p]; } assert.deepEqual(keys(en).sort(), keys(ko).sort()); });
+test('Spanish and Korean cover the English translation keys', () => {
+    function keys(value: unknown, prefix = ''): string[] {
+        return value && typeof value === 'object'
+            ? Object.entries(value).flatMap(([key, child]) => keys(child, `${prefix}.${key}`))
+            : [prefix];
+    }
+    const base = keys(en).sort();
+    assert.deepEqual(keys(ko).sort(), base);
+    const spanish = new Set(keys(es));
+    assert.deepEqual(base.filter(key => !spanish.has(key)), []);
+});
 test('real stations expose complete coordinate data and dynamic ballot sizes', () => {
     assert.deepEqual(stations.slice(0, 3).map(s => [s.id, s.gtfsStopId, s.exits.length]), [['438', '224', 6], ['143', 'A02', 6], ['522', 'S09', 4]]);
     for (const station of stations) {
@@ -47,7 +58,7 @@ test('January 4 ballot matches the Archive, validates all stations, and uses a s
     assert.notEqual(january4Period.id, demoPeriod.id);
     assert.equal(availableVotingPeriods['2027-01-04'], january4Period);
     assert.equal(january4Period.startsAt.slice(0, 10), '2027-01-04');
-    assert.equal(january4Period.endsAt.slice(0, 10), '2027-01-10');
+    assert.equal(january4Period.endsAt.slice(0, 10), '2027-01-11');
     for (const row of expected) {
         const station = ballotStations.find(station => row.stationIds.includes(station.id))!;
         assert.ok(station, row.name);
@@ -71,7 +82,7 @@ test('April 1 special includes every scheduled one-exit station and complex', as
     const selected = stationProvider.getStations(april1Period.stationIds);
     assert.equal(selected.length, 30);
     assert.equal(april1Period.startsAt.slice(0, 10), '2027-04-01');
-    assert.equal(april1Period.endsAt.slice(0, 10), '2027-04-20');
+    assert.equal(april1Period.endsAt.slice(0, 10), '2027-04-08');
     assert.equal(april1Period.specialEvent?.kind, 'april-fools');
     assert.equal(availableVotingPeriods['2027-04-01'], april1Period);
     assert.equal(new Set([demoPeriod.id, january4Period.id, april1Period.id]).size, 3);

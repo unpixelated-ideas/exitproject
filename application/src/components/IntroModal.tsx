@@ -2,21 +2,14 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { availableLanguages, languages } from '../data/languages';
 import type { Appearance } from '../state/usePreferences';
-import { IntroPreferenceMenu } from './IntroPreferenceMenu';
+import { PreferenceMenu } from './PreferenceMenu';
+import { appearanceIcons, appearances, globe } from './InterfaceIcon';
 import './intro-modal.css';
 
 export type IntroAppearanceProps = {
     appearance: Appearance;
     setAppearance: (value: Appearance) => void;
 };
-
-const appearances = ['system', 'light', 'dark'] as const;
-const appearanceIcons = {
-    system: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M12 17v4m-4 0h8" /></>,
-    light: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>,
-    dark: <path d="M20.9 13a9 9 0 1 1-9.9-9.9A7.4 7.4 0 0 0 20.9 13Z" />,
-};
-const globe = <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>;
 
 const featureIcons = {
     calendar: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4m8-4v4m-8 7h2m4 0h2m-8 3h2" /></>,
@@ -26,7 +19,7 @@ const featureIcons = {
 
 const features = ['calendar', 'numbers', 'train'] as const;
 
-export function IntroModal({ onClose, appearance, setAppearance }: IntroAppearanceProps & { onClose: () => void }) {
+export function IntroModal({ onClose, appearance, setAppearance, practiceStation }: IntroAppearanceProps & { onClose: () => void; practiceStation?: string }) {
     const { t, i18n } = useTranslation();
     const languageOptions = languages.map(([code, name]) => ({
         value: code,
@@ -68,18 +61,18 @@ export function IntroModal({ onClose, appearance, setAppearance }: IntroAppearan
             <div className="intro-modal-top">
                 <div className="brand"><span className="brand-mark" aria-hidden="true">↗</span>{t('brand')}</div>
                 <div className="intro-modal-settings">
-                    <IntroPreferenceMenu label={t('appearance')} icon={appearanceIcons[appearance]}
+                    <PreferenceMenu label={t('appearance')} icon={appearanceIcons[appearance]}
                         options={appearances.map(value => ({ value, label: t(value) }))}
                         value={appearance} onSelect={value => {
                             const selected = appearances.find(option => option === value);
                             if (selected) setAppearance(selected);
                         }} />
-                    <IntroPreferenceMenu label={t('language')} icon={globe} options={languageOptions}
+                    <PreferenceMenu label={t('language')} icon={globe} options={languageOptions}
                         value={i18n.language} onSelect={changeLanguage} />
                 </div>
             </div>
             <h1 id="intro-title" tabIndex={-1} ref={title}>{t('welcome.title')}</h1>
-            <p id="intro-description">{t('welcome.description')}</p>
+            <p id="intro-description">{practiceStation ? <><strong>{t('launch.soon')}</strong> {t('launch.practice', { station: practiceStation })}</> : t('welcome.description')}</p>
             <ul className="intro-modal-features" role="list">
                 {features.map(feature => (
                     <li key={feature} className={`intro-modal-feature intro-modal-feature--${feature}`}>
@@ -94,7 +87,7 @@ export function IntroModal({ onClose, appearance, setAppearance }: IntroAppearan
                 ))}
             </ul>
             <button type="button" className="primary intro-modal-start" onClick={onClose}>
-                <span>{t('start')}</span>
+                <span>{t(practiceStation ? 'launch.try' : 'start')}</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
             </button>
             <p className="intro-modal-disclaimer">{t('welcome.disclaimer')}</p>

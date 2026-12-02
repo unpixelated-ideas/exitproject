@@ -1,4 +1,25 @@
 {
+  "launch": {
+    "soon": "곧 투표가 시작됩니다",
+    "opens": "{{date}}에 투표가 시작됩니다",
+    "midnight": "미국 동부 시간 기준 오전 12시 0분 1초",
+    "countdown": "투표 시작까지 남은 시간",
+    "days": "일",
+    "hours": "시간",
+    "minutes": "분",
+    "seconds": "초",
+    "try": "투표 전에 연습해 보세요",
+    "practice": "아래에서 {{station}}역 출구에 번호를 매기며 투표 방법을 익혀 보세요. 연습 투표는 제출할 수 없으며 공식 결과에 반영되지 않습니다.",
+    "badge": "미리 체험하기",
+    "stationCount_one": "연습할 역 {{formattedCount}}곳",
+    "stationCount_other": "연습할 역 {{formattedCount}}곳",
+    "listHelp": "출구마다 번호를 선택하세요. 연습하는 동안 번호를 바꾸거나 지울 수 있어요.",
+    "progress": "연습 진행 상황",
+    "ready": "투표할 준비가 됐어요!",
+    "complete": "{{station}}역의 모든 출구에 번호를 매겼어요.",
+    "return": "{{date}}에 다시 방문해 첫 공식 투표에 참여해 주세요.",
+    "again": "다시 해 보기"
+  },
   "productionVoting": {
     "unavailable": "투표 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
     "closed": "이 투표는 마감되어 새 투표를 제출할 수 없습니다.",
@@ -63,6 +84,11 @@
   "close": "안내 닫기",
   "instructions": "출구를 선택하고 번호를 정하세요.",
   "instructionBody": "각 번호를 한 번씩 사용하세요. 정답은 없습니다. 가장 이해하기 쉬운 순서로 정해 주세요.",
+  "skipToExitList": "출구 목록으로 건너뛰기",
+  "exitLocations": "출구 위치",
+  "weeklyProgressLabel": "주간 투표 진행 상황",
+  "stationProgressLabel": "역 출구 번호 지정 진행 상황",
+  "stationComplete": "완료",
   "stationPosition": "전체 {{total}}개 중 {{current}}번째 역",
   "exitProgress": "출구 {{total}}개 중 {{done}}개 완료",
   "ballotProgress": "역 {{total}}개 중 {{done}}개 완료",
@@ -276,6 +302,14 @@
     "complexIds": "환승역 ID:"
   },
   "updateNotes": {
+    "v0_9_2": [
+      "스페인어 지원을 추가했습니다.",
+      "사용자 인터페이스를 새롭게 디자인했습니다.",
+      "도착 안내판의 시각적 불일치를 수정했습니다.",
+      "투표 시작까지 남은 시간을 보여주는 카운트다운을 추가했습니다.",
+      "투표 기간이 겹치는 경우를 처리하기 위한 조치를 추가했습니다.",
+      "아직 투표가 진행되지 않은 역을 아카이브에 표시하는 방식을 개선했습니다."
+    ],
     "v0_9_1": [
       "사용성을 높이기 위해 환영 안내 창을 새롭게 디자인했습니다."
     ],
@@ -570,5 +604,47 @@
       "MTA 이용약관",
       "미국 국립기상청 면책 안내"
     ]
+  },
+  "planner": {
+    "title": "2027년 투표 일정",
+    "loading": "투표 일정 불러오는 중…",
+    "outside": "일정에 없는 날짜: {{entries}}. 아래 합계에서 제외됩니다.",
+    "columns": "출구 및 역",
+    "aprilSpecial": "4월 1일 특별 투표",
+    "opening": "투표 첫날",
+    "unknownCounts": "+ 출구 수 미확인 {{count}}곳",
+    "unknownExits": "출구 수 미확인",
+    "exits_one": "출구 {{count}}개",
+    "exits_other": "출구 {{count}}개",
+    "totals": "{{exits}}, {{stations}}"
+  },
+  "votingWindow": {
+    "specialName": "만우절 특별 투표",
+    "regular": {
+      "heading": "아직 투표할 수 있어요!",
+      "body": "{{opening}} 투표 대상 역에는 {{closes}}까지 투표할 수 있어요.",
+      "action": "{{opening}} 투표 대상 역에 투표하기"
+    },
+    "special": {
+      "heading": "재미는 아직 끝나지 않았어요!",
+      "body": "만우절 특별 투표는 {{closes}}까지 참여할 수 있어요.",
+      "action": "만우절 특별 투표에 참여하기"
+    },
+    "final": {
+      "heading": "마지막 투표 기회예요!",
+      "body": "출구 프로젝트의 마지막 투표는 미국 동부 시간으로 {{date}} {{time}}에 마감돼요.",
+      "countdown": "투표 마감까지 남은 시간"
+    },
+    "concluded": "투표가 종료되었어요",
+    "inaccessible": "이 투표는 이용할 수 없어요.",
+    "loading": "투표 가능 여부를 확인하고 있어요…",
+    "closed": "이 투표는 마감되었어요.",
+    "readOnly": "이 역의 출구를 둘러볼 수 있어요.",
+    "periodName": "{{date}} 투표",
+    "status": {
+      "upcoming": "예정",
+      "open": "진행 중",
+      "closed": "마감"
+    }
   }
 }

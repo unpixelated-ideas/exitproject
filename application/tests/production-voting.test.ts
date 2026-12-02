@@ -38,10 +38,10 @@ test('server time controls open periods and deadline, including April overlap', 
  const response = (ids:string[],serverNow:string) => ({environment:'production',serverNow,periods:ids.map(id => {const p=availableVotingPeriods[id];return {id,startsAt:p.startsAt,closesAt:new Date(Date.parse(p.endsAt)+1000).toISOString(),stationIds:p.stationIds};})});
  const fetcher = (body:unknown) => (async()=>Response.json(body)) as typeof fetch;
  const open = await openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2027-01-02T00:00:00Z')));
- assert.equal(open.periods[0].mock,false); assert.equal(open.validFor,172800000);
- const ending = await openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2027-01-03T23:59:59Z')));
- assert.equal(ending.validFor,1000);
- await assert.rejects(openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2027-01-04T00:00:00Z'))));
+ assert.equal(open.periods[0].mock,false); assert.equal(open.serverNow, Date.parse('2027-01-02T00:00:00Z'));
+ const ending = await openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2027-01-08T04:59:59.999Z')));
+ assert.equal(ending.periods.length, 1);
+ await assert.rejects(openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2027-01-08T05:00:00Z'))));
  await assert.rejects(openProductionPeriods(undefined,fetcher(response(['2027-01-01'],'2026-12-31T23:59:59Z'))));
  assert.equal((await openProductionPeriods(undefined,fetcher(response(['2027-03-29','2027-04-01'],'2027-04-01T12:00:00Z')))).periods.length,2);
  assert.equal((await openProductionPeriods(undefined,fetcher(response([],'2026-11-23T00:00:00Z')))).periods.length,0);

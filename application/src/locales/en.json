@@ -1,4 +1,25 @@
 {
+  "launch": {
+    "soon": "Voting opens soon",
+    "opens": "Voting begins {{date}}",
+    "midnight": "12:00:01 a.m. US Eastern Time",
+    "countdown": "Countdown to the start of voting",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "try": "Try it before launch",
+    "practice": "Get a feel for how voting works by numbering the exits at {{station}} below. Practice votes cannot be submitted and will not count toward the official results.",
+    "badge": "Preview mode",
+    "stationCount_one": "{{formattedCount}} practice station",
+    "stationCount_other": "{{formattedCount}} practice stations",
+    "listHelp": "Choose a number for each location. You can change or clear your choices as you practice.",
+    "progress": "Practice progress",
+    "ready": "You're ready to vote!",
+    "complete": "You've successfully numbered the exits at {{station}}.",
+    "return": "Come back on {{date}} to cast your first official votes.",
+    "again": "Try again"
+  },
   "productionVoting": {
     "unavailable": "Voting could not be reached. Please try again shortly.",
     "closed": "This ballot is closed. New votes can no longer be accepted.",
@@ -63,11 +84,16 @@
   "close": "Close introduction",
   "instructions": "Select an exit. Give it a number.",
   "instructionBody": "Use each number once. There’s no right answer! Choose the order that makes sense to you.",
+  "skipToExitList": "Skip to exit list",
+  "exitLocations": "Exit locations",
+  "weeklyProgressLabel": "Weekly voting progress",
+  "stationProgressLabel": "Station exit progress",
+  "stationComplete": "Complete",
   "stationPosition": "Station {{current}} of {{total}}",
   "exitProgress": "{{done}} of {{total}} exits numbered",
   "ballotProgress": "{{done}} of {{total}} stations complete",
   "mapLabel": "Entrance/exit map",
-  "mapNote": "ENTRANCE / EXIT MAP",
+  "mapNote": "Entrance and exit map",
   "street": "EXAMPLE STREET",
   "avenue": "ALDER AVENUE",
   "mapHelp": "Tap a marker, or use the exit list.",
@@ -276,6 +302,14 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_2": [
+      "Added Spanish language support.",
+      "Redesigned the user interface.",
+      "Fixed visual inconsistencies in arrival boards.",
+      "Added a countdown to the start of voting.",
+      "Added measures to handle overlapping voting periods.",
+      "Updated how the archive displays stations that have not yet been voted on."
+    ],
     "v0_9_1": [
       "Redesigned the welcome modal for better usability."
     ],
@@ -570,5 +604,47 @@
       "MTA terms and conditions",
       "National Weather Service disclaimer"
     ]
+  },
+  "planner": {
+    "title": "2027 Voting Planner",
+    "loading": "Loading planner…",
+    "outside": "Dates outside this plan: {{entries}}. These entries are excluded from the totals below.",
+    "columns": "Exits, stations",
+    "aprilSpecial": "April 1 special",
+    "opening": "Opening day",
+    "unknownCounts": "+ {{count}} unknown exit counts",
+    "unknownExits": "Unknown exit count",
+    "exits_one": "{{count}} exit",
+    "exits_other": "{{count}} exits",
+    "totals": "{{exits}}, {{stations}}"
+  },
+  "votingWindow": {
+    "specialName": "April Fools’ Day ballot",
+    "regular": {
+      "heading": "There's still time to vote!",
+      "body": "Voting for the {{opening}} stations remains open through {{closes}}.",
+      "action": "Vote on {{opening}} stations"
+    },
+    "special": {
+      "heading": "The fun isn't over yet!",
+      "body": "Our special April Fools’ Day ballot remains open through {{closes}}.",
+      "action": "Vote on April Fools’ Day stations"
+    },
+    "final": {
+      "heading": "Your last chance to vote!",
+      "body": "The Exit Project's final voting period closes on {{date}} at {{time}} US Eastern Time.",
+      "countdown": "Time left to vote"
+    },
+    "concluded": "Voting has concluded",
+    "inaccessible": "This ballot is unavailable.",
+    "loading": "Checking voting availability…",
+    "closed": "Voting for this ballot has closed.",
+    "readOnly": "You can browse these exits.",
+    "periodName": "{{date}} ballot",
+    "status": {
+      "upcoming": "Upcoming",
+      "open": "Open",
+      "closed": "Closed"
+    }
   }
 }

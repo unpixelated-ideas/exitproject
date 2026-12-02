@@ -28,6 +28,17 @@ test('browser decoding retains scheduled approach, terminal and vehicle timing',
   assert.equal(rows[0].trainInTransit, true);
   assert.equal(rows[0].trainTimestamp, 995);
 });
+test('both Staten Island Railway route IDs use the SIR service bullet', () => {
+  for (const routeId of ['SI', 'SS']) {
+    const message = feed();
+    const update = message.entity[0].tripUpdate!;
+    update.trip.routeId = routeId;
+    update.stopTimeUpdate = [{ stopId: 'S31S', departure: { time: 1075 } }];
+    const [row] = predictions(message, new Set(['S31S']), 1000, data);
+    assert.equal(row.routeId, routeId);
+    assert.equal(row.service, 'SIR');
+  }
+});
 test('canceled trains and excluded stops do not become arrivals', () => {
   const message = feed();
   message.entity[0].tripUpdate!.trip.scheduleRelationship = 3;

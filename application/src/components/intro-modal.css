@@ -13,14 +13,12 @@
     margin: auto;
     padding: clamp(1.125rem, 5vw, 2.625rem);
     border: 1px solid var(--border);
-    border-radius: clamp(1.125rem, 4vw, 1.625rem);
+    border-radius: var(--radius-panel);
     background: var(--intro-surface);
     color: var(--intro-text);
-    box-shadow: 0 22px 70px rgb(0 0 0 / .28);
     overscroll-behavior: contain;
     overflow: auto;
     overflow-wrap: anywhere;
-    font-family: Arial, Helvetica, system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] .intro-modal {
@@ -34,7 +32,6 @@
 
 .intro-modal::backdrop {
     background: rgb(13 22 17 / .55);
-    backdrop-filter: blur(4px);
 }
 
 .intro-modal-top {
@@ -151,65 +148,12 @@
     margin-inline-start: auto;
 }
 
-.intro-modal .intro-pref-trigger {
-    display: grid;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    padding: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--intro-muted);
-}
-
-.intro-modal .intro-pref-trigger svg {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-}
-
-.intro-modal .intro-pref-trigger:hover,
-.intro-modal .intro-pref-trigger:active,
-.intro-modal .intro-pref-trigger[aria-expanded="true"] {
-    background: var(--soft);
-    color: var(--intro-text);
-}
-
-.intro-pref-menu {
-    position: absolute;
-    z-index: 1;
-    inset-block-start: calc(100% + .375rem);
-    inset-inline-end: 0;
-    inline-size: max-content;
-    min-inline-size: 9rem;
-    max-inline-size: min(15rem, calc(100vw - 2 * var(--intro-gutter) - 3rem));
-    max-block-size: min(16rem, max(4rem, calc(100vh - 10rem)));
-    max-block-size: min(16rem, max(4rem, calc(100dvh - 10rem)));
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: .25rem;
-    border: 1px solid var(--border);
-    border-radius: .75rem;
+.intro-modal-settings .intro-pref-menu {
+    max-inline-size: min(15rem, calc(100vw - 2 * var(--intro-gutter) - 2.25rem));
     background: var(--intro-surface);
-    box-shadow: 0 8px 24px rgb(0 0 0 / .22);
 }
 
-.intro-modal .intro-pref-menu button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .625rem;
-    inline-size: 100%;
-    border: 0;
-    border-radius: .5rem;
-    padding: .375rem .625rem;
-    background: transparent;
-    color: var(--intro-text);
-    text-align: start;
-    font-size: .9375rem;
+.intro-modal-settings .intro-pref-menu button[aria-disabled="true"] {
+    color: var(--intro-muted);
+    cursor: default;
 }
-
-.intro-modal .intro-pref-menu button:is(:hover, :focus-visible) { background: var(--soft); }
-.intro-modal .intro-pref-menu button:focus-visible { outline-offset: -2px; }
-.intro-modal .intro-pref-menu button svg { inline-size: 1rem; block-size: 1rem; }
-
-.intro-modal .intro-pref-menu button[aria-disabled="true"] { color: var(--intro-muted); cursor: default; }

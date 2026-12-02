@@ -4,10 +4,13 @@ The real service is `https://mta-exit-voting.cloaks-chimps-6e.workers.dev`.
 It uses the separate `mta-exit-votes` D1 database, bound as `DB`, with a
 production environment marker. The test Worker and database are separate.
 
-The manifest follows the application's 54 voting periods in UTC. January 1
-opens at 00:00 UTC (December 31 at 7 PM in New York). Period ends are exclusive.
-The April 1–20 special remains available alongside weekly voting. No missed
-period accepts new submissions. Exact retries can recover an earlier receipt.
+The manifest is generated from the application's 54 voting periods in
+`America/New_York`. The January 1 and April 1 ballots open one second after
+midnight Eastern, and each period closes at midnight Eastern seven calendar
+days after its opening date. The cutoff is exclusive, so the full preceding
+second is eligible. The final cutoff is January 3, 2028 at midnight Eastern.
+The Worker validates each period independently during overlaps. Exact retries
+can recover an earlier receipt after closing.
 
 The API validates all station/exit IDs and complete number permutations. A
 unique period/browser-hash database constraint makes competing submissions
@@ -22,11 +25,11 @@ person-level identity verification.
 
 Install the application's dependencies first. From the repository root:
 
-    node --test voting-api/production/*.test.mjs
     cd application
     pnpm exec tsx ../voting-api/production/build-manifest.ts
     cd ..
     node voting-api/production/bundle.mjs
+    node --test voting-api/production/*.test.mjs
 
 The bundle is `deploy-worker.mjs`. Deploy it only to `mta-exit-voting`, with
 `DB` bound only to `mta-exit-votes`. Apply `schema.sql` only to this database.

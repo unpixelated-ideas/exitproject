@@ -1,6 +1,7 @@
 export type LocalizedText = {
     en: string;
     ko: string;
+    es?: string;
 };
 export interface Exit {
     type?: "Stair" | "Elevator" | "Ramp" | "Station House" | "Stair/Escalator" | "Escalator" | "Easement - Street" | "Easement - Passage" | "Underpass" | "Walkway" | "Overpass" | "Stair/Ramp" | "Stair/Ramp/Walkway";

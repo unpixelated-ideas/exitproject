@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { availableVotingPeriods, periodStatus } from '../data/schedule';
 import { archiveDateVisibility } from '../domain/archiveDates';
 import { useTranslation } from 'react-i18next';
 import directory from '../data/archive-directory.json';
@@ -17,26 +18,32 @@ function Services({ services }: { services: string[] }) {
   return <span className="archive-services">{groupArchiveServices(services).map(group => <span className="archive-service-group" key={group.join('')}>{group.map(service => <ServiceBullet key={service} id={service} />)}</span>)}</span>;
 }
 
-export function ArchiveTable() {
+export function ArchiveTable({ now }: { now: number | null }) {
   const { t, i18n } = useTranslation();
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const currentDate = now === null ? null : new Date(now);
+  const formatter = new Intl.DateTimeFormat(i18n.resolvedLanguage, { month: 'long', day: 'numeric', timeZone: 'UTC' });
   function votingDate(date: string) {
-    const visibility = archiveDateVisibility(date, now);
+    const visibility = currentDate ? archiveDateVisibility(date, currentDate) : 'hidden';
     const hiddenLabel = t('directory.dateNotRevealed');
     const blackout = (dayOnly = false) => <span className={`archive-date-blackout${dayOnly ? ' day-only' : ''}`} role="img" aria-label={hiddenLabel} />;
     if (visibility === 'hidden') return blackout();
     const value = new Date(`${date}T12:00:00Z`);
-    const parts = new Intl.DateTimeFormat(i18n.language, { month: 'long', day: 'numeric', timeZone: 'UTC' }).formatToParts(value);
-    return <>{parts.map((part, index) => <span key={index}>{visibility === 'month' && part.type === 'day' ? blackout(true) : part.value}</span>)}</>;
+    const parts = formatter.formatToParts(value);
+    const display = parts.map((part, index) => <span key={index}>{visibility === 'month' && part.type === 'day' ? blackout(true) : part.value}</span>);
+    const period = availableVotingPeriods[date];
+    const status = period && now !== null ? periodStatus(period, now) : undefined;
+    return <>
+      {visibility === 'full' && status && status !== 'upcoming' ? <a href={`#/ballot/${date}`}>{display}</a> : display}
+      {status && <small className="archive-period-status">{t(`votingWindow.status.${status}`)}</small>}
+    </>;
   }
   const [query, setQuery] = useState('');
   const [sortKey, setSortKey] = useState<ArchiveSortKey>('exits');
   const [direction, setDirection] = useState<SortDirection>('ascending');
-  const visibleRows = useMemo(() => sortArchiveRows(rows.filter(row => matchesArchiveSearch(row, query)), sortKey, direction), [query, sortKey, direction]);
+  const visibleRows = useMemo(() => sortArchiveRows(
+    rows.filter(row => matchesArchiveSearch(row, query)), sortKey, direction,
+    now === null ? null : new Date(now), i18n.language,
+  ), [query, sortKey, direction, now, i18n.language]);
 
   function changeSort(key: ArchiveSortKey) {
     setDirection(key === sortKey && direction === 'ascending' ? 'descending' : 'ascending');

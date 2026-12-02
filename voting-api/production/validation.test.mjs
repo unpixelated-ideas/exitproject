@@ -13,8 +13,8 @@ test('all 54 periods include the first and final millisecond, reject missed/futu
         assert.equal(isPeriodOpen(period, close), false);
         assert.equal(isPeriodOpen(period, NaN), false);
     }
-    assert.equal(periods['2027-04-01'].closesAt, '2027-04-21T00:00:00.000Z');
-    assert.equal(periods['2027-12-27'].closesAt, '2028-01-01T00:00:00.000Z');
+    assert.equal(periods['2027-04-01'].closesAt, '2027-04-08T04:00:00.000Z');
+    assert.equal(periods['2027-12-27'].closesAt, '2028-01-03T05:00:00.000Z');
 });
 test('manifest covers 444 entries and 2018 non-elevator exits with strict ballot checks', () => {
     const entries = Object.values(periods).flatMap(p => Object.keys(p.stations));

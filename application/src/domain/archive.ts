@@ -1,3 +1,5 @@
+import { archiveDateVisibility } from './archiveDates';
+
 export interface ArchiveMember {
   stationId: string;
   complexId: string;
@@ -70,10 +72,9 @@ export function matchesArchiveSearch(row: ArchiveRow, query: string): boolean {
   });
 }
 
-function sortValue(row: ArchiveRow, key: ArchiveSortKey): string | number | null {
+function sortValue(row: ArchiveRow, key: Exclude<ArchiveSortKey, 'votingDate'>): string | number | null {
   switch (key) {
     case 'name': return row.name;
-    case 'votingDate': return row.votingDate;
     case 'exits': return row.exits;
     case 'elevators': return row.elevators;
     case 'regularServices': return [...row.regularServices, ...row.plannedServices].sort(natural.compare).join(' ');
@@ -85,7 +86,29 @@ function sortValue(row: ArchiveRow, key: ArchiveSortKey): string | number | null
   }
 }
 
-export function sortArchiveRows(rows: readonly ArchiveRow[], key: ArchiveSortKey, direction: SortDirection): ArchiveRow[] {
+function sortByVotingDate(rows: readonly ArchiveRow[], direction: SortDirection, now: Date | null, locale: string): ArchiveRow[] {
+  const monthFormat = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
+  const monthOrder = new Intl.Collator(locale, { numeric: true });
+  const groups = { full: 0, month: 1, hidden: 2, undated: 3 };
+  const entries = rows.map(row => {
+    const date = row.votingDate;
+    if (date === null) return { row, group: groups.undated, value: '' };
+    const visibility = now === null ? 'hidden' : archiveDateVisibility(date, now);
+    let value = '';
+    if (visibility === 'full') value = date;
+    if (visibility === 'month') value = monthFormat.format(new Date(`${date}T12:00:00Z`));
+    return { row, group: groups[visibility], value };
+  });
+  return entries.sort((a, b) => a.group - b.group
+    || (a.group === groups.full
+      ? natural.compare(a.value, b.value) * (direction === 'ascending' ? 1 : -1)
+      : monthOrder.compare(a.value, b.value))
+    || natural.compare(a.row.name, b.row.name) || natural.compare(a.row.id, b.row.id)
+  ).map(entry => entry.row);
+}
+
+export function sortArchiveRows(rows: readonly ArchiveRow[], key: ArchiveSortKey, direction: SortDirection, now: Date | null = new Date(), locale = 'en'): ArchiveRow[] {
+  if (key === 'votingDate') return sortByVotingDate(rows, direction, now, locale);
   return rows.slice().sort((a, b) => {
     const left = sortValue(a, key);
     const right = sortValue(b, key);

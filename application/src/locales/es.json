@@ -1,0 +1,666 @@
+{
+  "launch": {
+    "soon": "La votación abre pronto",
+    "opens": "La votación comienza el {{date}}",
+    "midnight": "00:00:01, hora del este de EE. UU.",
+    "countdown": "Cuenta regresiva para el inicio de la votación",
+    "days": "Días",
+    "hours": "Horas",
+    "minutes": "Minutos",
+    "seconds": "Segundos",
+    "try": "Prueba antes del lanzamiento",
+    "practice": "Para ver cómo funciona la votación, asigna números a las salidas de {{station}} aquí abajo. Los votos de práctica no se pueden enviar ni cuentan para los resultados oficiales.",
+    "badge": "Modo de práctica",
+    "stationCount_one": "{{formattedCount}} estación de práctica",
+    "stationCount_other": "{{formattedCount}} estaciones de práctica",
+    "listHelp": "Elige un número para cada salida. Puedes cambiarlo o borrarlo durante la práctica.",
+    "progress": "Progreso de la práctica",
+    "ready": "¡Todo listo para votar!",
+    "complete": "Ya numeraste todas las salidas de {{station}}.",
+    "return": "Vuelve el {{date}} para emitir tus primeros votos oficiales.",
+    "again": "Volver a intentar"
+  },
+  "productionVoting": {
+    "unavailable": "No se pudo acceder al servicio de votación. Vuelve a intentarlo en unos momentos.",
+    "closed": "Esta votación ha terminado. Ya no se aceptan nuevos votos.",
+    "already": "Este navegador ya envió una papeleta para estas estaciones.",
+    "storage": "Permite que el navegador guarde datos para enviar tu papeleta y volver a intentarlo de forma segura si es necesario.",
+    "invalid": "Comprueba que cada salida tenga un número distinto.",
+    "receipt": "Comprobante: {{receipt}}",
+    "openBallots": "Votaciones abiertas",
+    "weekly": "Papeleta semanal"
+  },
+  "testVoting": {
+    "title": "Votación de prueba",
+    "notice": "Estas papeletas se envían a una base de datos de prueba separada en Cloudflare. No cuentan como votos reales. Los borradores y los identificadores para reintentos se guardan en este navegador.",
+    "fixture": "Práctica con la papeleta inaugural, ya disponible",
+    "submit": "Enviar papeleta de prueba",
+    "saved": "Tu papeleta de prueba se guardó en la base de datos de prueba. No contará como voto real.",
+    "receipt": "Comprobante de prueba: {{receipt}}",
+    "error": "No se pudo confirmar el envío de prueba. Vuelve a intentarlo con la misma papeleta para reutilizar de forma segura su identificador de solicitud."
+  },
+  "backToProject": "Volver a The Exit Project",
+  "brand": "The Exit Project",
+  "vote": "Votar",
+  "archive": "Archivo",
+  "language": "Idioma",
+  "appearance": "Apariencia",
+  "system": "Del sistema",
+  "light": "Claro",
+  "dark": "Oscuro",
+  "soon": "próximamente",
+  "skip": "Ir al contenido",
+  "period": "PERÍODO DE VOTACIÓN",
+  "stationCount": "{{count}} estaciones",
+  "stationCount_one": "{{count}} estación",
+  "stationCount_other": "{{count}} estaciones",
+  "periodSelect": "Período de votación",
+  "specialPeriod": "Especial",
+  "dateLabel": "Fechas",
+  "reset": "Restablecer",
+  "how": "Cómo funciona",
+  "welcome": {
+    "title": "Ayuda a numerar las salidas del metro de Nueva York.",
+    "description": "Una iniciativa comunitaria para crear un sistema de numeración de salidas para el metro de Nueva York y el Staten Island Railway.",
+    "features": {
+      "calendar": {
+        "title": "Nuevas estaciones cada lunes de 2027",
+        "description": "Vuelve cada semana para votar por un nuevo grupo de estaciones."
+      },
+      "numbers": {
+        "title": "Asigna un número a cada salida",
+        "description": "En cada estación, elige cómo se deberían numerar sus entradas y salidas."
+      },
+      "train": {
+        "title": "Ayuda a preparar la propuesta",
+        "description": "Al finalizar la votación, reuniremos los resultados en una propuesta para presentarla a la MTA."
+      }
+    },
+    "disclaimer": "Una iniciativa independiente sin afiliación con la MTA."
+  },
+  "introTitle": "Ayuda a numerar las salidas del metro de Nueva York",
+  "introBody": "Invitamos a los neoyorquinos y a quienes usan el metro a crear juntos una propuesta para numerar las salidas. A lo largo de 2027 podrás votar por pequeños grupos de estaciones del metro de Nueva York y del Staten Island Railway. Al finalizar la votación, tenemos previsto presentar los resultados a la MTA.",
+  "start": "Empezar a votar",
+  "close": "Cerrar la introducción",
+  "instructions": "Elige una salida. Asígnale un número.",
+  "instructionBody": "Usa cada número una sola vez. ¡No hay una respuesta correcta! Elige el orden que te parezca más lógico.",
+  "skipToExitList": "Saltar a la lista de salidas",
+  "exitLocations": "Ubicación de las salidas",
+  "weeklyProgressLabel": "Progreso de la votación semanal",
+  "stationProgressLabel": "Progreso de las salidas de la estación",
+  "stationComplete": "Completa",
+  "stationPosition": "Estación {{current}} de {{total}}",
+  "exitProgress": "{{done}} de {{total}} salidas numeradas",
+  "ballotProgress": "{{done}} de {{total}} estaciones completas",
+  "mapLabel": "Mapa de entradas y salidas",
+  "mapNote": "Mapa de entradas y salidas",
+  "street": "CALLE DE EJEMPLO",
+  "avenue": "AVENIDA ALDER",
+  "mapHelp": "Selecciona un marcador o usa la lista de salidas.",
+  "exit": "Salida {{number}}",
+  "unassigned": "Sin numerar",
+  "markerLabel": "{{description}}. {{assignment}}. Seleccionar salida.",
+  "selected": "Seleccionada",
+  "exitList": "Numera las salidas",
+  "listHelp": "Elige un número para cada punto de acceso. Puedes cambiarlo antes de enviar tu papeleta.",
+  "pick": "Elegir un número",
+  "clear": "Quitar número",
+  "numberLabel": "Número para {{description}}",
+  "numberUsed": "{{number}} · en uso",
+  "previous": "Estación anterior",
+  "next": "Siguiente estación",
+  "review": "Revisar tus votos",
+  "completeHint": "Numera todas las salidas para continuar.",
+  "saved": "El borrador se guarda en este navegador si el almacenamiento local está disponible.",
+  "reviewHelp": "Revisa los números que propusiste antes de enviar tu papeleta.",
+  "edit": "Editar estación",
+  "submit": "Enviar papeleta",
+  "submitting": "Enviando…",
+  "submitError": "No pudimos enviar esta papeleta. Revisa todas las estaciones y vuelve a intentarlo.",
+  "thanks": "Tu papeleta está completa.",
+  "thanksBody": "Recibimos tu papeleta. Gracias por dedicar tiempo a numerar estas salidas.",
+  "receipt": "Referencia",
+  "again": "Empezar otra papeleta",
+  "archiveIntro": "Consulta las propuestas de numeración de salidas de períodos de votación anteriores.",
+  "ballots": "{{count}} papeletas",
+  "share": "El {{percent}} % eligió esta distribución",
+  "winning": "Numeración de salidas",
+  "about": "Acerca del proyecto",
+  "faq": "Preguntas frecuentes",
+  "lifelong": "Pero si he vivido aquí toda mi vida…",
+  "updates": "Registro de cambios",
+  "feedback": "Comentarios",
+  "privacy": "Política de privacidad",
+  "terms": "Términos de uso",
+  "disclaimer": "The Exit Project es un proyecto cívico independiente. No está afiliado a la Autoridad Metropolitana de Transporte (MTA) ni cuenta con su respaldo.",
+  "arrivalsBoard": "Panel de llegadas",
+  "footerNote": "Un poco más de claridad a pie de calle.",
+  "notFound": "Página no encontrada",
+  "backVote": "Volver a la votación",
+  "pages": {
+    "about": [
+      "The Exit Project es una iniciativa cívica independiente que parte de una idea sencilla: ¿y si cada entrada y salida del metro de Nueva York y del Staten Island Railway tuviera un número? Numerar las salidas podría facilitar la orientación en estaciones desconocidas, ayudar a dar indicaciones más claras y permitir identificar puntos concretos en una emergencia.",
+      "A lo largo de 2027 invitaremos a los neoyorquinos y a otras personas que usan el metro a votar sobre cómo numerar las entradas y salidas. Cada semana se presentará un grupo diferente de estaciones. Quienes participen podrán examinar los accesos de cada estación y decidir qué números tienen más sentido. Al final del año reuniremos los resultados en una propuesta integral, estación por estación.",
+      "Queremos presentar la propuesta a la MTA como punto de partida y como muestra del apoyo público a la numeración de salidas. No podemos garantizar que la MTA adopte los resultados, pero esperamos aportar una propuesta constructiva para mejorar la orientación en el metro. The Exit Project es totalmente independiente de la MTA y de otras entidades gubernamentales. Es gratuito y no tiene fines comerciales."
+    ],
+    "lifelong": [
+      "Quizá conozcas el metro como la palma de tu mano. Llevas años usando las mismas estaciones y sabes exactamente qué escalera te deja en la esquina que buscas. ¡Eso está muy bien! Los números de salida no buscan reemplazar ese conocimiento ni cambiar tu manera de usar el metro.",
+      "Pero Nueva York es una ciudad grande y nadie conoce todas sus estaciones por igual. Hasta quienes llevan toda la vida aquí se encuentran a veces en una estación desconocida. Los visitantes y quienes se mudan a Nueva York también son parte de lo que define a esta ciudad. Merecen un metro fácil de recorrer. Hacerle las cosas más fáciles a otra persona no le resta utilidad al metro para ti.",
+      "Hay otra ventaja práctica. En una emergencia, poder identificar una entrada o salida concreta puede facilitar que comuniques tu ubicación exacta y que los equipos de emergencia se coordinen. Numerar las salidas no resolverá todos los problemas de orientación, pero es una mejora relativamente sencilla que podría facilitar el uso de un sistema ya de por sí complejo."
+    ],
+    "feedback": "Podrás enviarnos comentarios antes de que se abra la votación al público. Por ahora, anota lo que te resultó confuso, lo que funcionó bien y cualquier problema de accesibilidad que hayas encontrado.",
+    "privacy": "No se requiere una cuenta. Los borradores, las preferencias, un identificador aleatorio del navegador, los identificadores para reintentos y los comprobantes se guardan en este navegador. Durante los períodos de votación abiertos, el servicio del proyecto en Cloudflare guarda las papeletas enviadas. Borrar los datos del navegador no elimina las papeletas enviadas. Consulta la Política de privacidad para más detalles.",
+    "terms": "The Exit Project es un proyecto cívico independiente. Los números propuestos no modifican la señalización oficial de las estaciones. Los términos y el método de votación pública se establecerán antes del lanzamiento.",
+    "updates": "Versión 0.1 · Numeración de salidas con mapa y lista sincronizados, interfaz en inglés y coreano, opciones de apariencia y revisión de papeletas."
+  },
+  "questions": [
+    {
+      "q": "¿Cómo funciona la votación?",
+      "paragraphs": [
+        "Cada semana de 2027 presentaremos un grupo de estaciones del metro y del Staten Island Railway. Podrás examinar sus entradas y salidas y asignarles números. Puedes elegir la distribución que te parezca más lógica."
+      ]
+    },
+    {
+      "q": "¿Qué pasa si me pierdo una semana?",
+      "paragraphs": [
+        "Solo se puede votar durante el período programado para cada estación. Una vez que termine, ya no podrás votar por esas estaciones. ¡Todavía quedarán muchas otras por las que votar durante el año!"
+      ]
+    },
+    {
+      "q": "¿Por qué se agrupan algunas estaciones?",
+      "paragraphs": [
+        "Algunas estaciones del metro están conectadas dentro de un complejo. Si puedes pasar de una estación a otra sin salir de la zona de pago, se numeran como un solo grupo.",
+        "Así evitamos que distintas partes del mismo complejo tengan una salida 1, una salida 2, etc. Cada acceso numerado debe poder identificarse sin ambigüedad."
+      ]
+    },
+    {
+      "q": "¿Qué pasa con los transbordos que requieren salir de la estación?",
+      "paragraphs": [
+        "Las estaciones conectadas por transbordos fuera de la zona de pago se tratan por separado. Aunque el transbordo sea gratuito, hay que salir de esa zona para cambiar de estación.",
+        "Cada estación puede tener su propia numeración. Por ejemplo, puedes salir de una estación por la salida 1 y entrar a la siguiente por su propio acceso 1."
+      ]
+    },
+    {
+      "q": "¿Las entradas y las salidas usan los mismos números?",
+      "paragraphs": [
+        "Sí. Cada punto de acceso numerado usa el mismo número al entrar y al salir."
+      ]
+    },
+    {
+      "q": "¿Por qué usar números en vez de letras?",
+      "paragraphs": [
+        "Por lo general, los números se reconocen con más facilidad en distintos idiomas que las etiquetas basadas en el alfabeto inglés. Eso es especialmente útil en una ciudad tan diversa como Nueva York.",
+        "También hay un motivo práctico. Algunos complejos tienen más de 26 entradas y salidas. Con letras haría falta seguir después de la Z con combinaciones como AA, AB y AC. Los números simplifican la tarea en los complejos grandes."
+      ]
+    },
+    {
+      "q": "¿Por qué numerar las salidas del metro?",
+      "paragraphs": [
+        "Los números pueden reducir la confusión en estaciones desconocidas, facilitar las indicaciones y ayudar a identificar entradas y salidas específicas durante una emergencia.",
+        "Esto también les puede servir a quienes viven aquí desde hace años, porque a veces pasan por estaciones que conocen poco."
+      ],
+      "linkPage": "lifelong",
+      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
+    },
+    {
+      "q": "¿Cómo se usarán los resultados de la votación?",
+      "paragraphs": [
+        "Al terminar la votación a finales de 2027, contaremos los votos y elaboraremos una propuesta de numeración estación por estación. Los números recomendados se basarán en las preferencias expresadas por los votantes.",
+        "El método exacto para resolver asignaciones en conflicto o con resultados muy reñidos todavía está en desarrollo.",
+        "Tenemos previsto presentar el informe final a la MTA."
+      ]
+    },
+    {
+      "q": "¿La MTA adoptará estos números?",
+      "paragraphs": [
+        "Esperamos que la MTA considere las recomendaciones, aunque no podemos garantizarlo.",
+        "The Exit Project no puede cambiar la señalización ni exigir que la MTA adopte un sistema de numeración. Queremos ofrecer una propuesta constructiva respaldada por la participación pública."
+      ]
+    },
+    {
+      "q": "¿The Exit Project está afiliado a la MTA?",
+      "paragraphs": [
+        "No. The Exit Project es una iniciativa cívica independiente sin afiliación, patrocinio ni respaldo de la MTA o de cualquier otra entidad gubernamental."
+      ]
+    },
+    {
+      "q": "¿Hay que pagar para participar?",
+      "paragraphs": [
+        "No. Votar es gratis. The Exit Project no tiene fines comerciales y no solicita donaciones."
+      ]
+    },
+    {
+      "q": "¿Cómo puedo apoyar a The Exit Project?",
+      "paragraphs": [
+        "¡Participa! Vota cuando se publiquen nuevas estaciones, comparte el proyecto e invita a tus amistades y a otras personas que usan el metro a participar.",
+        "Si tienes preguntas o sugerencias, visita la página de comentarios mediante el enlace al pie del sitio."
+      ],
+      "linkPage": "feedback",
+      "linkText": "Comentarios"
+    },
+    {
+      "q": "He vivido en Nueva York toda mi vida. ¿Para qué me sirven los números de salida?",
+      "paragraphs": [
+        "Aunque conozcas las estaciones que más usas, hay cientos de otras en el metro. Los números podrían facilitarle a cualquiera la orientación en estaciones desconocidas."
+      ],
+      "linkPage": "lifelong",
+      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
+    }
+  ],
+  "theme": "Tema",
+  "alternateGTheme": "G · Verde alternativo",
+  "themeDefault": "Predeterminado",
+  "serviceTheme": "Servicio {{service}}",
+  "sirTheme": "Staten Island Railway",
+  "shuttleTheme": "S · Tren lanzadera",
+  "mapUnavailable": "No hay coordenadas de las entradas para este ejemplo del archivo.",
+  "mapTileError": "No se pudieron cargar algunas partes del mapa. Aún puedes numerar todas las salidas usando la lista.",
+  "directory": {
+    "dateNotRevealed": "Aún sin revelar",
+    "countDefinition": "El total de salidas incluye todos los puntos de acceso registrados, incluso los que solo permiten entrar, excepto los ascensores. El recuento de ascensores incluye únicamente los de entrada.",
+    "searchLabel": "Buscar una estación",
+    "searchPlaceholder": "Estación, tren o ID de estación",
+    "results": "{{count}} de {{total}} filas",
+    "sorted": "Ordenado por {{column}}, en orden {{direction}}",
+    "ascending": "ascendente",
+    "descending": "descendente",
+    "sortAction": "Ordenar por {{column}}, en orden {{direction}}",
+    "columns": {
+      "name": "Estación o complejo",
+      "exits": "Salidas",
+      "elevators": "Ascensores",
+      "regularServices": "Servicios habituales",
+      "nightServices": "Servicios nocturnos adicionales",
+      "members": "Estaciones del complejo",
+      "ids": "ID de estación o complejo",
+      "votingDate": "Fecha de votación"
+    },
+    "boroughs": {
+      "M": "Manhattan",
+      "Bk": "Brooklyn",
+      "Q": "Queens",
+      "Bx": "El Bronx",
+      "SI": "Staten Island"
+    },
+    "unknown": "Desconocido",
+    "planned": "Previsto",
+    "noNightAdditions": "Sin servicios nocturnos adicionales",
+    "standalone": "Estación independiente",
+    "complexId": "Complejo:",
+    "stationIds": "Estaciones:",
+    "noResults": "No se encontraron estaciones",
+    "trySearch": "Prueba con otro nombre, tren o ID.",
+    "clearSearch": "Borrar búsqueda",
+    "tableLabel": "Directorio de estaciones del metro y del Staten Island Railway",
+    "tableHelp": "Selecciona un encabezado para ordenar. Desplázate horizontalmente para ver todas las columnas.",
+    "methodTitle": "Sobre los recuentos y los servicios",
+    "serviceDefinition": "Los servicios habituales incluyen viajes programados entre semana, los fines de semana, por la tarde y de servicio limitado. La columna de servicios nocturnos solo muestra rutas que no aparecen en la habitual. Una celda en blanco no indica que falte servicio nocturno. Se excluyen los cambios temporales. Las variantes locales y exprés comparten el mismo símbolo de ruta.",
+    "plannedDefinition": "T (Previsto) señala estaciones o complejos existentes donde se propone una parada o conexión con el tren T, incluida la ampliación prevista hasta 125th Street. El servicio aún no está operativo. Se excluyen las estaciones que aún no existen.",
+    "sourceDefinition": "Los recuentos se basan en los datos de entradas de la MTA de 2024, con correcciones documentadas de identificadores. Las estaciones de cada complejo y sus servicios se cotejaron con los datos de estaciones de la MTA y el horario habitual del 5 al 11 de octubre de 2026. Las entradas compartidas se cuentan una sola vez por complejo. «Desconocido» indica que faltan registros de entradas. Las filas aún no se pueden seleccionar.",
+    "loading": "Cargando directorio de estaciones…",
+    "stationId": "Estación:",
+    "complexIds": "Complejos:"
+  },
+  "updateNotes": {
+    "v0_9_2": [
+      "Añadimos soporte para español.",
+      "Rediseñamos la interfaz de usuario.",
+      "Corregimos inconsistencias visuales en los paneles de llegadas.",
+      "Añadimos una cuenta regresiva hasta el inicio de la votación.",
+      "Añadimos medidas para gestionar períodos de votación que se superponen.",
+      "Actualizamos cómo se muestran en el archivo las estaciones que aún no se han sometido a votación."
+    ],
+    "v0_9_1": [
+      "Rediseñamos la ventana de bienvenida para facilitar su uso."
+    ],
+    "v0_9": [
+      "Mejoramos la pantalla completa de los paneles de llegadas para mejorar la compatibilidad con iPadOS y visionOS.",
+      "Añadimos el registro de votos y medidas para evitar duplicados."
+    ],
+    "v0_8": [
+      "Añadimos contenido a las páginas Acerca del proyecto, Preguntas frecuentes, «Pero si he vivido aquí toda mi vida…», Política de privacidad y Términos de uso.",
+      "Corregimos problemas con el encabezado y el pie de página al configurar paneles de llegadas."
+    ],
+    "v0_7": [
+      "Añadimos paneles de salidas que puedes crear, ver y compartir para cualquier estación del metro de Nueva York o del Staten Island Railway.",
+      "Actualizamos el sitio para que Microsoft Edge lo reconozca como aplicación web progresiva (PWA)."
+    ],
+    "v0_6": [
+      "Simplificamos la página del archivo.",
+      "Completamos el primer borrador del calendario de votación.",
+      "Corregimos un problema que impedía que se mostrara el icono del sitio."
+    ],
+    "v0_5": [
+      "Mejoramos la interfaz de votación para que fuera más intuitiva.",
+      "Añadimos contenido al archivo."
+    ],
+    "v0_4": [
+      "Mejoramos las vistas previas al compartir enlaces por iMessage, Discord y otras aplicaciones compatibles.",
+      "Añadimos un icono para que el sitio sea más fácil de reconocer.",
+      "Aclaramos varias descripciones."
+    ],
+    "v0_3": [
+      "Añadimos mapas interactivos de estaciones con OpenStreetMap y Leaflet."
+    ],
+    "v0_2": [
+      "Introdujimos temas de color para mejorar la apariencia del sitio."
+    ],
+    "v0_1": [
+      "Publicamos la primera versión de The Exit Project."
+    ]
+  },
+  "board": {
+    "koreanClock": "Hora y minutos en coreano (24 horas)",
+    "koreanClock12": "Hora y minutos en coreano (12 horas)",
+    "koreanClockTime12": "{{period}} {{hour}}시 {{minute}}분",
+    "koreanClockTime": "{{hour}}시 {{minute}}분",
+    "showDirectionDetail": "Mostrar detalles del sentido",
+    "darkBoard": "Panel oscuro",
+    "noLedCustomization": "Este estilo no tiene opciones de personalización.",
+    "conditions": {
+      "clear": "Despejado",
+      "cloudy": "Nublado",
+      "rain": "Lluvia",
+      "snow": "Nieve",
+      "storm": "Tormenta eléctrica",
+      "fog": "Niebla o bruma",
+      "unknown": "Condiciones no disponibles"
+    },
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "copyLinkManual": "Copia este enlace para compartir el panel",
+    "beta": "Beta",
+    "singleStopTitle": "El estilo Metro de Seúl necesita un tramo de aproximación",
+    "singleStopHelp": "Elige un servicio o un sentido de andén que comparta un tramo de al menos dos paradas, o elige otro estilo de panel.",
+    "closeSettings": "Cerrar",
+    "viewerTitle": "Panel de salidas del metro",
+    "showEnglishStations": "Mostrar también los nombres de las estaciones en inglés",
+    "viewerSettings": "Configuración",
+    "websiteAppearance": "Apariencia del sitio",
+    "preview": "Vista previa",
+    "estimatedTrainPosition": "Posición estimada del tren",
+    "approach": "Sentido del andén",
+    "chooseApproach": "Elige un sentido de andén",
+    "title": "Panel de llegadas",
+    "loading": "Cargando llegadas…",
+    "station": "Estación",
+    "service": "Servicio",
+    "direction": "Sentido",
+    "mode": "Estilo del panel",
+    "information": "Información",
+    "color": "A todo color",
+    "led": "LED",
+    "seoul": "Metro de Seúl",
+    "fullscreen": "Pantalla completa",
+    "exit": "Salir de pantalla completa",
+    "unavailable": "Llegadas en tiempo real no disponibles",
+    "delayed": "Es posible que parte de la información de llegadas esté retrasada o no esté disponible",
+    "empty": "No hay llegadas previstas para esta selección",
+    "search": "Escribe el nombre de una estación",
+    "noStations": "No se encontraron estaciones",
+    "allServices": "Todos los servicios",
+    "platformGroups": "Grupos por andén",
+    "individualServices": "Servicios individuales",
+    "allDirections": "Todos los sentidos",
+    "moreSettings": "Personalización del panel",
+    "clockFormat": "Formato de hora",
+    "clock12": "Reloj de 12 horas",
+    "clock24": "Reloj de 24 horas",
+    "weather": "Tiempo",
+    "showWeather": "Mostrar el tiempo",
+    "units": "Unidades de temperatura",
+    "fahrenheit": "Fahrenheit (°F)",
+    "celsius": "Celsius (°C)",
+    "train": "Tren",
+    "arriving": "Llegando",
+    "minuteUnit": "min",
+    "directions": {
+      "Manhattan": "Manhattan",
+      "Downtown": "Hacia el sur de Manhattan",
+      "Uptown": "Hacia el norte de Manhattan",
+      "Outbound": "Desde el centro",
+      "Southbound": "Hacia el sur",
+      "Northbound": "Hacia el norte",
+      "Last Stop": "Última parada",
+      "Queens": "Queens",
+      "Brooklyn": "Brooklyn",
+      "Ferry": "Transbordador",
+      "South Shore": "South Shore",
+      "Coney Island": "Coney Island",
+      "Jamaica": "Jamaica",
+      "Inbound": "Hacia el centro",
+      "The Bronx": "El Bronx",
+      "Astoria": "Astoria",
+      "Middle Village": "Middle Village",
+      "New Lots": "New Lots",
+      "Flatbush": "Flatbush",
+      "Canarsie": "Canarsie",
+      "Far Rockaway": "Far Rockaway",
+      "Pelham Bay": "Pelham Bay",
+      "West Side": "Oeste de Manhattan",
+      "Rockaways": "Rockaways",
+      "Eastchester": "Eastchester",
+      "Bay Ridge": "Bay Ridge",
+      "Prospect Park": "Prospect Park",
+      "Rockaway Park": "Rockaway Park",
+      "Hudson Yards": "Hudson Yards",
+      "Franklin Av": "Franklin Av",
+      "Ozone Park": "Ozone Park",
+      "Van Cortlandt": "Van Cortlandt",
+      "Tottenville": "Tottenville",
+      "Westbound": "Hacia el oeste",
+      "Uptown & Queens": "Norte de Manhattan y Queens",
+      "Court Square": "Court Square",
+      "Woodlawn": "Woodlawn",
+      "Harlem": "Harlem",
+      "Grand Central": "Grand Central"
+    },
+    "chooseApproachForStation": "Selecciona un sentido arriba para ver las salidas de {{station}}.",
+    "chooseApproachHelp": "Selecciona un sentido arriba para ver las salidas."
+  },
+  "legal": {
+    "updated": "Última actualización",
+    "navigation": "Navegación de políticas",
+    "contents": "En esta página",
+    "providers": "Políticas y términos de los proveedores",
+    "voteNotice": "Consulta cómo se manejan tu papeleta y el identificador de tu navegador.",
+    "privacy": {
+      "description": "Cómo maneja The Exit Project las papeletas, el almacenamiento del navegador y los servicios externos.",
+      "sections": [
+        {
+          "id": "purpose",
+          "heading": "Sobre esta política",
+          "paragraphs": [
+            "The Exit Project es un proyecto comunitario independiente y sin fines comerciales que propone números para las entradas y salidas del metro de Nueva York. «Nosotros» se refiere a quienes mantienen el proyecto. No recopilamos información con fines publicitarios. Esta política describe el sitio actual, incluido el servicio de votación y el panel de llegadas."
+          ]
+        },
+        {
+          "id": "votes",
+          "heading": "Papeletas y envío",
+          "paragraphs": [
+            "Tu papeleta contiene los identificadores de las estaciones y de sus entradas y salidas, y los números que les asignas. Los borradores se guardan en este navegador por período de votación. Si envías tu papeleta durante un período abierto de 2027, el servicio de votación del proyecto en Cloudflare recibe la papeleta, un identificador aleatorio del navegador y un identificador de solicitud. La base de datos guarda la papeleta, el período, el comprobante, el identificador de solicitud, la hora de envío y un hash que combina el período con el identificador del navegador. No guarda el identificador original del navegador.",
+            "No se requiere una cuenta ni una dirección de correo electrónico. El código de votación no guarda direcciones IP, hashes de direcciones IP ni huellas digitales del navegador en la base de datos de papeletas. Se acepta un envío por identificador de navegador y por período. Esto no verifica tu identidad, ya que se puede eludir usando otro navegador o borrando sus datos. Si repites un envío idéntico, recuperas el mismo comprobante. El modo de prueba local usa otro servicio y otra base de datos. Los votos de prueba no cuentan como votos reales."
+          ]
+        },
+        {
+          "id": "storage",
+          "heading": "Almacenamiento del navegador y opciones",
+          "paragraphs": [
+            "El sitio usa localStorage con el prefijo mta-exit:v2 para guardar los borradores, si cerraste la introducción de un período, el idioma, la apariencia clara u oscura y el color de fondo. El panel de llegadas también guarda la estación, el estilo, el servicio, el sentido del andén, la vista de aproximación, el formato de hora, los detalles del sentido, el tema de color, la opción de mostrar el tiempo y la unidad de temperatura. Algunas opciones del panel también aparecen en fragmentos de URL que puedes compartir. La aplicación no sube estas preferencias a ningún servidor.",
+            "La aplicación no utiliza cookies ni incluye herramientas de analítica, rastreadores publicitarios ni integraciones de CAPTCHA. Las dependencias y fuentes habituales de la aplicación se sirven con el sitio. Los servicios externos sí reciben solicitudes de red, como se describe a continuación. Si bloqueas localStorage, las preferencias y los borradores no se conservan y no puedes enviar votos reales. Aun así, puedes explorar la papeleta.",
+            "Para los votos reales, localStorage también guarda un identificador aleatorio del navegador, identificadores de solicitud para recuperar envíos y los comprobantes. Para enviar un voto real, localStorage debe funcionar. Borrarlo elimina los identificadores y comprobantes locales, pero no elimina una papeleta enviada de la base de datos."
+          ]
+        },
+        {
+          "id": "providers",
+          "heading": "Alojamiento y solicitudes externas",
+          "paragraphs": [
+            "GitHub Pages aloja el sitio. GitHub registra y guarda las direcciones IP de quienes visitan el sitio por motivos de seguridad, incluso si no han iniciado sesión. Este tratamiento por parte de GitHub es independiente de los borradores locales del proyecto.",
+            "El servicio de votación funciona en Cloudflare Workers y guarda las papeletas enviadas en Cloudflare D1. Cloudflare recibe tu dirección IP y datos sobre la conexión y la solicitud. Los registros operativos y de solicitudes del proveedor están separados de la base de datos de papeletas. El código de votación no registra deliberadamente el contenido de las papeletas ni los identificadores de navegador. El tratamiento de datos por Cloudflare se rige por su propia política de privacidad.",
+            "Los mapas cargan las teselas directamente desde servicios de OpenStreetMap Foundation. Las solicitudes revelan tu IP, las áreas del mapa solicitadas y detalles de la solicitud del navegador, que pueden incluir la página de origen. No contienen los números que asignaste a las salidas.",
+            "El panel de llegadas consulta los datos de transporte directamente en los servidores de la MTA. Cuando activas el tiempo, solicita datos al Servicio Meteorológico Nacional de EE. UU. usando las coordenadas de la estación seleccionada, sin usar la ubicación de tu dispositivo. Estos proveedores reciben tu dirección IP y datos de la solicitud. La aplicación no solicita la geolocalización del dispositivo.",
+            "La página independiente de diagnóstico del mapa, leaflet-test.html, también carga archivos de Leaflet desde UNPKG a través de Cloudflare y teselas de OpenStreetMap. Esos proveedores reciben datos de conexión y de solicitud al abrir esa página. La aplicación principal incluye Leaflet localmente.",
+            "Cada proveedor gestiona sus registros, su almacenamiento y su tratamiento de datos según sus propias políticas. El proyecto no controla su conservación ni eliminación. Consulta los enlaces de abajo para leer las políticas vigentes."
+          ]
+        },
+        {
+          "id": "public",
+          "heading": "Información pública y enlaces compartidos",
+          "paragraphs": [
+            "La información sobre estaciones, los calendarios propuestos y cualquier resultado de ejemplo incluido son públicos. La papeleta actual no publica votos individuales ni calcula resultados públicos a partir de tus elecciones. Los borradores locales no son visibles públicamente a través del sitio. Cualquiera con acceso a tu perfil del navegador podría leer los datos guardados.",
+            "Al abrir servicios externos o seguir enlaces, se envían solicitudes a esos servicios. Evita incluir información personal sensible en comunicaciones públicas o enlaces que compartas."
+          ]
+        },
+        {
+          "id": "retention",
+          "heading": "Conservación, edición y eliminación",
+          "paragraphs": [
+            "Los borradores, las preferencias, los identificadores y los comprobantes no caducan automáticamente. Se conservan hasta que se sobrescriban, se borren mediante los controles de datos del sitio o los elimine el navegador. Puedes editar y restablecer los borradores antes de enviarlos. El envío no borra el borrador. Una papeleta real aceptada no se puede editar en esta interfaz.",
+            "Actualmente no hay un plazo de eliminación automática para las papeletas enviadas. Tampoco hay una opción para retirar o eliminar tu voto por tu cuenta. Borrar los datos del sitio en tu navegador solo elimina información local. Puede afectar a otros proyectos del mismo origen y no elimina los registros del servidor. Los registros de proveedores se rigen por los procedimientos de cada proveedor."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "Seguridad",
+          "paragraphs": [
+            "Usamos las herramientas de alojamiento y del navegador a disposición de este pequeño proyecto, pero no podemos garantizar la seguridad de un sitio, una conexión o el almacenamiento del navegador. Evita usar un perfil de navegador compartido para información que quieras mantener privada."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "Cambios en la política",
+          "paragraphs": [
+            "Actualizaremos esta página y su fecha de actualización cuando cambien estas prácticas. Antes de usar cualquier sistema nuevo para recopilar votos reales o prevenir abusos, actualizaremos su explicación. Leer esta política o navegar por el sitio no constituye consentimiento explícito al tratamiento de datos personales."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "description": "Términos de uso de The Exit Project, sus papeletas, mapas y propuestas comunitarias.",
+      "sections": [
+        {
+          "id": "purpose",
+          "heading": "Propósito e independencia",
+          "paragraphs": [
+            "The Exit Project es una iniciativa comunitaria independiente y sin fines comerciales que propone números para las entradas y salidas del metro de Nueva York. No está afiliada a la MTA ni a ninguna otra agencia de transporte y no cuenta con su respaldo. Puedes navegar, explorar los mapas y usar la papeleta para su propósito comunitario."
+          ]
+        },
+        {
+          "id": "voting",
+          "heading": "Uso adecuado y votación",
+          "paragraphs": [
+            "Asigna cada número disponible una sola vez por estación y completa la papeleta antes de enviarla. Puedes editar tus elecciones antes del envío. Solo se aceptan votos reales durante el período programado. Una vez aceptado, no puedes modificar tu voto en esta interfaz. Si te pierdes un período, no podrás votar después. Se acepta una papeleta por identificador de navegador y por período. Esto no verifica tu identidad. Los votos de prueba se guardan por separado y no cuentan.",
+            "No automatices la votación, manipules la participación o los resultados, eludas las medidas de protección, sobrecargues servicios externos ni interfieras con el sitio ni con otras personas. Quienes mantienen el proyecto pueden investigar presuntas manipulaciones, excluir votos manipulados de los resultados, restringir el uso abusivo y mantener o suspender funciones. Esto no implica que el sitio cuente con un sistema de vigilancia de votos o de verificación de identidad."
+          ]
+        },
+        {
+          "id": "results",
+          "heading": "Propuestas comunitarias y designaciones oficiales",
+          "paragraphs": [
+            "Los resultados y los números sugeridos son propuestas comunitarias de carácter consultivo. No establecen designaciones oficiales de entradas o salidas de la MTA ni obligan a ninguna entidad a adoptarlas. Los resultados de ejemplo incluidos no corresponden al recuento de las papeletas actuales."
+          ]
+        },
+        {
+          "id": "safety",
+          "heading": "Mapas y decisiones de viaje",
+          "paragraphs": [
+            "Los mapas, los inventarios de entradas, los detalles de accesibilidad, los horarios y las estimaciones de llegada pueden estar incompletos, desactualizados o contener errores. No dependas de este sitio para tomar decisiones de emergencia, accesibilidad u operación en tiempo real. Para tu viaje, consulta la información oficial, las señales y las indicaciones del personal."
+          ]
+        },
+        {
+          "id": "thirdParty",
+          "heading": "Servicios y derechos de terceros",
+          "paragraphs": [
+            "GitHub Pages, OpenStreetMap, los datos de la MTA, el Servicio Meteorológico Nacional de EE. UU. y la distribución de archivos de la página de diagnóstico a través de UNPKG son servicios de terceros sujetos a sus propios términos y políticas. Su disponibilidad está fuera del control del proyecto.",
+            "Los colaboradores de OpenStreetMap conservan los derechos sobre sus datos, que se ofrecen bajo la licencia Open Database License. Mantén la atribución requerida y cumple las condiciones aplicables al uso de teselas si reutilizas los mapas. Las licencias de contenido y software, marcas y demás derechos de terceros siguen vigentes. Estos términos no reclaman la propiedad de tus votos ni otorgan derechos sobre materiales de terceros."
+          ]
+        },
+        {
+          "id": "availability",
+          "heading": "Disponibilidad, exactitud y responsabilidad",
+          "paragraphs": [
+            "El servicio se ofrece según su disponibilidad, sin prometer acceso ininterrumpido, información sin errores, conservación de borradores en el navegador ni idoneidad para un fin concreto. En la medida que permita la legislación aplicable, quienes mantienen el proyecto excluyen las garantías y la responsabilidad por pérdidas derivadas del uso del sitio, de la imposibilidad de usarlo o de la confianza en su información. Esto no excluye derechos, garantías ni responsabilidades que la legislación aplicable no permita excluir."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "Cambios en el servicio y en los términos",
+          "paragraphs": [
+            "Quienes mantienen el proyecto pueden cambiar, pausar o retirar funciones a medida que evolucione. Los cambios en los términos aparecerán en esta página con una fecha actualizada. Consulta los términos vigentes cuando uses el servicio. La Política de privacidad explica por separado el tratamiento actual de la información. La navegación por el sitio no constituye consentimiento explícito al tratamiento de datos personales."
+          ]
+        }
+      ]
+    },
+    "links": [
+      "Declaración de privacidad de GitHub",
+      "Política de privacidad de OpenStreetMap Foundation",
+      "Política de privacidad de la MTA",
+      "Política de privacidad del Servicio Meteorológico Nacional de EE. UU.",
+      "Información sobre la distribución de archivos de UNPKG",
+      "Política de privacidad de Cloudflare",
+      "Derechos de autor y licencia de OpenStreetMap",
+      "Política de uso de teselas de OpenStreetMap",
+      "Términos de uso de OpenStreetMap Foundation",
+      "Términos y condiciones de la MTA",
+      "Aviso legal del Servicio Meteorológico Nacional de EE. UU."
+    ]
+  },
+  "planner": {
+    "title": "Calendario de votación de 2027",
+    "loading": "Cargando calendario…",
+    "outside": "Fechas fuera del calendario: {{entries}}. Estas entradas se excluyen de los totales.",
+    "columns": "Salidas, estaciones",
+    "aprilSpecial": "Votación especial del 1 de abril",
+    "opening": "Día de apertura",
+    "unknownCounts": "+ {{count}} recuentos de salidas desconocidos",
+    "unknownExits": "Cantidad de salidas desconocida",
+    "exits_one": "{{count}} salida",
+    "exits_other": "{{count}} salidas",
+    "totals": "{{exits}}, {{stations}}"
+  },
+  "specialBallotTitle": "Votación especial del 1 de abril · Numera las salidas",
+  "entranceTypes": {
+    "Stair": "Escalera",
+    "Elevator": "Ascensor",
+    "Ramp": "Rampa",
+    "Station House": "Edificio de la estación",
+    "Stair/Escalator": "Escalera fija y mecánica",
+    "Escalator": "Escalera mecánica",
+    "Easement - Street": "Acceso por servidumbre desde la calle",
+    "Easement - Passage": "Acceso por servidumbre desde un pasaje",
+    "Underpass": "Paso subterráneo",
+    "Walkway": "Paso peatonal",
+    "Overpass": "Paso elevado",
+    "Stair/Ramp": "Escalera y rampa",
+    "Stair/Ramp/Walkway": "Escalera, rampa y paso peatonal"
+  },
+  "votingWindow": {
+    "specialName": "Votación especial del Día de las Bromas de Abril",
+    "regular": {
+      "heading": "¡Aún estás a tiempo de votar!",
+      "body": "La votación para las estaciones del {{opening}} sigue abierta hasta el {{closes}}, inclusive.",
+      "action": "Vota por las estaciones del {{opening}}"
+    },
+    "special": {
+      "heading": "¡La diversión continúa!",
+      "body": "La votación especial del Día de las Bromas de Abril sigue abierta hasta el {{closes}}, inclusive.",
+      "action": "Vota por las estaciones del Día de las Bromas de Abril"
+    },
+    "final": {
+      "heading": "¡Tu última oportunidad de votar!",
+      "body": "La última votación de The Exit Project cierra el {{date}} a las {{time}}, hora del este de EE. UU.",
+      "countdown": "Tiempo restante para votar"
+    },
+    "concluded": "La votación ha concluido",
+    "inaccessible": "Esta votación no está disponible.",
+    "loading": "Comprobando la disponibilidad de la votación…",
+    "closed": "Esta votación ya cerró.",
+    "readOnly": "Puedes consultar estas salidas.",
+    "periodName": "Votación del {{date}}",
+    "status": {
+      "upcoming": "Próxima",
+      "open": "Abierta",
+      "closed": "Cerrada"
+    }
+  }
+}

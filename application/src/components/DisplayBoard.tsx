@@ -16,6 +16,8 @@ import './board-viewer.css';
 import { koreanBoardStation } from '../data/boardKoreanNames';
 
 const modes = ['information', 'color', 'led', 'seoul'] as const;
+const seoulMetroEnabled = false;
+const availableModes = modes.filter((mode): boolean => seoulMetroEnabled || mode !== 'seoul');
 const limits = { information: 6, color: 2, led: 4, seoul: 2 };
 
 const zone = 'America/New_York';
@@ -286,7 +288,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
     return boardPlatforms.has(id) ? id : '611';
   });
   const [mode, setMode] = useState<Mode>(() =>
-    modes.find(item => item === (shared.get('style') ?? saved('mode', ''))) ?? 'information');
+    availableModes.find(item => item === (shared.get('style') ?? saved('mode', ''))) ?? 'information');
   const [service, setService] = useState(() => {
     const value = shared.get('service') ?? (query ? 'all' : saved('service', 'all'));
     return value === 'all' || getTheme(value) || boardPlatforms.get(station)?.some(
@@ -322,16 +324,11 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
   const [presenting, setPresenting] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
   const settings = useRef<HTMLDialogElement>(null);
-  const language = i18n.resolvedLanguage === 'ko' ? 'ko' : 'en';
+  const language = i18n.resolvedLanguage ?? 'en';
   const name = (label: string) => {
     const base = label.replace(/ \([^()]+\)$/, '');
     return language === 'ko' && koreanNames[base] ? label.replace(base, koreanNames[base]) : label;
   };
-
-  useEffect(() => {
-    const requested = shared.get('lang');
-    if (requested && availableLanguages.has(requested)) void i18n.changeLanguage(requested);
-  }, [i18n, shared]);
 
   useEffect(() => {
     storage.write('board:clock-format', clockFormat);
@@ -484,7 +481,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
     params.set('weather', weatherEnabled ? 'on' : 'off');
     params.set('units', weatherUnit);
     params.set('englishStations', showEnglishStations ? 'on' : 'off');
-    if (approaches.includes(approach)) params.set('approach', approach);
+    if (mode === 'seoul' && approaches.includes(approach)) params.set('approach', approach);
     const url = new URL(window.location.href);
     url.hash = `/display-board?${params}`;
     try {
@@ -524,7 +521,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
       <fieldset className="board-styles">
         <legend>{t('board.mode')}</legend>
         <div className="board-style-grid">
-          {modes.map(item => <label key={item} className="board-style-card">
+          {availableModes.map(item => <label key={item} className="board-style-card">
             <input className="sr-only" type="radio" name="board-style" value={item}
               checked={mode === item} onChange={() => chooseMode(item)} />
             <span className="board-style-card-content">
@@ -683,7 +680,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
               {mode !== 'seoul' && bilingual ? <strong>{bilingual}</strong> : showDestinationDetail ? <>
                 <strong><BoardFitText text={forestHills ? name('Forest Hills') : destination} /></strong>
                 {terminusDetail && (mode !== 'color' || showDirectionDetail) && <small><BoardFitText text={terminusDetail} /></small>}
-              </> : <strong>{mode === 'seoul' ? <BoardFitText text={label ? directionName(label) : '–'} /> : destination}</strong>}
+              </> : <strong><BoardFitText text={mode === 'seoul' ? label ? directionName(label) : '–' : destination} /></strong>}
             </div>
             {mode === 'seoul' && <span className="board-terminus">{bilingual ?? <BoardFitText text={row.destination ? name(row.destination) : '–'} />}</span>}
             <span className="board-minutes">
