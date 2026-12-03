@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { availableLanguages, languages } from '../data/languages';
+import { availableLanguages, languageOptions } from '../data/languages';
 import type { Appearance } from '../state/usePreferences';
 import { PreferenceMenu } from './PreferenceMenu';
 import { appearanceIcons, appearances, globe } from './InterfaceIcon';
@@ -21,13 +21,6 @@ const features = ['calendar', 'numbers', 'train'] as const;
 
 export function IntroModal({ onClose, appearance, setAppearance, practiceStation }: IntroAppearanceProps & { onClose: () => void; practiceStation?: string }) {
     const { t, i18n } = useTranslation();
-    const languageOptions = languages.map(([code, name]) => ({
-        value: code,
-        label: name,
-        lang: code,
-        disabled: !availableLanguages.has(code),
-        description: !availableLanguages.has(code) ? t('soon') : undefined,
-    }));
     const ref = useRef<HTMLDialogElement>(null);
     const title = useRef<HTMLHeadingElement>(null);
 

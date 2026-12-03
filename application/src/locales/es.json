@@ -302,6 +302,11 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_3": [
+      "Corregimos un problema que ocultaba el nombre de la estación en el modo de pantalla completa de Safari en iPadOS.",
+      "Corregimos un error en la configuración de la página del panel de llegadas.",
+      "Corregimos un problema que impedía que el símbolo de línea de Staten Island Railway se mostrara correctamente."
+    ],
     "v0_9_2": [
       "Añadimos soporte para español.",
       "Rediseñamos la interfaz de usuario.",
@@ -373,15 +378,12 @@
     "singleStopTitle": "El estilo Metro de Seúl necesita un tramo de aproximación",
     "singleStopHelp": "Elige un servicio o un sentido de andén que comparta un tramo de al menos dos paradas, o elige otro estilo de panel.",
     "closeSettings": "Cerrar",
-    "viewerTitle": "Panel de salidas del metro",
     "showEnglishStations": "Mostrar también los nombres de las estaciones en inglés",
     "viewerSettings": "Configuración",
-    "websiteAppearance": "Apariencia del sitio",
     "preview": "Vista previa",
     "estimatedTrainPosition": "Posición estimada del tren",
     "approach": "Sentido del andén",
     "chooseApproach": "Elige un sentido de andén",
-    "title": "Panel de llegadas",
     "loading": "Cargando llegadas…",
     "station": "Estación",
     "service": "Servicio",

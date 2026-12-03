@@ -302,6 +302,11 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_3": [
+      "Fixed an issue where the station name was obscured in full-screen mode in Safari on iPadOS.",
+      "Fixed a bug with settings on the Arrival Board page.",
+      "Fixed an issue preventing the Staten Island Railway service bullet from displaying correctly."
+    ],
     "v0_9_2": [
       "Added Spanish language support.",
       "Redesigned the user interface.",
@@ -373,15 +378,12 @@
     "singleStopTitle": "Seoul Metro needs an approach",
     "singleStopHelp": "Choose a service or platform direction with a shared approach of at least two stops, or choose another board style.",
     "closeSettings": "Close",
-    "viewerTitle": "Subway Departure Board",
     "showEnglishStations": "Also show English station names",
     "viewerSettings": "Settings",
-    "websiteAppearance": "Website appearance",
     "preview": "Preview",
     "estimatedTrainPosition": "Estimated train position",
     "approach": "Platform direction",
     "chooseApproach": "Choose a platform direction",
-    "title": "Display Board",
     "loading": "Loading arrivals…",
     "station": "Station",
     "service": "Service",

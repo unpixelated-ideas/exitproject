@@ -139,37 +139,6 @@ main.board-page { max-width: none; padding: 0; }
 }
 .board-settings-heading { flex-wrap: wrap; }
 .board-settings-heading h2 { font-size: 1.2rem; letter-spacing: normal; }
-.board-website-appearance { border: 0; margin: 0.65rem 0; padding: 0; }
-.board-website-appearance legend { padding: 0; margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 600; }
-.board-appearance-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.15rem;
-  padding: 0.15rem;
-  border: 1px solid var(--viewer-border);
-  border-radius: 0.6rem;
-  background: var(--viewer-preview);
-}
-.board-appearance-options label { position: relative; cursor: pointer; }
-.board-appearance-options label span {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  border: 1px solid transparent;
-  border-radius: 0.4rem;
-  color: var(--viewer-muted);
-  font-size: 0.9rem;
-  padding: 0.25rem;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.board-appearance-options input:checked + span {
-  color: var(--viewer-ink);
-  background: var(--viewer-control);
-  border-color: var(--viewer-selected);
-  font-weight: 600;
-}
-.board-appearance-options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: -3px; }
 .board-upcoming { border-top: 1px solid var(--viewer-border); padding-top: 0.65rem; }
 .board-upcoming h3 { font-size: 0.9rem; }
 .board-upcoming p { margin-top: 0.2rem; color: var(--viewer-muted); font-size: 0.85rem; }
@@ -207,6 +176,12 @@ main.board-page { max-width: none; padding: 0; }
 }
 .display-board[data-presenting="true"]:fullscreen {
   --board-controls-height: env(safe-area-inset-top, 0px);
+}
+@media (any-pointer: coarse) {
+  .display-board[data-presenting="true"]:fullscreen {
+    /* Safari's native close button overlays the top edge in touch fullscreen. */
+    --board-controls-height: calc(3rem + env(safe-area-inset-top, 0px));
+  }
 }
 .display-board[data-presenting="true"] .board-preview,
 .display-board[data-presenting="true"] .board-preview-toolbar { display: contents; }

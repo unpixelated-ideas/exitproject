@@ -101,6 +101,8 @@
 [data-mode="information"] .board-minutes small { font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 
 [data-mode="color"] .board-panel {
+  --arrival-row-background: #fff;
+  --arrival-row-text: #000;
   max-width: 78rem;
   border: clamp(0.38rem, 1.1vw, 0.9rem) solid #161616;
   background: #000;
@@ -112,9 +114,9 @@
   gap: 0.32em;
   min-height: 10.7cqw;
   padding: 0.25em 0.35em;
-  background: #fff;
+  background: var(--arrival-row-background);
   border-bottom: 1px solid #000;
-  color: #000;
+  color: var(--arrival-row-text);
   font-size: clamp(1.05rem, 5.45cqw, 4rem);
   font-weight: 500;
 }
@@ -122,7 +124,11 @@
 [data-mode="color"] .board-rank { font-variant-numeric: tabular-nums; }
 [data-mode="color"] .board-footer { color: #fff; padding: 0; }
 [data-mode="color"] .board-footer time { padding: 0.2em 0.65em; background: #000; }
-[data-mode="color"] .board-footer [role="status"] { padding-inline: 0.65em; }
+[data-mode="color"] .board-footer [role="status"] {
+  padding: 0.2em 0.65em;
+  background: var(--arrival-row-background);
+  color: var(--arrival-row-text);
+}
 
 [data-mode="led"] .board-panel {
   position: relative;
@@ -244,10 +250,13 @@
 .board-clock-weather { display: inline-flex; align-items: baseline; white-space: nowrap; }
 .board-weather { display: inline-flex; align-items: baseline; gap: 0.25em; padding-inline-end: 0.65em; }
 
+[data-mode="color"] .board-panel[data-color-theme="dark"] {
+  --arrival-row-background: #151515;
+  --arrival-row-text: #fff;
+}
+
 [data-mode="color"] .board-panel[data-color-theme="dark"] .board-arrivals li {
-  background: #151515;
   border-bottom-color: #3b3b3b;
-  color: #fff;
 }
 
 .board-bilingual-station { display: block; min-width: 0; line-height: 1.12; }

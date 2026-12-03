@@ -5,12 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { getTheme } from '../data/themes';
 import { storage } from '../services/storage';
 import { ServiceBullet } from './ServiceBullet';
-import { availableLanguages, languages } from '../data/languages';
+import { availableLanguages, languageOptions } from '../data/languages';
 import { boardPlatforms, boardStations, destinationBorough, platformDirections, stationServices } from '../data/boardPlatforms';
 import { BoardFitText } from './BoardFitText';
 import { BoardServicePicker } from './BoardServicePicker';
 import { BoardStationSearch } from './BoardStationSearch';
-import type { Appearance } from '../state/usePreferences';
 import './display-board.css';
 import './board-viewer.css';
 import { koreanBoardStation } from '../data/boardKoreanNames';
@@ -276,11 +275,7 @@ function saved(key: string, fallback: string) {
   return typeof value === 'string' ? value : fallback;
 }
 
-export default function DisplayBoard({ query, appearance, setAppearance }: {
-  query?: string;
-  appearance: Appearance;
-  setAppearance: (appearance: Appearance) => void;
-}) {
+export default function DisplayBoard({ query }: { query?: string }) {
   const { t, i18n } = useTranslation();
   const [shared] = useState(() => new URLSearchParams(query));
   const [station, setStation] = useState(() => {
@@ -445,7 +440,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
   const singleStop = mode === 'seoul' && !needsApproach && !!first && trackStops.length < 2;
   const blocked = needsApproach || singleStop;
   const selected = stations.find(item => item.id === station);
-  const stationTitle = selected ? name(selected.name) : t('board.title');
+  const stationTitle = selected ? name(selected.name) : t('arrivalsBoard');
   const showDestinationDetail = mode === 'information' || mode === 'color';
   const showHeaderBullets = showDestinationDetail || mode === 'seoul' || mode === 'led';
   const stationServicesSuffix = showHeaderBullets ? stationTitle.match(/ \(([^()]+)\)$/) : null;
@@ -483,7 +478,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
     params.set('englishStations', showEnglishStations ? 'on' : 'off');
     if (mode === 'seoul' && approaches.includes(approach)) params.set('approach', approach);
     const url = new URL(window.location.href);
-    url.hash = `/display-board?${params}`;
+    url.hash = `/arrivals-board?${params}`;
     try {
       await navigator.clipboard.writeText(url.href);
       setCopyStatus('copied');
@@ -504,7 +499,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
   return <div className="display-board" data-mode={mode} data-presenting={presenting} ref={screen}>
     {!presenting && <>
       <div className="board-viewer-heading">
-        <div><a className="board-home-link" href="#/">← {t('backToProject')}</a><h1>{t('board.viewerTitle')}</h1></div>
+        <div><a className="board-home-link" href="#/">← {t('backToProject')}</a><h1>{t('arrivalsBoard')}</h1></div>
         <button className="board-viewer-action" onClick={() => settings.current?.showModal()}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
             <path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6" />
@@ -560,10 +555,13 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
         <option value="all">{t('board.allDirections')}</option>
         {directions.map(label => <option key={label} value={label}>{directionName(label)}</option>)}
       </select></label>}
-      <label>{t('language')}<select value={language} onChange={event => void i18n.changeLanguage(event.target.value)}>
-        {languages.filter(([code]) => availableLanguages.has(code)).map(([code, label]) => <option key={code} value={code} disabled={!availableLanguages.has(code)}>
-          {label}{availableLanguages.has(code) ? '' : ` · ${t('soon')}`}
-        </option>)}
+      <label>{t('language')}<select value={language} onChange={event => {
+        const value = event.target.value;
+        if (availableLanguages.has(value)) void i18n.changeLanguage(value);
+      }}>
+        {languageOptions.map(({ value, label, lang, disabled }) => (
+          <option key={value} value={value} lang={lang} dir="auto" disabled={disabled}>{label}</option>
+        ))}
       </select></label>
       </div>
       </div>
@@ -572,16 +570,6 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
           <h2 id="board-settings-title">{t('board.viewerSettings')}</h2>
           <button className="board-viewer-action">{t('board.closeSettings')}</button>
         </form>
-        <fieldset className="board-website-appearance">
-          <legend>{t('board.websiteAppearance')}</legend>
-          <div className="board-appearance-options">
-            {(['system', 'light', 'dark'] as const).map(value => <label key={value}>
-              <input className="sr-only" type="radio" name="board-website-theme" value={value}
-                checked={appearance === value} onChange={() => setAppearance(value)} />
-              <span>{t(value)}</span>
-            </label>)}
-          </div>
-        </fieldset>
         <div className="board-upcoming">
           <h3>{t('board.moreSettings')}</h3>
           {language === 'ko' && <div className="board-weather-settings">
@@ -649,7 +637,7 @@ export default function DisplayBoard({ query, appearance, setAppearance }: {
       }) : t('board.chooseApproachHelp')}</p>
     </section> : <section className="board-panel"
       data-color-theme={mode === 'color' && darkBoard ? 'dark' : undefined}
-      aria-label={t('board.title')}>
+      aria-label={t('arrivalsBoard')}>
       <div className="board-heading">
         <h1>{showHeaderBullets ? <>
           <BoardFitText text={stationServicesSuffix ? stationTitle.slice(0, stationServicesSuffix.index) : stationTitle} />

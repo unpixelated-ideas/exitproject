@@ -200,7 +200,13 @@ html[lang="ko"] .informational-page{word-break:keep-all;line-break:strict}
     overflow-wrap: anywhere;
     font-size: .9375rem;
 }
-.intro-pref-menu button:is(:hover, [aria-checked=true]) { background: var(--soft); }
+.intro-pref-menu button:not([aria-disabled="true"]):is(:hover, [aria-checked=true]) { background: var(--soft); }
+.intro-pref-menu button[aria-disabled="true"] {
+    color: color-mix(in srgb, var(--text) 53%, var(--panel));
+    font-weight: 400;
+    cursor: default;
+}
+.intro-pref-menu button[aria-disabled="true"]:hover { border-color: transparent; }
 .intro-pref-menu button:focus-visible { outline-offset: -3px; }
 .intro-pref-menu button svg { inline-size: 16px; block-size: 16px; }
 .theme-options {

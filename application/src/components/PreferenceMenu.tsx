@@ -6,7 +6,7 @@ export function PreferenceMenu({ label, icon, options, value, onSelect, selected
     accessory?: ReactNode;
     grid?: boolean;
     icon: ReactNode;
-    options: ReadonlyArray<{ value: string; label: string; lang?: string; disabled?: boolean; description?: string; content?: ReactNode; className?: string }>;
+    options: ReadonlyArray<{ value: string; label: string; lang?: string; disabled?: boolean; content?: ReactNode; className?: string }>;
     value: string;
     onSelect: (value: string) => void;
 }) {
@@ -90,7 +90,7 @@ export function PreferenceMenu({ label, icon, options, value, onSelect, selected
                                 onSelect(option.value);
                                 closeAndFocusTrigger();
                             }}>
-                            {option.content ?? <span><span lang={option.lang} dir="auto">{option.label}</span>{option.description && <> · {option.description}</>}</span>}
+                            {option.content ?? <span lang={option.lang} dir="auto">{option.label}</span>}
                             {option.value === value && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>}
                         </button>
                     ))}

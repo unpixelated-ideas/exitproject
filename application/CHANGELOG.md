@@ -1,5 +1,11 @@
 # Update Log
 
+## v0.9.3: December 2, 2026
+
+- Fixed an issue where the station name was obscured in full-screen mode in Safari on iPadOS.
+- Fixed a bug with settings on the Arrival Board page.
+- Fixed an issue preventing the Staten Island Railway service bullet from displaying correctly.
+
 ## v0.9.2: December 1, 2026
 
 - Added Spanish language support.
