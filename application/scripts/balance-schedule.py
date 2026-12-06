@@ -26,12 +26,16 @@ for i,r in enumerate(rows):
   if manual[r['id']] in dates:fixed[dates.index(manual[r['id']])].append(i)
  else:remaining.append(i)
 rng=random.Random(20271017)
-# 1,948 exits across 52 open dates: 24 dates at 38, 28 at 37.
-higher={d for i,d in enumerate(active) if (i+1)*24//52 > i*24//52}
+special_exits=sum(r['exits'] for r in rows if manual.get(r['id'])=='2027-04-01')
+total_exits=sum(r['exits'] for r in rows)
+# Give enough regular dates a 38th exit to cover the current inventory.
+higher_count=total_exits-special_exits-40*len(locked)-37*len(active)
+assert 0 <= higher_count <= len(active)
+higher={d for i,d in enumerate(active) if (i+1)*higher_count//len(active) > i*higher_count//len(active)}
 if '2027-11-29' not in higher:
  higher.remove(sorted(higher)[0]);higher.add('2027-11-29')
 targets=[40 if d in locked else 38 if d in higher else 37 for d in dates]
-assert sum(targets)+sum(r['exits'] for r in rows if manual.get(r['id'])=='2027-04-01')==2018
+assert sum(targets)+special_exits==total_exits
 for attempt in range(500):
  bins=[x.copy() for x in fixed]; totals=[sum(rows[i]['exits'] for i in b) for b in bins]
  order=sorted(remaining,key=lambda i: (-rows[i]['exits'],rng.random()))

@@ -1,8 +1,8 @@
 {
+  "exitLabel": {"osmCredit": "© Colaboradores de OpenStreetMap", "osmData": "Datos de las salidas (ODbL)", "source": "Fuente:", "showSource": "Mostrar la fuente de {{label}}"},
   "launch": {
     "soon": "La votación abre pronto",
     "opens": "La votación comienza el {{date}}",
-    "midnight": "00:00:01, hora del este de EE. UU.",
     "countdown": "Cuenta regresiva para el inicio de la votación",
     "days": "Días",
     "hours": "Horas",
@@ -105,6 +105,10 @@
   "listHelp": "Elige un número para cada punto de acceso. Puedes cambiarlo antes de enviar tu papeleta.",
   "pick": "Elegir un número",
   "clear": "Quitar número",
+  "accessDirection": {
+    "entranceOnly": "Solo entrada",
+    "exitOnly": "Solo salida"
+  },
   "numberLabel": "Número para {{description}}",
   "numberUsed": "{{number}} · en uso",
   "previous": "Estación anterior",
@@ -302,6 +306,11 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_4": [
+      "Añadimos etiquetas contextuales para todas las entradas y salidas.",
+      "Creamos páginas individuales para todas las estaciones.",
+      "Actualizamos el menú de temas para que las opciones sean más claras."
+    ],
     "v0_9_3": [
       "Corregimos un problema que ocultaba el nombre de la estación en el modo de pantalla completa de Safari en iPadOS.",
       "Corregimos un error en la configuración de la página del panel de llegadas.",
@@ -663,6 +672,55 @@
       "upcoming": "Próxima",
       "open": "Abierta",
       "closed": "Cerrada"
+    }
+  },
+  "stationDetail": {
+    "back": "Volver al archivo",
+    "title": "{{station}} · {{brand}}",
+    "defaultTitle": "Detalles de la estación · {{brand}}",
+    "shareDescription": "Explora las entradas y salidas de {{station}} con el Proyecto de Salidas.",
+    "loading": "Cargando los detalles de la estación…",
+    "notFound": "No se encontró la estación",
+    "noExits": "No hay ubicaciones de salida disponibles para esta estación.",
+    "mapTitle": "Mapa de entradas y salidas de {{station}}",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "closes": "Cierra el {{date}}",
+    "directedExit": "{{type}} · {{direction}}",
+    "labeledExit": "{{description}}, {{label}}",
+    "numberedExit": "Salida {{number}}, {{details}}",
+    "future": {
+      "status": "Votación más adelante en 2027",
+      "heading": "Esta estación formará parte de un próximo período de votación.",
+      "body": "Aún no se ha anunciado la fecha de votación de esta estación. Vuelve más adelante para consultar las novedades."
+    },
+    "month": {
+      "status": "Votación en {{month}}",
+      "heading": "La votación para esta estación será en {{month}}.",
+      "body": "La comunidad podrá votar por los números de salida de esta estación más adelante ese mes."
+    },
+    "countdown": {
+      "status": "La votación abre pronto",
+      "heading": "La votación para {{station}} abre pronto.",
+      "body": "La comunidad podrá empezar a votar por los números de salida de esta estación el {{date}}.",
+      "label": "Tiempo hasta que abra la votación"
+    },
+    "active": {
+      "status": "Votación en curso",
+      "heading": "Vota para {{station}}",
+      "body": "La comunidad está votando por los números de salida de esta estación.",
+      "action": "Ir a la página de inicio para votar"
+    },
+    "pending": {
+      "status": "Votación finalizada · Resultados pendientes",
+      "heading": "La votación para esta estación ha finalizado.",
+      "body": "El período de votación ha terminado. Los números de salida elegidos por la comunidad aparecerán aquí cuando estén disponibles los resultados."
+    },
+    "results": {
+      "status": "Votación finalizada",
+      "heading": "Resultados de la comunidad",
+      "body": "Estos son los números de salida que la comunidad eligió durante el período de votación para {{station}}.",
+      "disclaimer": "La comunidad eligió estos números de salida como parte del Proyecto de Salidas. No son designaciones oficiales de la MTA."
     }
   }
 }

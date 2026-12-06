@@ -19,7 +19,11 @@ export function ThemeSelector() {
     }
 
     return <PreferenceMenu label={t('theme')} icon={palette} grid value={theme} selectedLabel={label(theme)}
-        accessory={theme === 'default' ? undefined : <ServiceBullet id={theme} decorative />}
+        accessory={theme === 'default' ? (
+            <span className="default-theme-bullet" aria-hidden="true">
+                {['G', 'A', 'C', 'E'].map(service => <ServiceBullet key={service} id={service} decorative />)}
+            </span>
+        ) : <ServiceBullet id={theme} decorative />}
         options={themeChoices(theme).map(value => ({
             value,
             label: label(value),

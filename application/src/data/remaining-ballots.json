@@ -251,6 +251,7 @@
       {
         "id": "3-40.767360--73.920879",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -327,6 +328,7 @@
       {
         "id": "4-40.761296--73.925800",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -961,6 +963,7 @@
       {
         "id": "14-40.740792--73.989661",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -1351,6 +1354,7 @@
       {
         "id": "22-40.707429--74.013304",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -2188,6 +2192,19 @@
           "latitude": 40.6294674,
           "longitude": -74.0255076
         }
+      },
+      {
+        "id": "37-40.630230--74.025458",
+        "type": "Stair",
+        "accessDirection": "exitOnly",
+        "description": {
+          "en": "Stair · C",
+          "ko": "계단 · C"
+        },
+        "coordinates": {
+          "latitude": 40.6302302,
+          "longitude": -74.0254577
+        }
       }
     ],
     "metadata": {
@@ -2250,18 +2267,6 @@
         "coordinates": {
           "latitude": 40.623498,
           "longitude": -74.028204
-        }
-      },
-      {
-        "id": "38-40.630230--74.025458",
-        "type": "Stair",
-        "description": {
-          "en": "Stair · D",
-          "ko": "계단 · D"
-        },
-        "coordinates": {
-          "latitude": 40.6302302,
-          "longitude": -74.0254577
         }
       },
       {
@@ -2510,6 +2515,7 @@
       {
         "id": "43-40.654251--73.961909",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · A",
           "ko": "계단 · A"
@@ -2665,6 +2671,7 @@
       {
         "id": "48-40.629890--73.961825",
         "type": "Walkway",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Walkway · A",
           "ko": "Walkway · A"
@@ -2713,6 +2720,7 @@
       {
         "id": "48-40.629924--73.961584",
         "type": "Walkway",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Walkway · E",
           "ko": "Walkway · E"
@@ -2800,6 +2808,7 @@
       {
         "id": "49-40.625129--73.960969",
         "type": "Station House",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Station House · D",
           "ko": "역 출입구 · D"
@@ -2863,6 +2872,7 @@
       {
         "id": "50-40.617883--73.959585",
         "type": "Station House",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Station House · C",
           "ko": "역 출입구 · C"
@@ -2978,6 +2988,7 @@
       {
         "id": "52-40.599000--73.956024",
         "type": "Station House",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Station House · B",
           "ko": "역 출입구 · B"
@@ -3029,6 +3040,7 @@
       {
         "id": "53-40.595031--73.955274",
         "type": "Station House",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Station House · B",
           "ko": "역 출입구 · B"
@@ -5691,6 +5703,7 @@
       {
         "id": "107-40.705747--74.011554",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · A",
           "ko": "계단 · A"
@@ -5703,6 +5716,7 @@
       {
         "id": "107-40.706001--74.011497",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -5715,6 +5729,7 @@
       {
         "id": "107-40.706439--74.011263",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · C",
           "ko": "계단 · C"
@@ -7362,6 +7377,7 @@
       {
         "id": "144-40.865272--73.927478",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -7386,6 +7402,7 @@
       {
         "id": "144-40.865207--73.927245",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -7410,6 +7427,7 @@
       {
         "id": "144-40.865458--73.927036",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · F",
           "ko": "계단 · F"
@@ -7422,6 +7440,7 @@
       {
         "id": "144-40.865352--73.926973",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · G",
           "ko": "계단 · G"
@@ -8739,18 +8758,6 @@
           "latitude": 40.7629145,
           "longitude": -73.9854329
         }
-      },
-      {
-        "id": "162-40.761659--73.984329",
-        "type": "Easement - Street",
-        "description": {
-          "en": "Easement - Street · I",
-          "ko": "도로 연결 통로 · I"
-        },
-        "coordinates": {
-          "latitude": 40.7616592,
-          "longitude": -73.9843289
-        }
       }
     ],
     "metadata": {
@@ -9052,6 +9059,7 @@
       {
         "id": "165-40.746124--73.998187",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -9076,6 +9084,7 @@
       {
         "id": "165-40.745819--73.997838",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · F",
           "ko": "계단 · F"
@@ -10084,6 +10093,7 @@
       {
         "id": "183-40.678181--73.910874",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -10108,6 +10118,7 @@
       {
         "id": "183-40.678049--73.910666",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · F",
           "ko": "계단 · F"
@@ -11474,6 +11485,7 @@
       {
         "id": "205-40.592256--73.787409",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -12454,6 +12466,7 @@
       {
         "id": "218-40.832886--73.918837",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -17515,6 +17528,7 @@
       {
         "id": "294-40.884909--73.900660",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -17752,6 +17766,7 @@
       {
         "id": "297-40.869708--73.914955",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -18256,6 +18271,7 @@
       {
         "id": "307-40.807556--73.964013",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · A",
           "ko": "계단 · A"
@@ -18454,6 +18470,7 @@
       {
         "id": "309-40.799598--73.968097",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -19216,6 +19233,7 @@
       {
         "id": "319-40.746787--73.993955",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · A",
           "ko": "계단 · A"
@@ -19240,6 +19258,7 @@
       {
         "id": "319-40.746610--73.993573",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · C",
           "ko": "계단 · C"
@@ -19363,6 +19382,7 @@
       {
         "id": "321-40.741798--73.997594",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -19375,6 +19395,7 @@
       {
         "id": "321-40.741619--73.997168",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · F",
           "ko": "계단 · F"
@@ -19723,6 +19744,7 @@
       {
         "id": "326-40.719985--74.006941",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · C",
           "ko": "계단 · C"
@@ -19747,6 +19769,7 @@
       {
         "id": "326-40.719947--74.006625",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -21557,6 +21580,7 @@
       {
         "id": "358-40.640743--73.948597",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -21768,6 +21792,7 @@
       {
         "id": "360-40.853041--73.826991",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · D",
           "ko": "에스컬레이터 · D"
@@ -22239,6 +22264,7 @@
       {
         "id": "371-40.820614--73.891519",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · A",
           "ko": "계단 · A"
@@ -24107,6 +24133,18 @@
           "latitude": 40.7680987,
           "longitude": -73.96375124
         }
+      },
+      {
+        "id": "399-40.768410--73.963875",
+        "type": "Stair",
+        "description": {
+          "en": "Stair · G",
+          "ko": "계단 · G"
+        },
+        "coordinates": {
+          "latitude": 40.76841,
+          "longitude": -73.963875
+        }
       }
     ],
     "metadata": {
@@ -25558,6 +25596,7 @@
       {
         "id": "427-40.840815--73.879623",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · C",
           "ko": "에스컬레이터 · C"
@@ -25898,6 +25937,7 @@
       {
         "id": "431-40.822439--73.896530",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · C",
           "ko": "에스컬레이터 · C"
@@ -25950,6 +25990,7 @@
       {
         "id": "432-40.819379--73.901978",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · B",
           "ko": "계단 · B"
@@ -26249,6 +26290,7 @@
       {
         "id": "437-40.820161--73.936253",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · C",
           "ko": "계단 · C"
@@ -26261,6 +26303,7 @@
       {
         "id": "437-40.820602--73.935933",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · D",
           "ko": "계단 · D"
@@ -26576,6 +26619,7 @@
       {
         "id": "447-40.760018--73.828618",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · G",
           "ko": "에스컬레이터 · G"
@@ -26588,6 +26632,7 @@
       {
         "id": "447-40.759923--73.828576",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · H",
           "ko": "에스컬레이터 · H"
@@ -26600,6 +26645,7 @@
       {
         "id": "447-40.760064--73.828441",
         "type": "Escalator",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Escalator · I",
           "ko": "에스컬레이터 · I"
@@ -27200,6 +27246,7 @@
       {
         "id": "456-40.745531--73.903292",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · A",
           "ko": "에스컬레이터 · A"
@@ -29507,6 +29554,7 @@
       {
         "id": "complex-601-40.738027--74.000357",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · M",
           "ko": "계단 · M"
@@ -29531,6 +29579,7 @@
       {
         "id": "complex-601-40.737843--73.999916",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · O",
           "ko": "계단 · O"
@@ -31400,6 +31449,7 @@
       {
         "id": "complex-611-40.755794--73.986975",
         "type": "Easement - Street",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Easement - Street · AG",
           "ko": "도로 연결 통로 · AG"
@@ -33586,6 +33636,7 @@
       {
         "id": "complex-624-40.714184--74.008370",
         "type": "Stair",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Stair · E",
           "ko": "계단 · E"
@@ -34040,6 +34091,7 @@
       {
         "id": "complex-625-40.718156--73.988259",
         "type": "Easement - Street",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Easement - Street · E",
           "ko": "도로 연결 통로 · E"
@@ -34052,6 +34104,7 @@
       {
         "id": "complex-625-40.718998--73.987826",
         "type": "Easement - Street",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Easement - Street · F",
           "ko": "도로 연결 통로 · F"

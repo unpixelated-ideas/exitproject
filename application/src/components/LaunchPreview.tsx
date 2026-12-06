@@ -12,7 +12,6 @@ export function LaunchBanner({ now, station }: { now: number; station: string })
             <div>
                 <span className="eyebrow">{t('launch.soon')}</span>
                 <h2 id="launch-heading">{t('launch.opens', { date })}</h2>
-                <p className="muted">{t('launch.midnight')}</p>
             </div>
             <Countdown now={now} deadline={launchTime} label={t('launch.countdown')} />
         </div>

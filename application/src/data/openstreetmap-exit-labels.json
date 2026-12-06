@@ -1,0 +1,197 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "Open Database License (ODbL) 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "labels": {
+    "complex-612-40.758120--73.970958": {
+      "label": "Lexington Av & E 53 St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2297255262"
+      }
+    },
+    "complex-612-40.757365--73.969427": {
+      "label": "3 Av & E 53 St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2165157808"
+      }
+    },
+    "complex-612-40.757843--73.969527": {
+      "label": "3 Av & E 53 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1290043838"
+      }
+    },
+    "complex-612-40.757647--73.969628": {
+      "label": "3 Av & E 53 St (SW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1290043789"
+      }
+    },
+    "complex-619-40.725207--73.996562": {
+      "label": "Broadway & Houston St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7142969928"
+      }
+    },
+    "complex-619-40.725523--73.996356": {
+      "label": "Broadway & Houston St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5799471979"
+      }
+    },
+    "complex-619-40.724915--73.995288": {
+      "label": "Lafayette St & Houston St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7142969896"
+      }
+    },
+    "complex-619-40.725195--73.994898": {
+      "label": "Lafayette St & Houston St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7142969904"
+      }
+    },
+    "complex-619-40.725719--73.994592": {
+      "label": "Bleecker St & Mulberry St (SW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7142969918"
+      }
+    },
+    "complex-619-40.725757--73.994337": {
+      "label": "Bleecker St & Mulberry St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7142969917"
+      }
+    },
+    "complex-613-40.762296--73.968545": {
+      "label": "Lexington Av & E 59 St (SW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577486"
+      }
+    },
+    "complex-613-40.762073--73.968028": {
+      "label": "Lexington Av & E 59 St (SE street entrance)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577485"
+      }
+    },
+    "complex-613-40.762614--73.967381": {
+      "label": "Lexington Av & E 60 St (SE street entrance)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577489"
+      }
+    },
+    "304-40.826670--73.950523": {
+      "label": "Broadway & W 145 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584388996"
+      }
+    },
+    "304-40.826210--73.950393": {
+      "label": "Broadway & W 145 St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584388998"
+      }
+    },
+    "304-40.826531--73.950159": {
+      "label": "Broadway & W 145 St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584388997"
+      }
+    },
+    "438-40.814032--73.941120": {
+      "label": "Lenox Av & 135 St (SW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584417292"
+      }
+    },
+    "438-40.814316--73.940910": {
+      "label": "Lenox Av & 135 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584417290"
+      }
+    },
+    "438-40.813913--73.940829": {
+      "label": "Lenox Av & 135 St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584417291"
+      }
+    },
+    "438-40.814286--73.940560": {
+      "label": "Lenox Av & 135 St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584417289"
+      }
+    },
+    "392-40.804262--73.937656": {
+      "label": "Lexington Av & E 125 St (SW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577479"
+      }
+    },
+    "392-40.804177--73.937441": {
+      "label": "Lexington Av & E 125 St (SE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577478"
+      }
+    },
+    "392-40.804614--73.937402": {
+      "label": "Lexington Av & E 125 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577476"
+      }
+    },
+    "392-40.804538--73.937181": {
+      "label": "Lexington Av & E 125 St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577477"
+      }
+    },
+    "399-40.767989--73.964173": {
+      "label": "Lexington Av & E 68 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577480"
+      }
+    },
+    "399-40.767882--73.963918": {
+      "label": "Lexington Av & E 68 St (NE corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2296577481"
+      }
+    },
+    "318-40.750540--73.991353": {
+      "label": "7 Av & 33 St (NW corner)",
+      "primarySource": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3584398620"
+      }
+    }
+  }
+}

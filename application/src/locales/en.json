@@ -1,8 +1,8 @@
 {
+  "exitLabel": {"osmCredit": "© OpenStreetMap contributors", "osmData": "Exit label data (ODbL)", "source": "Source:", "showSource": "Show source for {{label}}"},
   "launch": {
     "soon": "Voting opens soon",
     "opens": "Voting begins {{date}}",
-    "midnight": "12:00:01 a.m. US Eastern Time",
     "countdown": "Countdown to the start of voting",
     "days": "Days",
     "hours": "Hours",
@@ -105,6 +105,10 @@
   "listHelp": "Choose a number for each location. You can change it anytime before submitting.",
   "pick": "Choose a number",
   "clear": "Clear number",
+  "accessDirection": {
+    "entranceOnly": "Entrance Only",
+    "exitOnly": "Exit Only"
+  },
   "numberLabel": "Number for {{description}}",
   "numberUsed": "{{number}} · in use",
   "previous": "Previous station",
@@ -302,6 +306,11 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_4": [
+      "Added contextual labels for all entrances and exits.",
+      "Created individual pages for all stations.",
+      "Updated the theme menu to make options clearer."
+    ],
     "v0_9_3": [
       "Fixed an issue where the station name was obscured in full-screen mode in Safari on iPadOS.",
       "Fixed a bug with settings on the Arrival Board page.",
@@ -648,5 +657,69 @@
       "open": "Open",
       "closed": "Closed"
     }
+  },
+  "stationDetail": {
+    "back": "Back to Archive",
+    "title": "{{station}} · {{brand}}",
+    "defaultTitle": "Station details · {{brand}}",
+    "shareDescription": "Explore the entrances and exits at {{station}} with the Exit Project.",
+    "loading": "Loading station details…",
+    "notFound": "Station not found",
+    "noExits": "No exit locations are available for this station.",
+    "mapTitle": "Entrance and exit map for {{station}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "closes": "Closes {{date}}",
+    "directedExit": "{{type}} · {{direction}}",
+    "labeledExit": "{{description}}, {{label}}",
+    "numberedExit": "Exit {{number}}, {{details}}",
+    "future": {
+      "status": "Voting later in 2027",
+      "heading": "This station will be part of a future voting period.",
+      "body": "The voting date for this station has not been announced yet. Check back for updates."
+    },
+    "month": {
+      "status": "Voting in {{month}}",
+      "heading": "Voting on this station is coming in {{month}}.",
+      "body": "The community will be able to vote on exit numbers for this station later this month."
+    },
+    "countdown": {
+      "status": "Voting opens soon",
+      "heading": "Voting on {{station}} opens soon.",
+      "body": "The community can start voting on exit numbers for this station on {{date}}.",
+      "label": "Time until voting opens"
+    },
+    "active": {
+      "status": "Voting in progress",
+      "heading": "Vote on {{station}}",
+      "body": "The community is currently voting on exit numbers for this station.",
+      "action": "Go to the home page to vote"
+    },
+    "pending": {
+      "status": "Voting concluded · Results pending",
+      "heading": "Voting has concluded for this station.",
+      "body": "The voting period has ended. The community-selected exit numbers will appear here once the results are available."
+    },
+    "results": {
+      "status": "Voting concluded",
+      "heading": "Community results",
+      "body": "These are the exit numbers chosen by the community during the voting period for {{station}}.",
+      "disclaimer": "These exit numbers were selected by the community as part of the Exit Project and are not official MTA exit designations."
+    }
+  },
+  "entranceTypes": {
+    "Stair": "Stair",
+    "Elevator": "Elevator",
+    "Ramp": "Ramp",
+    "Station House": "Station house",
+    "Stair/Escalator": "Stair and escalator",
+    "Escalator": "Escalator",
+    "Easement - Street": "Street easement",
+    "Easement - Passage": "Passage easement",
+    "Underpass": "Underpass",
+    "Walkway": "Walkway",
+    "Overpass": "Overpass",
+    "Stair/Ramp": "Stair and ramp",
+    "Stair/Ramp/Walkway": "Stair, ramp and walkway"
   }
 }

@@ -99,6 +99,7 @@
       {
         "id": "55-40.577998--73.960193",
         "type": "Escalator",
+        "accessDirection": "entranceOnly",
         "description": {
           "en": "Escalator · H",
           "ko": "에스컬레이터 · H"

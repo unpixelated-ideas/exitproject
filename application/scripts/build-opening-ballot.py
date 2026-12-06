@@ -19,6 +19,7 @@ for line, row in enumerate(entrances, 2):
         correction = corrections[line]
         assert all(row[key] == value for key, value in correction['expect'].items())
         row.update(correction['set'])
+entrances.extend(supplement['row'] for supplement in overrides['supplementalEntrances'])
 names_ko = {'180': '킹스턴–스룹 애비뉴', '236': '버겐 스트리트', '265': '그랜드 애비뉴–뉴타운', '320': '23번가', '368': '모리슨 애비뉴–사운드뷰', '443': '베이체스터 애비뉴'}
 names_ko.update({'55': '브라이턴 비치', '62': '55번가', '71': '8번 애비뉴', '278': '자메이카 센터–파슨스/아처', '327': '체임버스 스트리트', '383': '183번가', '392': '125번가', '409': '스프링 스트리트', '471': '34번가–허드슨 야즈'})
 result = []
@@ -32,6 +33,7 @@ for row in archive:
     station_id = row['stationIds'][0] if len(row['stationIds']) == 1 else row['id']
     source = [entry for entry in entrances if entry['Station ID'] in row['stationIds']]
     exits = []
+    one_way_access = {('YES', 'NO'): 'entranceOnly', ('NO', 'YES'): 'exitOnly'}
     for index, entry in enumerate(source):
         kind = entry['Entrance Type']
         assert kind in ['Stair', 'Ramp', 'Elevator', 'Station House', 'Stair/Escalator', 'Escalator', 'Easement - Street', 'Easement - Passage', 'Underpass', 'Walkway', 'Overpass', 'Stair/Ramp', 'Stair/Ramp/Walkway']
@@ -41,7 +43,8 @@ for row in archive:
         while ordinal:
             ordinal, digit = divmod(ordinal - 1, 26)
             label = chr(65 + digit) + label
-        exits.append({'id': f"{station_id}-{float(entry['Entrance Latitude']):.6f}-{float(entry['Entrance Longitude']):.6f}", 'type': kind, 'description': {'en': f'{kind} · {label}', 'ko': f"{type_ko} · {label}"}, 'coordinates': {'latitude': float(entry['Entrance Latitude']), 'longitude': float(entry['Entrance Longitude'])}})
+        access_direction = one_way_access.get((entry['Entry Allowed'], entry['Exit Allowed']))
+        exits.append({'id': f"{station_id}-{float(entry['Entrance Latitude']):.6f}-{float(entry['Entrance Longitude']):.6f}", 'type': kind, **({'accessDirection': access_direction} if access_direction else {}), 'description': {'en': f'{kind} · {label}', 'ko': f"{type_ko} · {label}"}, 'coordinates': {'latitude': float(entry['Entrance Latitude']), 'longitude': float(entry['Entrance Longitude'])}})
     assert len(exits) == row['exits'] + row['elevators']
     assert len({exit['id'] for exit in exits}) == len(exits)
     result.append({'id': station_id, 'stationId': station_id, 'gtfsStopId': row['members'][0]['gtfsStopIds'][0], 'name': {'en': row['name'], 'ko': names_ko.get(station_id, row['name'])}, 'services': row['regularServices'], 'exits': exits})

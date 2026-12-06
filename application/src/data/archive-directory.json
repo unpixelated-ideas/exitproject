@@ -1182,7 +1182,7 @@
       "stationIds": [
         "37"
       ],
-      "exits": 2,
+      "exits": 3,
       "elevators": 0,
       "regularServices": [
         "R"
@@ -1224,7 +1224,7 @@
       "stationIds": [
         "38"
       ],
-      "exits": 5,
+      "exits": 4,
       "elevators": 1,
       "regularServices": [
         "R"
@@ -5742,7 +5742,7 @@
       "stationIds": [
         "162"
       ],
-      "exits": 9,
+      "exits": 8,
       "elevators": 0,
       "regularServices": [
         "C",
@@ -14799,7 +14799,7 @@
       "stationIds": [
         "399"
       ],
-      "exits": 6,
+      "exits": 7,
       "elevators": 0,
       "regularServices": [
         "6"

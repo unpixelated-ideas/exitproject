@@ -362,6 +362,7 @@
       {
         "id": "443-40.879330--73.837858",
         "type": "Station House",
+        "accessDirection": "exitOnly",
         "description": {
           "en": "Station House · B",
           "ko": "역 출입구 · B"

@@ -44,6 +44,13 @@ def group(complex_id):
 with CSV.open(encoding='utf-8-sig', newline='') as file:
     entrance_rows = list(csv.DictReader(file))
 assert len(entrance_rows) == 2120
+supplements = overrides['supplementalEntrances']
+for supplement in supplements:
+    row = supplement['row']
+    expected_id = f"{row['Station ID']}-{float(row['Entrance Latitude']):.6f}-{float(row['Entrance Longitude']):.6f}"
+    assert supplement['exitId'] == expected_id
+    assert row['Entrance Type'] != 'Elevator'
+    entrance_rows.append(row)
 corrections = {item['csvLine']: item for item in overrides['entranceCorrections']}
 entrances = defaultdict(list)
 entrance_ids = set()
@@ -130,7 +137,8 @@ for group_id, members in members_by_group.items():
     })
 rows.sort(key=lambda row: int(row['id'].split('-')[1]))
 assert len(rows) == 444
-assert sum(row['exits'] or 0 for row in rows) == 2018
+exit_count = sum(row['exits'] or 0 for row in rows)
+assert exit_count == 2018 + len(supplements)
 assert sum(row['elevators'] or 0 for row in rows) == 102
 assert len(next(row for row in rows if row['id'] == 'complex-611')['members']) == 7
 ninety_six = next(row for row in rows if row['id'] == 'complex-157')
@@ -142,7 +150,7 @@ metadata = {
     'feedVersion': services['feed']['feed_version'],
     'feedValidThrough': '2026-10-31',
     'stationCount': len(by_id), 'subwayStationCount': 472, 'sirStationCount': 21,
-    'rowCount': len(rows), 'exitCount': 2018, 'elevatorCount': 102,
+    'rowCount': len(rows), 'exitCount': exit_count, 'elevatorCount': 102,
     'sources': [
         {'label': 'MTA stations', 'url': 'https://data.ny.gov/Transportation/MTA-Subway-Stations/39hk-dx4f'},
         {'label': 'MTA complexes', 'url': 'https://data.ny.gov/Transportation/MTA-Subway-Stations-and-Complexes/5f5g-n3cz'},
@@ -158,6 +166,7 @@ audit = {
     **metadata,
     'sourceHashes': {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in [CSV, SOURCE/'mta-stations.json', SOURCE/'mta-complexes.json', SOURCE/'gtfs_subway.zip', SOURCE/'overrides.json', SOURCE/'regular-service-additions.json']},
     'entranceCorrections': audit_corrections,
+    'supplementalEntrances': supplements,
     'withinComplexLineDiscrepancies': line_identifier_discrepancies,
     'stationsWithoutOwnEntranceRecords': [{'stationId': key, 'name': value[0]['stop_name'], 'complexId': value[0]['complex_id'], 'resolution': 'Retain constituent; count shared entrances at complex level.'} for key, value in by_id.items() if key not in covered_station_ids],
     'unknownCountRows': [row['id'] for row in rows if row['exits'] is None],
@@ -165,4 +174,4 @@ audit = {
     'duplicateEntranceRecords': 0,
 }
 save(SOURCE/'reconciliation.json', audit)
-print(f"Built {len(rows)} complexes: 493 stations, 2018 access points, 102 entrance elevators. {len(audit_corrections)} documented record corrections.")
+print(f"Built {len(rows)} complexes: 493 stations, {exit_count} access points, 102 entrance elevators. {len(audit_corrections)} documented record corrections.")

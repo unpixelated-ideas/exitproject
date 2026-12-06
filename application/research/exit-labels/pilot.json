@@ -1,0 +1,627 @@
+[
+  {
+    "station": "135 St (2, 3)",
+    "exitId": "438-40.814032--73.941120",
+    "coordinates": {
+      "latitude": 40.8140321,
+      "longitude": -73.9411204
+    },
+    "type": "Stair",
+    "label": "Lenox Av & 135 St (SW corner)",
+    "primarySource": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/3584417292",
+      "recordId": "3584417292",
+      "distanceMetres": 0.3,
+      "originalText": "Lenox Avenue & 135th Street at Southwest Corner"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27438%27+AND+entrance_latitude%3D40.8140321+AND+entrance_longitude%3D-73.9411204",
+        "originalText": "Stair"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/1055",
+        "recordId": "1055",
+        "originalText": "Lenox Ave / 135th St / SW",
+        "distanceMetres": 0.9
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=224"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "OSM separates the stair from the nearby elevator.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "135 St (2, 3)",
+    "exitId": "438-40.814316--73.940910",
+    "coordinates": {
+      "latitude": 40.814316,
+      "longitude": -73.94091
+    },
+    "type": "Stair",
+    "label": "Lenox Av & 135 St (NW corner)",
+    "primarySource": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/3584417290",
+      "recordId": "3584417290",
+      "distanceMetres": 0.9,
+      "originalText": "Lenox Avenue & 135th Street at Northwest Corner"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27438%27+AND+entrance_latitude%3D40.814316+AND+entrance_longitude%3D-73.94091",
+        "originalText": "Stair"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/1056",
+        "recordId": "1056",
+        "originalText": "Lenox Ave / 135th St / NW",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=224"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "One stair matched on this corner.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "135 St (2, 3)",
+    "exitId": "438-40.813913--73.940829",
+    "coordinates": {
+      "latitude": 40.8139129,
+      "longitude": -73.9408289
+    },
+    "type": "Stair",
+    "label": "Lenox Av & 135 St (SE corner)",
+    "primarySource": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/3584417291",
+      "recordId": "3584417291",
+      "distanceMetres": 1.1,
+      "originalText": "Lenox Avenue & 135th Street at Southeast Corner"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27438%27+AND+entrance_latitude%3D40.8139129+AND+entrance_longitude%3D-73.9408289",
+        "originalText": "Stair"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/1713",
+        "recordId": "1713",
+        "originalText": "Lenox Ave / 135th St / SE",
+        "distanceMetres": 1.9
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=224"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Three sources support the corner.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "135 St (2, 3)",
+    "exitId": "438-40.814286--73.940560",
+    "coordinates": {
+      "latitude": 40.8142863,
+      "longitude": -73.94056
+    },
+    "type": "Stair",
+    "label": "Lenox Av & 135 St (NE corner)",
+    "primarySource": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/3584417289",
+      "recordId": "3584417289",
+      "distanceMetres": 2.9,
+      "originalText": "Lenox Avenue & 135th Street at Northeast Corner"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27438%27+AND+entrance_latitude%3D40.8142863+AND+entrance_longitude%3D-73.94056",
+        "originalText": "Stair"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/1714",
+        "recordId": "1714",
+        "originalText": "Lenox Ave / 135th St / NE",
+        "distanceMetres": 12.0
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=224"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Historical NE stair is approximately 12 m away and much closer to the current elevator. The current stair, named OSM node, and station page agree on the corner. Historical point excluded as a physical match.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "190 St (A)",
+    "exitId": "145-40.858902--73.934222",
+    "coordinates": {
+      "latitude": 40.858902,
+      "longitude": -73.9342217
+    },
+    "type": "Stair",
+    "label": "Fort Washington Av at Margaret Corbin Circle",
+    "primarySource": {
+      "name": "nycsubway.org",
+      "url": "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line#190th_Street"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27145%27+AND+entrance_latitude%3D40.858902+AND+entrance_longitude%3D-73.9342217",
+        "originalText": "Stair"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/279",
+        "recordId": "279",
+        "originalText": "Fort Washington Ave / Margaret Corbin Dr / SE",
+        "distanceMetres": 1.8
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2072447252",
+        "recordId": "2072447252",
+        "distanceMetres": 19.7,
+        "originalText": "190th St (A)"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Higher Fort Tryon Park approach. The OSM node is about 20 m east at the same approach and names the station only. Omitted the historical SE corner and used the independently documented circle landmark.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "190 St (A)",
+    "exitId": "145-40.858899--73.932702",
+    "coordinates": {
+      "latitude": 40.858899,
+      "longitude": -73.932702
+    },
+    "type": "Station House",
+    "label": "Bennett Av near 192 St",
+    "primarySource": {
+      "name": "nycsubway.org",
+      "url": "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line#190th_Street"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27145%27+AND+entrance_latitude%3D40.858899+AND+entrance_longitude%3D-73.932702",
+        "originalText": "Station House"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/278",
+        "recordId": "278",
+        "originalText": "Fort Washington Ave / 192nd St / NW",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2840467429",
+        "recordId": "2840467429",
+        "distanceMetres": 0.5,
+        "originalText": "190th St (A) lower level"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Lower tunnel portal. Historical coordinates are exact but Fort Washington Ave is on the upper approach. OSM identifies a lower level. Used the factual Bennett Avenue location independently described by nycsubway.org.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "191 St (1)",
+    "exitId": "300-40.856413--73.932605",
+    "coordinates": {
+      "latitude": 40.856413,
+      "longitude": -73.932605
+    },
+    "type": "Station House",
+    "label": "Broadway & 190 St (pedestrian tunnel)",
+    "primarySource": {
+      "name": "NYC Department of Transportation",
+      "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/731",
+      "recordId": "731",
+      "originalText": "Broadway / 190th St / NE",
+      "distanceMetres": 0.0
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27300%27+AND+entrance_latitude%3D40.856413+AND+entrance_longitude%3D-73.932605",
+        "originalText": "Station House"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7578364013",
+        "recordId": "7578364013",
+        "distanceMetres": 1.0
+      },
+      {
+        "name": "NYC DOT 191st Street Tunnel notice",
+        "url": "https://www.nyc.gov/html/dot/html/pr2023/dot-search-artists-beautify-street.shtml"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "DOT confirms the Broadway tunnel mouth. Historical record says Ramp while MTA says Station House. Exact coordinates and tunnel context establish the same access point.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "191 St (1)",
+    "exitId": "300-40.855374--73.929536",
+    "coordinates": {
+      "latitude": 40.855374,
+      "longitude": -73.929536
+    },
+    "type": "Station House",
+    "label": "St Nicholas Av & 191 St (SW corner)",
+    "primarySource": {
+      "name": "NYC Department of Transportation",
+      "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/730",
+      "recordId": "730",
+      "originalText": "Saint Nicholas Ave / 191st St / SW",
+      "distanceMetres": 0.0
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27300%27+AND+entrance_latitude%3D40.855374+AND+entrance_longitude%3D-73.929536",
+        "originalText": "Station House"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7578364011",
+        "recordId": "7578364011",
+        "distanceMetres": 1.9
+      },
+      {
+        "name": "NYC DOT 191st Street Tunnel notice",
+        "url": "https://www.nyc.gov/html/dot/html/pr2023/dot-search-artists-beautify-street.shtml"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Historical Door aligns exactly with the current Station House. DOT corroborates St Nicholas Avenue and OSM maps the entrance.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "York St (F)",
+    "exitId": "235-40.701380--73.986655",
+    "coordinates": {
+      "latitude": 40.70138,
+      "longitude": -73.986655
+    },
+    "type": "Stair",
+    "label": "Jay St & York St (SW corner)",
+    "primarySource": {
+      "name": "NYC Department of Transportation",
+      "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/548",
+      "recordId": "548",
+      "originalText": "Jay St / York St / SW",
+      "distanceMetres": 0.0
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%27235%27+AND+entrance_latitude%3D40.70138+AND+entrance_longitude%3D-73.986655",
+        "originalText": "Stair"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3134691329",
+        "recordId": "3134691329",
+        "distanceMetres": 3.3,
+        "originalText": "all F,<F> trains"
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=F18"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Ranked spatial candidates, manual confirmation",
+    "lastVerified": "2026-12-05",
+    "researchNotes": "Unique staircase and exact historical attribute coordinates. The OSM note describes train service without naming the exit.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "Astoria–Ditmars Blvd (N, W)",
+    "exitId": "1-40.774937--73.912345",
+    "coordinates": {
+      "latitude": 40.7749371,
+      "longitude": -73.9123447
+    },
+    "type": "Stair",
+    "label": "31 St & 23 Av (west side, south stair)",
+    "primarySource": {
+      "name": "Independently researched",
+      "url": "https://www.google.com/maps/search/?api=1&query=40.7749371,-73.9123447"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%271%27+AND+entrance_latitude%3D40.7749371+AND+entrance_longitude%3D-73.9123447",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/4",
+        "distanceMetres": 0.66,
+        "originalText": "31st St / 23rd Ave / NW"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424746",
+        "distanceMetres": 0.12,
+        "originalText": ""
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=R01",
+        "cornerMatches": 2
+      },
+      {
+        "name": "Google Maps pin",
+        "url": "https://www.google.com/maps/search/?api=1&query=40.7749371,-73.9123447"
+      },
+      {
+        "name": "Apple Maps pin",
+        "url": "https://maps.apple.com/?ll=40.7749371,-73.9123447&z=19"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Educated guess from mapped ballot pin",
+    "lastVerified": "2026-12-06",
+    "researchNotes": "Educated guess: Google Maps and Apple Maps web did not establish a unique match to this ballot pin. Label inferred from the entrance records, available station references and location of the pin.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "Astoria–Ditmars Blvd (N, W)",
+    "exitId": "1-40.774809--73.912162",
+    "coordinates": {
+      "latitude": 40.7748094,
+      "longitude": -73.9121624
+    },
+    "type": "Stair",
+    "label": "31 St & 23 Av (east side, south stair)",
+    "primarySource": {
+      "name": "Independently researched",
+      "url": "https://www.google.com/maps/search/?api=1&query=40.7748094,-73.9121624"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%271%27+AND+entrance_latitude%3D40.7748094+AND+entrance_longitude%3D-73.9121624",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/2",
+        "distanceMetres": 0.96,
+        "originalText": "31st St / 23rd Ave / NE"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424745",
+        "distanceMetres": 0.07,
+        "originalText": ""
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=R01",
+        "cornerMatches": 2
+      },
+      {
+        "name": "Google Maps pin",
+        "url": "https://www.google.com/maps/search/?api=1&query=40.7748094,-73.9121624"
+      },
+      {
+        "name": "Apple Maps pin",
+        "url": "https://maps.apple.com/?ll=40.7748094,-73.9121624&z=19"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Educated guess from mapped ballot pin",
+    "lastVerified": "2026-12-06",
+    "researchNotes": "Educated guess: Google Maps and Apple Maps web did not establish a unique match to this ballot pin. Label inferred from the entrance records, available station references and location of the pin.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "Astoria–Ditmars Blvd (N, W)",
+    "exitId": "1-40.775172--73.912058",
+    "coordinates": {
+      "latitude": 40.775172,
+      "longitude": -73.9120581
+    },
+    "type": "Stair",
+    "label": "31 St & 23 Av (west side, north stair)",
+    "primarySource": {
+      "name": "Independently researched",
+      "url": "https://www.google.com/maps/search/?api=1&query=40.775172,-73.9120581"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%271%27+AND+entrance_latitude%3D40.775172+AND+entrance_longitude%3D-73.9120581",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/1",
+        "distanceMetres": 2.89,
+        "originalText": "31st St / 23rd Ave / NW"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424740",
+        "distanceMetres": 0.63,
+        "originalText": ""
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=R01",
+        "cornerMatches": 2
+      },
+      {
+        "name": "Google Maps pin",
+        "url": "https://www.google.com/maps/search/?api=1&query=40.775172,-73.9120581"
+      },
+      {
+        "name": "Apple Maps pin",
+        "url": "https://maps.apple.com/?ll=40.775172,-73.9120581&z=19"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Educated guess from mapped ballot pin",
+    "lastVerified": "2026-12-06",
+    "researchNotes": "Educated guess: Google Maps and Apple Maps web did not establish a unique match to this ballot pin. Label inferred from the entrance records, available station references and location of the pin.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "Astoria–Ditmars Blvd (N, W)",
+    "exitId": "1-40.775048--73.911877",
+    "coordinates": {
+      "latitude": 40.7750479,
+      "longitude": -73.911877
+    },
+    "type": "Stair",
+    "label": "31 St & 23 Av (east side, north stair)",
+    "primarySource": {
+      "name": "Independently researched",
+      "url": "https://www.google.com/maps/search/?api=1&query=40.7750479,-73.911877"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%271%27+AND+entrance_latitude%3D40.7750479+AND+entrance_longitude%3D-73.911877",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/3",
+        "distanceMetres": 2.81,
+        "originalText": "31st St / 23rd Ave / NE"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424736",
+        "distanceMetres": 0.96,
+        "originalText": ""
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=R01",
+        "cornerMatches": 2
+      },
+      {
+        "name": "Google Maps pin",
+        "url": "https://www.google.com/maps/search/?api=1&query=40.7750479,-73.911877"
+      },
+      {
+        "name": "Apple Maps pin",
+        "url": "https://maps.apple.com/?ll=40.7750479,-73.911877&z=19"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Educated guess from mapped ballot pin",
+    "lastVerified": "2026-12-06",
+    "researchNotes": "Educated guess: Google Maps and Apple Maps web did not establish a unique match to this ballot pin. Label inferred from the entrance records, available station references and location of the pin.",
+    "approvedForPublication": true
+  },
+  {
+    "station": "Astoria–Ditmars Blvd (N, W)",
+    "exitId": "1-40.774910--73.911988",
+    "coordinates": {
+      "latitude": 40.7749098,
+      "longitude": -73.9119884
+    },
+    "type": "Easement - Passage",
+    "label": "31 St & 23 Av (east-side passage)",
+    "primarySource": {
+      "name": "Independently researched",
+      "url": "https://www.google.com/maps/search/?api=1&query=40.7749098,-73.9119884"
+    },
+    "supplementarySources": [
+      {
+        "name": "MTA Open Data",
+        "url": "https://data.ny.gov/resource/i9wp-a4ja.json?%24where=station_id%3D%271%27+AND+entrance_latitude%3D40.7749098+AND+entrance_longitude%3D-73.9119884",
+        "distanceMetres": 0.0
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/3",
+        "distanceMetres": 15.21,
+        "originalText": "31st St / 23rd Ave / NE"
+      },
+      {
+        "name": "NYC Department of Transportation",
+        "url": "https://a841-dotweb01.nyc.gov/arcgis/rest/services/GAZETTEER/Subway_Entrances/MapServer/0/2",
+        "distanceMetres": 17.62,
+        "originalText": "31st St / 23rd Ave / NE"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424736",
+        "distanceMetres": 17.09,
+        "originalText": ""
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3116424745",
+        "distanceMetres": 18.41,
+        "originalText": ""
+      },
+      {
+        "name": "Big Apple Subway Map",
+        "url": "https://www.dougandadrienne.info/subway/station.php?stopId=R01",
+        "cornerMatches": 0
+      },
+      {
+        "name": "Google Maps pin",
+        "url": "https://www.google.com/maps/search/?api=1&query=40.7749098,-73.9119884"
+      },
+      {
+        "name": "Apple Maps pin",
+        "url": "https://maps.apple.com/?ll=40.7749098,-73.9119884&z=19"
+      }
+    ],
+    "verificationStatus": "accepted",
+    "verificationMethod": "Educated guess from mapped ballot pin",
+    "lastVerified": "2026-12-06",
+    "researchNotes": "Educated guess: Google Maps and Apple Maps web did not establish a unique match to this ballot pin. Label inferred from the entrance records, available station references and location of the pin.",
+    "approvedForPublication": true
+  }
+]

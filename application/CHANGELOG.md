@@ -1,5 +1,11 @@
 # Update Log
 
+## v0.9.4: December 6, 2026
+
+- Added contextual labels for all entrances and exits.
+- Created individual pages for all stations.
+- Updated the theme menu to make options clearer.
+
 ## v0.9.3: December 2, 2026
 
 - Fixed an issue where the station name was obscured in full-screen mode in Safari on iPadOS.

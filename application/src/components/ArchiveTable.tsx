@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { availableVotingPeriods, periodStatus } from '../data/schedule';
 import { archiveDateVisibility } from '../domain/archiveDates';
 import { useTranslation } from 'react-i18next';
-import directory from '../data/archive-directory.json';
-import { archiveColumns, groupArchiveServices, matchesArchiveSearch, sortArchiveRows, type ArchiveRow, type ArchiveSortKey, type SortDirection } from '../domain/archive';
+import { archiveRows as rows } from '../domain/stationDetails';
+import { InterfaceIcon } from './InterfaceIcon';
+import { archiveColumns, groupArchiveServices, matchesArchiveSearch, sortArchiveRows, type ArchiveSortKey, type SortDirection } from '../domain/archive';
 import { ServiceBullet } from './ServiceBullet';
 
-const rows: ArchiveRow[] = directory.rows;
 // Neighborhood labels supplied by the user, keyed by original MTA station ID.
 const neighborhoods: Record<string, string[]> = {
   '144': ['Fort George'], '145': ['Fort George', 'Hudson Heights'],
@@ -72,7 +72,7 @@ export function ArchiveTable({ now }: { now: number | null }) {
           </button>
         </th>)}</tr></thead>
         <tbody>{visibleRows.length ? visibleRows.map(row => <tr key={row.id}>
-          <th scope="row"><span className="archive-station-name">{row.name}</span><span className="archive-station-context">{t(`directory.boroughs.${row.borough}`)}{row.members.length === 1 && row.borough !== 'SI' ? ` · ${row.members[0].lines.join(' / ')}` : ''}</span>{row.stationIds.some(id => neighborhoods[id]) && <span className="archive-neighborhood">{row.stationIds.flatMap(id => neighborhoods[id] ?? []).join(' · ')}</span>}</th>
+          <th scope="row"><a className="archive-station-name archive-station-link" href={`#/station/${row.id}`}><bdi>{row.name}</bdi><InterfaceIcon name="chevron" /></a><span className="archive-station-context">{t(`directory.boroughs.${row.borough}`)}{row.members.length === 1 && row.borough !== 'SI' ? ` · ${row.members[0].lines.join(' / ')}` : ''}</span>{row.stationIds.some(id => neighborhoods[id]) && <span className="archive-neighborhood">{row.stationIds.flatMap(id => neighborhoods[id] ?? []).join(' · ')}</span>}</th>
           <td className="archive-count">{row.exits ?? t('directory.unknown')}</td>
           <td className="archive-count">{row.elevators === 0 ? null : row.elevators ?? t('directory.unknown')}</td>
           <td><Services services={row.regularServices}/>{row.plannedServices.length > 0 && <span className="archive-planned"><Services services={row.plannedServices}/><span>{t('directory.planned')}</span></span>}</td>

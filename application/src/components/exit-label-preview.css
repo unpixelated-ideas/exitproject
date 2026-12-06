@@ -1,0 +1,131 @@
+.exit-label-preview {
+    margin-block-end: calc(5rem + env(safe-area-inset-bottom));
+}
+
+.exit-preview-controls {
+    display: grid;
+    gap: .625rem;
+    margin-block: .75rem 1rem;
+}
+
+.exit-preview-controls label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.exit-preview-controls select {
+    min-inline-size: 0;
+    max-inline-size: min(100%, 36rem);
+}
+
+.exit-preview-review {
+    position: fixed;
+    z-index: 1100;
+    inset-inline-start: 50%;
+    bottom: max(.75rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: clamp(.5rem, 3vw, 1.25rem);
+    inline-size: max-content;
+    max-inline-size: calc(100% - 1.5rem);
+    padding: .5rem .75rem;
+    border-radius: 2rem;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+    box-shadow: 0 4px 16px #0003;
+    text-align: center;
+}
+
+.exit-preview-review button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: Canvas;
+    cursor: pointer;
+}
+
+.exit-preview-flag { color: light-dark(#ae2424, #ff9b9b); }
+.exit-preview-approve { color: light-dark(#17643a, #86e0a9); }
+
+.exit-preview-review button:hover {
+    background: color-mix(in srgb, currentColor 12%, Canvas);
+}
+
+.exit-preview-review svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.exit-preview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.exit-preview-settings {
+    position: relative;
+    z-index: 1050;
+}
+
+.exit-preview-settings summary {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    list-style: none;
+    border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+    border-radius: .625rem;
+    cursor: pointer;
+}
+
+.exit-preview-settings summary::-webkit-details-marker {
+    display: none;
+}
+
+.exit-preview-settings svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+}
+
+.exit-preview-settings-panel {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 100%;
+    width: min(22rem, calc(100vw - 4rem));
+    margin-block: .375rem 0;
+    padding: .875rem;
+    border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+    border-radius: .75rem;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: 0 4px 16px #0003;
+}
+
+.exit-preview-settings-panel select {
+    flex: 1;
+}
+
+.exit-preview-reset {
+    justify-self: start;
+    padding: .45rem .7rem;
+    border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+    border-radius: .5rem;
+    background: Canvas;
+    color: CanvasText;
+    cursor: pointer;
+}
