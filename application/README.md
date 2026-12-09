@@ -1,4 +1,4 @@
-# MTA Exit Project
+# The Exit Project
 
 See the [update log](CHANGELOG.md) for project milestones.
 
@@ -6,7 +6,7 @@ An independent civic project to crowdsource proposed exit numbers for the NYC Su
 
 ## Run locally
 
-In the parent folder, double-click **Start MTA Exit Project.command**. It opens Terminal, starts the local server, and opens the site in your default browser. Keep its Terminal window open while using the site; press Control+C to stop. Clicking the launcher again opens the existing server instead of starting another copy.
+In the parent folder, double-click **Start The Exit Project.command**. It opens Terminal, starts the local server, and opens the site in your default browser. Keep its Terminal window open while using the site; press Control+C to stop. Clicking the launcher again opens the existing server instead of starting another copy.
 
 All application files are inside `application/`. The original Numbers workbook is preserved only in the local `application/reference-files/` folder and is not imported by the app or published in this repository. Run the development commands below from this `application/` folder.
 
@@ -47,7 +47,7 @@ See `../voting-api/production/README.md` for verified deployment status and rema
 
 ## Prototype status (historical)
 
-The interface uses neutral voting copy without prototype/test banners. The active stations use supplied real entrance coordinates; the schedule and submission service remain mock implementations. The Archive is a complete, static station directory with separate entrance/elevator counts and scheduled-service data. Browser storage uses the `mta-exit:v2` namespace so the original QA ballot and appearance choices do not seed the experience: the first visit starts in System appearance with every exit unassigned. Subsequent explicit preferences and personal drafts persist normally.
+The interface uses neutral voting copy without prototype/test banners. The active stations use supplied real entrance coordinates; the schedule and submission service remain mock implementations. The Archive is a complete, static station directory with separate entrance/elevator counts and scheduled-service data. Browser storage uses the `exit-project:v2` namespace so the original QA ballot and appearance choices do not seed the experience: the first visit starts in System appearance with every exit unassigned. Subsequent explicit preferences and personal drafts persist normally.
 
 This is a functional frontend demonstration, not a public voting system. Try the introduction, number every exit at 135 St (2/3), 207 St - Inwood (A), and Tottenville (SIR), revisit stations, review, and simulate submission. These stations have six, six, and four entrances respectively. A separate one-exit fixture in tests/fixtures supports the future April Fools special without appearing on the ordinary ballot. Archive and supporting information pages are included. Only English and Korean are enabled; eleven future languages remain visibly disabled.
 

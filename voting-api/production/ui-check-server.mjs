@@ -8,12 +8,12 @@ import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import worker from './worker.mjs';
 const RealDate = Date;
-const storageNamespace = `mta-exit:qa:${crypto.randomUUID()}`;
+const storageNamespace = `exit-project:qa:${crypto.randomUUID()}`;
 let clock = '2027-01-02T12:00:00Z';
 let configText;
 let configStartedAt;
 async function readClock() {
- const text = await readFile('/tmp/mta-ui-clock.json', 'utf8');
+ const text = await readFile('/tmp/exit-project-ui-clock.json', 'utf8');
  const state = JSON.parse(text);
  if (text !== configText) {
   configText = text;
@@ -58,7 +58,7 @@ createServer(async(req,res)=>{try{
  const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
  if(!path.startsWith(root+'/')){res.writeHead(403);res.end();return;}
  let body=await readFile(path);const ext=extname(path);
- if(ext==='.js')body=Buffer.from(body.toString().replaceAll('mta-exit:v2',storageNamespace).replaceAll('https://mta-exit-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
+ if(ext==='.js')body=Buffer.from(body.toString().replaceAll('exit-project:v2',storageNamespace).replaceAll('mta-exit:v2',storageNamespace + ':legacy').replaceAll('https://mta-exit-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
  res.writeHead(200,{'Content-Type':({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'})[ext]||'application/octet-stream'});res.end(body);
  }catch(error){res.writeHead(500);res.end(String(error));}
 }).listen(5175,'127.0.0.1',()=>console.log('Local isolated production UI QA: http://127.0.0.1:5175'));

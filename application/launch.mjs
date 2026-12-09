@@ -11,7 +11,7 @@ function openBrowser() {
 
 async function alreadyRunning() {
   try {
-    const response = await fetch(`${url}__mta_exit_project_launcher`, {
+    const response = await fetch(`${url}__exit_project_launcher`, {
       signal: AbortSignal.timeout(1500),
     });
     return response.ok && await response.text() === root;
@@ -23,7 +23,7 @@ async function alreadyRunning() {
 try {
   if (await alreadyRunning()) {
     openBrowser();
-    console.log('MTA Exit Project is already running. Opening your browser.');
+    console.log('The Exit Project is already running. Opening your browser.');
   } else {
     const { createServer } = await import('vite');
     const server = await createServer({
@@ -32,7 +32,7 @@ try {
       plugins: [{
         name: 'local-launcher-status',
         configureServer(vite) {
-          vite.middlewares.use('/__mta_exit_project_launcher', (_request, response) => {
+          vite.middlewares.use('/__exit_project_launcher', (_request, response) => {
             response.setHeader('Content-Type', 'text/plain');
             response.end(root);
           });
@@ -40,7 +40,7 @@ try {
       }],
     });
     await server.listen();
-    console.log(`MTA Exit Project is ready at ${url}`);
+    console.log(`The Exit Project is ready at ${url}`);
     console.log('Keep this window open while using the site. Press Control+C to stop.');
     openBrowser();
     const stop = async () => { await server.close(); process.exit(0); };
@@ -51,7 +51,7 @@ try {
   if (error.code === 'ERR_MODULE_NOT_FOUND') {
     console.error('Dependencies are missing. In the application folder, run pnpm install.');
   } else {
-    console.error(`Could not start MTA Exit Project: ${error.message}`);
+    console.error(`Could not start The Exit Project: ${error.message}`);
     console.error('If port 5173 is in use, stop the earlier server and try again.');
   }
   process.exitCode = 1;

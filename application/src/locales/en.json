@@ -79,10 +79,10 @@
         "description": "Once voting concludes, we'll compile the results into a proposal to present to the MTA."
       }
     },
-    "disclaimer": "An independent initiative. Not affiliated with the MTA."
+    "disclaimer": "An independent initiative with no affiliation with the Metropolitan Transportation Authority (MTA)."
   },
   "introTitle": "Help number New York’s subway exits",
-  "introBody": "We’re asking New Yorkers and subway riders to create a proposed exit numbering system together. Throughout 2027, you’ll vote on small groups of stations across the NYC Subway and Staten Island Railway. When voting concludes, we plan to present the results to the MTA.",
+  "introBody": "We’re asking New Yorkers and subway riders to create a proposed exit numbering system together. Throughout 2027, you’ll vote on small groups of stations across the NYC Subway and Staten Island Railway. When voting concludes, we plan to present the results to the Metropolitan Transportation Authority (MTA).",
   "start": "Start voting",
   "close": "Close introduction",
   "instructions": "Select an exit. Give it a number.",
@@ -505,7 +505,7 @@
           "id": "storage",
           "heading": "Browser storage and choices",
           "paragraphs": [
-            "The site uses localStorage under the mta-exit:v2 namespace for ballot drafts, whether you dismissed a period’s introduction, language, light/dark appearance, and background color. The arrivals board also saves station, display mode, service, platform direction, approach display, clock format, direction details, board color theme, weather toggle, and temperature unit. Some board selections can also appear in shareable URL fragments. These settings are not uploaded by the application.",
+            "The site uses localStorage under the exit-project:v2 namespace for ballot drafts, whether you dismissed a period’s introduction, language, light/dark appearance, and background color. The arrivals board also saves station, display mode, service, platform direction, approach display, clock format, direction details, board color theme, weather toggle, and temperature unit. Some board selections can also appear in shareable URL fragments. These settings are not uploaded by the application.",
             "The application sets no cookies and includes no analytics, advertising trackers, or CAPTCHA integrations. Its ordinary application dependencies and fonts are served with the site. External services still receive network requests as described below. Blocking localStorage prevents settings and drafts from persisting and prevents real submission; you can still explore the ballot.",
             "For real voting, localStorage also holds a random browser identifier, request identifiers for retry recovery, and receipts. Real submission requires working localStorage. Clearing it removes these local identifiers and receipts, but does not delete a submitted ballot from the database."
           ]

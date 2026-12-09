@@ -1,16 +1,35 @@
-// Version 2 starts with clean preferences and drafts after the initial UI testing.
-// Subsequent explicit user choices continue to persist normally.
-const namespace = 'mta-exit:v2';
+const namespace = 'exit-project:v2';
+const legacyNamespace = 'mta-exit:v2';
+
 export const storage = {
-    read(key: string): unknown { try {
-        const value = localStorage.getItem(`${namespace}:${key}`);
-        return value ? JSON.parse(value) : null;
+    read(key: string): unknown {
+        try {
+            const currentKey = `${namespace}:${key}`;
+            const current = localStorage.getItem(currentKey);
+            if (current !== null) return JSON.parse(current);
+
+            const legacyKey = `${legacyNamespace}:${key}`;
+            const legacy = localStorage.getItem(legacyKey);
+            if (legacy === null) return null;
+            const value: unknown = JSON.parse(legacy);
+            try {
+                localStorage.setItem(currentKey, legacy);
+                if (localStorage.getItem(currentKey) === legacy && localStorage.getItem(legacyKey) === legacy) {
+                    localStorage.removeItem(legacyKey);
+                }
+            } catch {
+                // A failed migration leaves the legacy key available on the next read.
+            }
+            return value;
+        } catch {
+            return null;
+        }
+    },
+    write(key: string, value: unknown) {
+        try {
+            localStorage.setItem(`${namespace}:${key}`, JSON.stringify(value));
+        } catch {
+            // Callers that require persistence verify the saved value.
+        }
     }
-    catch {
-        return null;
-    } },
-    write(key: string, value: unknown) { try {
-        localStorage.setItem(`${namespace}:${key}`, JSON.stringify(value));
-    }
-    catch { /* Voting remains usable when storage is unavailable. */ } }
 };

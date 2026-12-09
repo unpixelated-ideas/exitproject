@@ -79,10 +79,10 @@
         "description": "Al finalizar la votación, reuniremos los resultados en una propuesta para presentarla a la MTA."
       }
     },
-    "disclaimer": "Una iniciativa independiente sin afiliación con la MTA."
+    "disclaimer": "Una iniciativa independiente sin afiliación con la Autoridad Metropolitana de Transporte (MTA)."
   },
   "introTitle": "Ayuda a numerar las salidas del metro de Nueva York",
-  "introBody": "Invitamos a los neoyorquinos y a quienes usan el metro a crear juntos una propuesta para numerar las salidas. A lo largo de 2027 podrás votar por pequeños grupos de estaciones del metro de Nueva York y del Staten Island Railway. Al finalizar la votación, tenemos previsto presentar los resultados a la MTA.",
+  "introBody": "Invitamos a los neoyorquinos y a quienes usan el metro a crear juntos una propuesta para numerar las salidas. A lo largo de 2027 podrás votar por pequeños grupos de estaciones del metro de Nueva York y del Staten Island Railway. Al finalizar la votación, tenemos previsto presentar los resultados a la Autoridad Metropolitana de Transporte (MTA).",
   "start": "Empezar a votar",
   "close": "Cerrar la introducción",
   "instructions": "Elige una salida. Asígnale un número.",
@@ -505,7 +505,7 @@
           "id": "storage",
           "heading": "Almacenamiento del navegador y opciones",
           "paragraphs": [
-            "El sitio usa localStorage con el prefijo mta-exit:v2 para guardar los borradores, si cerraste la introducción de un período, el idioma, la apariencia clara u oscura y el color de fondo. El panel de llegadas también guarda la estación, el estilo, el servicio, el sentido del andén, la vista de aproximación, el formato de hora, los detalles del sentido, el tema de color, la opción de mostrar el tiempo y la unidad de temperatura. Algunas opciones del panel también aparecen en fragmentos de URL que puedes compartir. La aplicación no sube estas preferencias a ningún servidor.",
+            "El sitio usa localStorage con el prefijo exit-project:v2 para guardar los borradores, si cerraste la introducción de un período, el idioma, la apariencia clara u oscura y el color de fondo. El panel de llegadas también guarda la estación, el estilo, el servicio, el sentido del andén, la vista de aproximación, el formato de hora, los detalles del sentido, el tema de color, la opción de mostrar el tiempo y la unidad de temperatura. Algunas opciones del panel también aparecen en fragmentos de URL que puedes compartir. La aplicación no sube estas preferencias a ningún servidor.",
             "La aplicación no utiliza cookies ni incluye herramientas de analítica, rastreadores publicitarios ni integraciones de CAPTCHA. Las dependencias y fuentes habituales de la aplicación se sirven con el sitio. Los servicios externos sí reciben solicitudes de red, como se describe a continuación. Si bloqueas localStorage, las preferencias y los borradores no se conservan y no puedes enviar votos reales. Aun así, puedes explorar la papeleta.",
             "Para los votos reales, localStorage también guarda un identificador aleatorio del navegador, identificadores de solicitud para recuperar envíos y los comprobantes. Para enviar un voto real, localStorage debe funcionar. Borrarlo elimina los identificadores y comprobantes locales, pero no elimina una papeleta enviada de la base de datos."
           ]
@@ -730,7 +730,7 @@
       "status": "Votación finalizada",
       "heading": "Resultados de la comunidad",
       "body": "Estos son los números de salida que la comunidad eligió durante el período de votación para {{station}}.",
-      "disclaimer": "La comunidad eligió estos números de salida como parte del Proyecto de Salidas. No son designaciones oficiales de la MTA."
+      "disclaimer": "La comunidad eligió estos números de salida como parte de The Exit Project. No son designaciones oficiales de la MTA."
     }
   }
 }

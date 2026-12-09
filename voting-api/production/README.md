@@ -71,7 +71,7 @@ send a probe after the first opening date. Do not insert synthetic real votes.
 redirecting its API URLs to an in-memory Worker/database. For the QA build,
 run `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA pnpm build` in
 `application`. The test widget produces a dummy token and the QA server mocks
-Siteverify. It never contacts the real voting API. Set `/tmp/mta-ui-clock.json` to a JSON object with `clock` as an
+Siteverify. It never contacts the real voting API. Set `/tmp/exit-project-ui-clock.json` to a JSON object with `clock` as an
 ISO timestamp and optional `fail: true` for outage checks. This QA service must
 never be deployed. Stop it after testing.
 
