@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ServiceBullet } from './ServiceBullet';
 
@@ -11,26 +11,33 @@ export function BoardServicePicker({ value, groups, routes, onSelect }: {
   onSelect: (value: string) => void;
 }) {
   const { t } = useTranslation();
-  const picker = useRef<HTMLDetailsElement>(null);
-  const trigger = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const picker = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const all = { value: 'all', routes: [], label: t('board.allServices') };
   const individual = routes.map(route => ({ value: route, routes: [route] }));
   const current = [all, ...groups, ...individual].find(option => option.value === value) ?? all;
 
   useEffect(() => {
-    function dismissOnOutsidePointer(event: PointerEvent) {
-      const details = picker.current;
-      if (details?.open && event.target instanceof Node && !details.contains(event.target)) {
-        details.open = false;
+    if (!open) return;
+
+    function dismissOutside(event: PointerEvent | KeyboardEvent) {
+      if (event instanceof KeyboardEvent && event.key !== 'Tab') return;
+      if (event.target instanceof Node && !picker.current?.contains(event.target)) {
+        setOpen(false);
       }
     }
 
-    document.addEventListener('pointerdown', dismissOnOutsidePointer);
-    return () => document.removeEventListener('pointerdown', dismissOnOutsidePointer);
-  }, []);
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('keyup', dismissOutside);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('keyup', dismissOutside);
+    };
+  }, [open]);
 
   function close() {
-    if (picker.current) picker.current.open = false;
+    setOpen(false);
     trigger.current?.focus();
   }
 
@@ -48,21 +55,18 @@ export function BoardServicePicker({ value, groups, routes, onSelect }: {
 
   return <div className="board-service-field">
     <span id="board-service-label">{t('board.service')}</span>
-    <details className="board-service-picker" ref={picker} onBlur={event => {
-      // Safari can blur the summary with no new focus target when clicking an option.
-      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
-        event.currentTarget.open = false;
-      }
-    }} onKeyDown={event => {
-      if (event.key === 'Escape' && picker.current?.open) {
+    <div className="board-service-picker" ref={picker} onKeyDown={event => {
+      if (event.key === 'Escape' && open) {
         event.preventDefault();
         close();
       }
     }}>
-      <summary ref={trigger} aria-labelledby="board-service-label board-service-value">
+      <button className="board-service-trigger" type="button" ref={trigger}
+        aria-labelledby="board-service-label board-service-value" aria-expanded={open}
+        aria-controls="board-service-options" onClick={() => setOpen(previous => !previous)}>
         <span id="board-service-value">{optionContent(current)}</span>
-      </summary>
-      <div className="board-service-options">
+      </button>
+      <div className="board-service-options" id="board-service-options" hidden={!open}>
         {optionButton(all)}
         {groups.length > 0 && <div role="group" aria-label={t('board.platformGroups')}>
           <div className="board-picker-group-label">{t('board.platformGroups')}</div>
@@ -73,6 +77,6 @@ export function BoardServicePicker({ value, groups, routes, onSelect }: {
           {individual.map(optionButton)}
         </div>}
       </div>
-    </details>
+    </div>
   </div>;
 }

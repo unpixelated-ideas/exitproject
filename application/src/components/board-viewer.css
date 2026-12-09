@@ -260,8 +260,9 @@ main.board-page { max-width: none; padding: 0; }
 .board-station-selected .board-picker-bullets { flex-shrink: 0; max-width: 60%; }
 .board-service-field { min-width: 0; display: grid; gap: 0.25rem; color: var(--viewer-muted); font-size: 0.78rem; }
 .board-service-picker { position: relative; }
-.board-service-picker summary {
+.board-service-trigger {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem;
@@ -273,10 +274,8 @@ main.board-page { max-width: none; padding: 0; }
   border-radius: 0.5rem;
   font-size: 0.9rem;
   cursor: pointer;
-  list-style: none;
 }
-.board-service-picker summary::-webkit-details-marker { display: none; }
-.board-service-picker summary::after {
+.board-service-trigger::after {
   content: '';
   width: 0.38rem;
   height: 0.38rem;
