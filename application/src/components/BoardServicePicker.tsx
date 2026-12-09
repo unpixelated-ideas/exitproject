@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ServiceBullet } from './ServiceBullet';
 
@@ -16,6 +16,18 @@ export function BoardServicePicker({ value, groups, routes, onSelect }: {
   const all = { value: 'all', routes: [], label: t('board.allServices') };
   const individual = routes.map(route => ({ value: route, routes: [route] }));
   const current = [all, ...groups, ...individual].find(option => option.value === value) ?? all;
+
+  useEffect(() => {
+    function dismissOnOutsidePointer(event: PointerEvent) {
+      const details = picker.current;
+      if (details?.open && event.target instanceof Node && !details.contains(event.target)) {
+        details.open = false;
+      }
+    }
+
+    document.addEventListener('pointerdown', dismissOnOutsidePointer);
+    return () => document.removeEventListener('pointerdown', dismissOnOutsidePointer);
+  }, []);
 
   function close() {
     if (picker.current) picker.current.open = false;
@@ -37,7 +49,10 @@ export function BoardServicePicker({ value, groups, routes, onSelect }: {
   return <div className="board-service-field">
     <span id="board-service-label">{t('board.service')}</span>
     <details className="board-service-picker" ref={picker} onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+      // Safari can blur the summary with no new focus target when clicking an option.
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        event.currentTarget.open = false;
+      }
     }} onKeyDown={event => {
       if (event.key === 'Escape' && picker.current?.open) {
         event.preventDefault();
