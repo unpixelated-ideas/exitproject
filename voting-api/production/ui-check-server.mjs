@@ -27,7 +27,20 @@ globalThis.Date = class extends RealDate { constructor(...args) {super(...(args.
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
 const wrap=(sql,args=[])=>({bind:(...values)=>wrap(sql,values),first:async()=>db.prepare(sql).get(...args)??null,run:async()=>({meta:{changes:Number(db.prepare(sql.replaceAll("julianday('now')",`julianday('${clock}')`)).run(...args).changes)}})});
-const env={DB:{prepare:sql=>wrap(sql)}};
+const env = {
+ DB: { prepare: sql => wrap(sql) },
+ VOTE_LIMITER: { limit: async () => ({ success: true }) },
+ TURNSTILE_SECRET: 'local-qa',
+};
+const realFetch = globalThis.fetch;
+globalThis.fetch = (url, options) => {
+ if (url !== 'https://challenges.cloudflare.com/turnstile/v0/siteverify') return realFetch(url, options);
+ return Promise.resolve(Response.json({
+  success: options.body.get('response') === 'XXXX.DUMMY.TOKEN.XXXX',
+  hostname: 'unpixelated-ideas.github.io',
+  action: 'vote',
+ }));
+};
 const root=fileURLToPath(new URL('../../application/dist',import.meta.url));
 createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://127.0.0.1:5175');
@@ -39,7 +52,7 @@ createServer(async(req,res)=>{try{
   const state=await readClock();
   if(state.fail){res.writeHead(503,{'Content-Type':'application/json'});res.end('{}');return;}
   const chunks=[]; for await(const c of req)chunks.push(c);
-  const response=await worker.fetch(new Request('https://mta-exit-voting.cloaks-chimps-6e.workers.dev'+url.pathname.slice(7),{method:req.method,headers:{'Content-Type':'application/json',Origin:'https://unpixelated-ideas.github.io'},...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
+  const response=await worker.fetch(new Request('https://mta-exit-voting.cloaks-chimps-6e.workers.dev'+url.pathname.slice(7),{method:req.method,headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',Origin:'https://unpixelated-ideas.github.io'},...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
   res.writeHead(response.status,Object.fromEntries(response.headers));res.end(await response.text());return;
  }
  const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));

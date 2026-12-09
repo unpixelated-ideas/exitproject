@@ -8,6 +8,7 @@ const providerLinks = [
   'https://www.weather.gov/privacy',
   'https://unpkg.com/',
   'https://www.cloudflare.com/privacypolicy/',
+  'https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/',
   'https://www.openstreetmap.org/copyright',
   'https://operations.osmfoundation.org/policies/tiles/',
   'https://osmfoundation.org/wiki/Terms_of_Use',

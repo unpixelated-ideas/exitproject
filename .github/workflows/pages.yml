@@ -34,6 +34,8 @@ jobs:
         run: python3 scripts/prepare-board-schedule.py
         working-directory: application
       - run: pnpm lint && pnpm test && pnpm build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
         working-directory: application
       - uses: actions/upload-pages-artifact@v3
         with:

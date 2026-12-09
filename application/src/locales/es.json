@@ -21,6 +21,9 @@
     "again": "Volver a intentar"
   },
   "productionVoting": {
+    "rateLimited": "Demasiados intentos desde esta red. Espera un minuto y vuelve a intentarlo.",
+    "verificationFailed": "No se pudo completar la verificación de seguridad del voto. Vuelve a intentarlo.",
+    "retryVerification": "Reintentar la verificación",
     "unavailable": "No se pudo acceder al servicio de votación. Vuelve a intentarlo en unos momentos.",
     "closed": "Esta votación ha terminado. Ya no se aceptan nuevos votos.",
     "already": "Este navegador ya envió una papeleta para estas estaciones.",
@@ -306,6 +309,10 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_5": [
+      "Corregimos un problema con la visualización en coreano en el panel de llegadas.",
+      "Implementamos dos medidas para evitar votos duplicados."
+    ],
     "v0_9_4": [
       "Añadimos etiquetas contextuales para todas las entradas y salidas.",
       "Creamos páginas individuales para todas las estaciones.",
@@ -387,6 +394,7 @@
     "singleStopTitle": "El estilo Metro de Seúl necesita un tramo de aproximación",
     "singleStopHelp": "Elige un servicio o un sentido de andén que comparta un tramo de al menos dos paradas, o elige otro estilo de panel.",
     "closeSettings": "Cerrar",
+    "showKoreanStationHeading": "Mostrar en coreano el nombre de la estación en el encabezado",
     "showEnglishStations": "Mostrar también los nombres de las estaciones en inglés",
     "viewerSettings": "Configuración",
     "preview": "Vista previa",
@@ -508,6 +516,7 @@
           "paragraphs": [
             "GitHub Pages aloja el sitio. GitHub registra y guarda las direcciones IP de quienes visitan el sitio por motivos de seguridad, incluso si no han iniciado sesión. Este tratamiento por parte de GitHub es independiente de los borradores locales del proyecto.",
             "El servicio de votación funciona en Cloudflare Workers y guarda las papeletas enviadas en Cloudflare D1. Cloudflare recibe tu dirección IP y datos sobre la conexión y la solicitud. Los registros operativos y de solicitudes del proveedor están separados de la base de datos de papeletas. El código de votación no registra deliberadamente el contenido de las papeletas ni los identificadores de navegador. El tratamiento de datos por Cloudflare se rige por su propia política de privacidad.",
+            "Cuando revisas tu papeleta antes de enviarla, Cloudflare Turnstile procesa tu dirección IP y señales del navegador para detectar bots. El servicio de votación también usa tu dirección IP para limitar los envíos en ráfaga. El proyecto no guarda direcciones IP ni tokens de verificación en su base de datos de votos ni en los registros de la aplicación.",
             "Los mapas cargan las teselas directamente desde servicios de OpenStreetMap Foundation. Las solicitudes revelan tu IP, las áreas del mapa solicitadas y detalles de la solicitud del navegador, que pueden incluir la página de origen. No contienen los números que asignaste a las salidas.",
             "El panel de llegadas consulta los datos de transporte directamente en los servidores de la MTA. Cuando activas el tiempo, solicita datos al Servicio Meteorológico Nacional de EE. UU. usando las coordenadas de la estación seleccionada, sin usar la ubicación de tu dispositivo. Estos proveedores reciben tu dirección IP y datos de la solicitud. La aplicación no solicita la geolocalización del dispositivo.",
             "La página independiente de diagnóstico del mapa, leaflet-test.html, también carga archivos de Leaflet desde UNPKG a través de Cloudflare y teselas de OpenStreetMap. Esos proveedores reciben datos de conexión y de solicitud al abrir esa página. La aplicación principal incluye Leaflet localmente.",
@@ -609,6 +618,7 @@
       "Política de privacidad del Servicio Meteorológico Nacional de EE. UU.",
       "Información sobre la distribución de archivos de UNPKG",
       "Política de privacidad de Cloudflare",
+      "Anexo de privacidad de Cloudflare Turnstile",
       "Derechos de autor y licencia de OpenStreetMap",
       "Política de uso de teselas de OpenStreetMap",
       "Términos de uso de OpenStreetMap Foundation",

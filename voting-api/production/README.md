@@ -17,9 +17,12 @@ unique period/browser-hash database constraint makes competing submissions
 atomic. Browser UUIDs, retry IDs, and receipts persist in localStorage; the
 server stores a period-specific browser hash, ballot, request ID, receipt and
 submission timestamp. It stores no raw browser UUID, IP, email or fingerprint
-in the ballot table. Cloudflare provider logs are separate. This browser-only
-limit is bypassable by clearing storage or using another browser; it is not
-person-level identity verification.
+in the ballot table. Cloudflare provider logs are separate. Clearing storage or using another browser can bypass the per-browser limit.
+The Worker applies a per-IP burst limit and requires a valid single-use Turnstile
+token before inserting a new ballot. Exact retries can recover saved receipts
+without reusing a consumed token. The application does not log or store IPs
+or verification tokens. Cloudflare processes IPs and browser signals for abuse
+prevention.
 
 ## Build and check
 
@@ -36,12 +39,39 @@ The bundle is `deploy-worker.mjs`. Deploy it only to `mta-exit-voting`, with
 The hostname and database marker checks reject accidental cross-environment
 connections. Preview hostnames cannot accept real ballots.
 
+## Configure production protection
+
+Create a Managed Turnstile widget for `unpixelated-ideas.github.io` with
+pre-clearance disabled. Set the public site key in the GitHub Actions repository
+variable `VITE_TURNSTILE_SITE_KEY`. Set the matching private key as the
+`TURNSTILE_SECRET` secret on the production Worker.
+
+Add this to the existing production Wrangler configuration using Wrangler
+4.36.0 or later. Keep its existing `DB` binding, Worker name, and host settings.
+Choose a different account-unique namespace ID if this one is already in use.
+
+```toml
+[[ratelimits]]
+name = "VOTE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 10
+period = 60
+```
+
+Deploy the rebuilt Worker and Pages site together before voting opens. Missing
+protection bindings fail closed for new votes. After deployment, check that the
+production Worker health endpoint reports ready and run the pre-opening probe.
+
 `verify-deployment.mjs` checks health and pre-opening rejection. It refuses to
 send a probe after the first opening date. Do not insert synthetic real votes.
 
 `ui-check-server.mjs` serves a copy of the production build on local port 5175,
-redirecting its API URLs to an in-memory Worker/database. It never contacts the
-real voting API. Set `/tmp/mta-ui-clock.json` to a JSON object with `clock` as an
+redirecting its API URLs to an in-memory Worker/database. For the QA build,
+run `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA pnpm build` in
+`application`. The test widget produces a dummy token and the QA server mocks
+Siteverify. It never contacts the real voting API. Set `/tmp/mta-ui-clock.json` to a JSON object with `clock` as an
 ISO timestamp and optional `fail: true` for outage checks. This QA service must
 never be deployed. Stop it after testing.
 

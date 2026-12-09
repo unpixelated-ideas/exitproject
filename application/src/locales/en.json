@@ -21,6 +21,9 @@
     "again": "Try again"
   },
   "productionVoting": {
+    "rateLimited": "Too many attempts from this network. Wait a minute and try again.",
+    "verificationFailed": "The voting security check could not be completed. Try again.",
+    "retryVerification": "Retry security check",
     "unavailable": "Voting could not be reached. Please try again shortly.",
     "closed": "This ballot is closed. New votes can no longer be accepted.",
     "already": "This browser has already submitted a ballot for these stations.",
@@ -306,6 +309,10 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_5": [
+      "Fixed an issue with the Korean display on the arrival board.",
+      "Implemented two measures to prevent duplicate votes."
+    ],
     "v0_9_4": [
       "Added contextual labels for all entrances and exits.",
       "Created individual pages for all stations.",
@@ -387,6 +394,7 @@
     "singleStopTitle": "Seoul Metro needs an approach",
     "singleStopHelp": "Choose a service or platform direction with a shared approach of at least two stops, or choose another board style.",
     "closeSettings": "Close",
+    "showKoreanStationHeading": "Show the board heading station name in Korean",
     "showEnglishStations": "Also show English station names",
     "viewerSettings": "Settings",
     "preview": "Preview",
@@ -508,6 +516,7 @@
           "paragraphs": [
             "GitHub Pages hosts the site. GitHub logs and stores visitors’ IP addresses for security, including for visitors who are not signed in. This is GitHub’s processing, separate from the project’s local ballot drafts.",
             "The voting service runs on Cloudflare Workers and stores submitted ballots in Cloudflare D1. Cloudflare receives your IP address and connection/request details. Provider request and operational logs are separate from the ballot database. The voting code does not deliberately log ballot bodies or browser identifiers. Cloudflare’s own processing is governed by its privacy policy.",
+            "When you review a ballot for submission, Cloudflare Turnstile processes your IP address and browser signals to detect bots. The voting service also uses your IP address to limit bursts of submissions. The project does not write IP addresses or verification tokens to its ballot database or application logs.",
             "Maps load tiles directly from OpenStreetMap Foundation services. Tile requests reveal your IP address, requested map areas, and browser request details, which may include a referrer. They do not contain your assigned exit numbers.",
             "The arrivals board requests transit feeds directly from MTA servers. When weather is enabled, it requests National Weather Service data using the selected station’s coordinates, not your device location. These providers receive your IP address and request details. The app does not request device geolocation.",
             "The separate leaflet-test.html map diagnostic page also loads Leaflet files from UNPKG, delivered through Cloudflare, and tiles from OpenStreetMap. Those providers receive connection and request details when that page is opened. The ordinary application bundles Leaflet locally.",
@@ -609,6 +618,7 @@
       "National Weather Service Privacy Policy",
       "UNPKG delivery information",
       "Cloudflare Privacy Policy",
+      "Cloudflare Turnstile Privacy Addendum",
       "OpenStreetMap copyright and license",
       "OpenStreetMap tile usage policy",
       "OpenStreetMap Foundation Terms of Use",

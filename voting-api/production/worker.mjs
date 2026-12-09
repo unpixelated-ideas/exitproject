@@ -3,10 +3,20 @@ import { isPeriodOpen, validateBallot } from './validation.mjs';
 const HOST = 'mta-exit-voting.cloaks-chimps-6e.workers.dev';
 const ORIGIN = 'https://unpixelated-ideas.github.io';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-function reply(status, body) {
+async function verifyTurnstile(token, secret) {
+ const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+  method: 'POST',
+  body: new URLSearchParams({ secret, response: token }),
+  signal: AbortSignal.timeout(5000),
+ });
+ if (!response.ok) throw new Error('Turnstile unavailable');
+ const result = await response.json();
+ return result.success === true && result.hostname === new URL(ORIGIN).hostname && result.action === 'vote';
+}
+function reply(status, body, headers = {}) {
  return new Response(JSON.stringify({ environment: 'production', ...body }), { status, headers: {
   'Content-Type': 'application/json', 'Cache-Control': 'no-store',
-  'Access-Control-Allow-Origin': ORIGIN, 'Vary': 'Origin', 'X-Content-Type-Options': 'nosniff',
+  'Access-Control-Allow-Origin': ORIGIN, 'Vary': 'Origin', 'X-Content-Type-Options': 'nosniff', ...headers,
  } });
 }
 async function readJSON(request) {
@@ -30,6 +40,14 @@ export default {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
    'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin',
   } });
+  if (url.pathname === '/votes' && request.method === 'POST') {
+   const ip = request.headers.get('CF-Connecting-IP');
+   if (!ip || !env.VOTE_LIMITER) return reply(503, { error: 'rate_limiter_unavailable' });
+   try {
+    const { success } = await env.VOTE_LIMITER.limit({ key: ip });
+    if (!success) return reply(429, { error: 'rate_limited' }, { 'Retry-After': '60' });
+   } catch { return reply(503, { error: 'rate_limiter_unavailable' }); }
+  }
   try {
    const marker = await env.DB.prepare('SELECT environment FROM environment_marker WHERE id=1').first();
    if (marker?.environment !== 'production') return reply(503, { error: 'production_database_required' });
@@ -39,6 +57,7 @@ export default {
     periods: Object.values(manifest.periods).filter(p => isPeriodOpen(p, now)).map(({ id, startsAt, closesAt, stations }) => ({ id, startsAt, closesAt, stationIds: Object.keys(stations) })),
    });
    if (url.pathname === '/health' && request.method === 'GET') {
+    if (!env.VOTE_LIMITER || !env.TURNSTILE_SECRET) return reply(503, { error: 'voting_protection_unconfigured' });
     await env.DB.prepare('SELECT receipt FROM submissions LIMIT 1').first();
     return reply(200, { status: 'ready' });
    }
@@ -60,6 +79,15 @@ export default {
    // An identical retry may recover an accepted receipt after closing, but never writes.
    if (existing) return respondExisting(existing);
    if (!isPeriodOpen(period, Date.now())) return reply(403, { error: 'period_closed' });
+   if (!env.TURNSTILE_SECRET) return reply(503, { error: 'verification_unavailable' });
+   const token = payload.turnstileToken;
+   if (typeof token !== 'string' || !token || token.length > 2048) return reply(400, { error: 'verification_required' });
+   try {
+    if (!await verifyTurnstile(token, env.TURNSTILE_SECRET)) {
+     const saved = await lookup();
+     return saved ? respondExisting(saved) : reply(403, { error: 'verification_failed' });
+    }
+   } catch { return reply(503, { error: 'verification_unavailable' }); }
    const receipt = `VOTE-${crypto.randomUUID()}`;
    // Enforce uniqueness and the time window atomically at insertion, including races.
    const result = await env.DB.prepare("INSERT INTO submissions (receipt,period_id,browser_hash,request_id,ballot_json,submitted_at) SELECT ?,?,?,?,?,? WHERE julianday('now') >= julianday(?) AND julianday('now') < julianday(?) ON CONFLICT(period_id,browser_hash) DO NOTHING")

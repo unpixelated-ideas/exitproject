@@ -1,4 +1,5 @@
 import type { VotingClock } from '../state/useVotingClock';
+import { VoteVerification } from './VoteVerification';
 import { VotingNotice } from './VotingNotice';
 import type { VotingPeriod } from '../domain/types';
 import { ServiceBullet } from './ServiceBullet';
@@ -90,6 +91,9 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
     const introKey = `intro:${testMode ? period.id : '2027-01-01'}`;
     const [intro, setIntro] = useState(() => storage.read(introKey) !== true && storage.read(`intro:${period.id}`) !== true);
     const [pending, setPending] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState('');
+    const [verificationAttempt, setVerificationAttempt] = useState(0);
+    const needsVerification = productionMode && !testMode;
     const [error, setError] = useState('');
     const [receipt, setReceipt] = useState(() => !period.mock ? savedReceipt(period.id) ?? '' : '');
     
@@ -132,15 +136,17 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
 
     function resetVoting() { reset(); setReceipt(''); setError(''); go(0, {}); }
     function review() { if (!unlocked || receipt && !period.mock) return; setScreen('review'); requestAnimationFrame(() => heading.current?.focus()); }
-    async function submit() { if (!unlocked || pending)
+    async function submit() { if (!unlocked || pending || (needsVerification && !turnstileToken))
         return; setPending(true); setError(''); try {
-        const result = await (testService ?? productionService).submit(period, stations, ballot);
+        const result = await (testService ?? productionService).submit(period, stations, ballot, turnstileToken || undefined);
         setReceipt(result.receipt);
         
         setScreen('done');
         requestAnimationFrame(() => heading.current?.focus());
     }
     catch (error) {
+        setTurnstileToken('');
+        setVerificationAttempt(value => value + 1);
         setError(error instanceof VotingError ? error.code : 'unavailable');
     }
     finally {
@@ -252,8 +258,9 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
             </article>)}
             <p className="vote-privacy-note">{testMode ? t('testVoting.notice') :
                 <a href={`#/privacy?lang=${i18n.resolvedLanguage}`}>{t('legal.voteNotice')}</a>}</p>
+            {needsVerification && unlocked && <VoteVerification key={verificationAttempt} onToken={setTurnstileToken} />}
             {error && <p role="alert">{t(testMode ? 'testVoting.error' : `productionVoting.${error}`)}</p>}
-            <button className="primary" disabled={!unlocked || pending || !validBallot(stations, ballot)} onClick={() => void submit()}>
+            <button className="primary" disabled={!unlocked || pending || (needsVerification && !turnstileToken) || !validBallot(stations, ballot)} onClick={() => void submit()}>
                 {t(pending ? 'submitting' : testMode ? 'testVoting.submit' : 'submit')} →
             </button>
         </section> : <section className="ballot-panel confirmation">

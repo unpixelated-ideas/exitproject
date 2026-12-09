@@ -307,6 +307,8 @@ export default function DisplayBoard({ query }: { query?: string }) {
     (shared.get('weather') ?? (query ? 'on' : saved('weather', 'on'))) !== 'off');
   const [weatherUnit, setWeatherUnit] = useState(() =>
     (shared.get('units') ?? (query ? 'f' : saved('weather-unit', 'f'))) === 'c' ? 'c' : 'f');
+  const [showKoreanStationHeading, setShowKoreanStationHeading] = useState(() =>
+    (shared.get('koreanStationHeading') ?? (query ? 'on' : saved('korean-station-heading', 'on'))) !== 'off');
   const [showEnglishStations, setShowEnglishStations] = useState(() =>
     (shared.get('englishStations') ?? saved('english-stations', 'on')) !== 'off');
   const [weather, setWeather] = useState<{ station: string; observation: Weather }>();
@@ -324,6 +326,10 @@ export default function DisplayBoard({ query }: { query?: string }) {
     const base = label.replace(/ \([^()]+\)$/, '');
     return language === 'ko' && koreanNames[base] ? label.replace(base, koreanNames[base]) : label;
   };
+
+  useEffect(() => {
+    storage.write('board:korean-station-heading', showKoreanStationHeading ? 'on' : 'off');
+  }, [showKoreanStationHeading]);
 
   useEffect(() => {
     storage.write('board:clock-format', clockFormat);
@@ -443,7 +449,13 @@ export default function DisplayBoard({ query }: { query?: string }) {
   const stationTitle = selected ? name(selected.name) : t('arrivalsBoard');
   const showDestinationDetail = mode === 'information' || mode === 'color';
   const showHeaderBullets = showDestinationDetail || mode === 'seoul' || mode === 'led';
-  const stationServicesSuffix = showHeaderBullets ? stationTitle.match(/ \(([^()]+)\)$/) : null;
+  const stationServicesSuffix = showHeaderBullets ? selected?.name.match(/ \(([^()]+)\)$/) : null;
+  const englishHeading = selected
+    ? selected.name.slice(0, stationServicesSuffix?.index ?? selected.name.length)
+    : stationTitle;
+  const stationHeading = selected && language === 'ko' && showKoreanStationHeading
+    ? koreanBoardStation(englishHeading) ?? name(englishHeading)
+    : englishHeading;
   const headerServices = stationServicesSuffix?.[1].split(',').map(route => route.trim()) ?? [];
   const clockOptions = ['12', '24', ...(language === 'ko' ? ['ko', 'ko12'] : [])];
   const effectiveClockFormat = clockOptions.includes(clockFormat) ? clockFormat : mode === 'seoul' ? '24' : '12';
@@ -475,6 +487,7 @@ export default function DisplayBoard({ query }: { query?: string }) {
     params.set('colorTheme', darkBoard ? 'dark' : 'light');
     params.set('weather', weatherEnabled ? 'on' : 'off');
     params.set('units', weatherUnit);
+    params.set('koreanStationHeading', showKoreanStationHeading ? 'on' : 'off');
     params.set('englishStations', showEnglishStations ? 'on' : 'off');
     if (mode === 'seoul' && approaches.includes(approach)) params.set('approach', approach);
     const url = new URL(window.location.href);
@@ -573,6 +586,8 @@ export default function DisplayBoard({ query }: { query?: string }) {
         <div className="board-upcoming">
           <h3>{t('board.moreSettings')}</h3>
           {language === 'ko' && <div className="board-weather-settings">
+            <label><input type="checkbox" checked={showKoreanStationHeading}
+              onChange={event => setShowKoreanStationHeading(event.target.checked)} />{t('board.showKoreanStationHeading')}</label>
             <label><input type="checkbox" checked={showEnglishStations}
               onChange={event => setShowEnglishStations(event.target.checked)} />{t('board.showEnglishStations')}</label>
           </div>}
@@ -640,11 +655,11 @@ export default function DisplayBoard({ query }: { query?: string }) {
       aria-label={t('arrivalsBoard')}>
       <div className="board-heading">
         <h1>{showHeaderBullets ? <>
-          <BoardFitText text={stationServicesSuffix ? stationTitle.slice(0, stationServicesSuffix.index) : stationTitle} />
+          <BoardFitText text={stationHeading} />
           {headerServices.length > 0 && <span className="board-heading-bullets">
             {headerServices.map(route => <ServiceBullet key={route} id={route} />)}
           </span>}
-        </> : stationTitle}</h1>
+        </> : stationHeading}</h1>
         {mode !== 'color' && clock && <time>{clock}</time>}
         {mode === 'seoul' && <span>{new Intl.DateTimeFormat(language, { timeZone: zone, dateStyle: 'full' }).format(now)}</span>}
       </div>

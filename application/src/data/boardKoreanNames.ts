@@ -1,4 +1,4 @@
-// Korean display names for destinations and common approach stops.
+// Korean display names for the station heading, destinations, and common approach stops.
 const names: Record<string, string> = {
   '137 St-City College': '137번가–시티 칼리지',
   '149 St-Hostos': '149번가–호스토스',
@@ -49,6 +49,7 @@ const names: Record<string, string> = {
   'Jamaica Center-Parsons/Archer': '자메이카 센터–파슨스/아처',
   'Jamaica Center-York College': '자메이카 센터–요크 칼리지',
   'Jamaica-179 St': '자메이카–179번가',
+  'Jay St-MetroTech': '제이 스트리트–메트로테크',
   'Kings Hwy': '킹스 하이웨이',
   'Kingsbridge Rd': '킹스브리지 로드',
   'Mets-Willets Point': '메츠–윌레츠 포인트',

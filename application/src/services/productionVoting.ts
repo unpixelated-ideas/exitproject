@@ -28,7 +28,7 @@ export async function openProductionPeriods(signal?: AbortSignal, fetcher: typeo
     return { periods, serverNow: Date.parse(data.serverNow) };
 }
 export function createProductionSubmission(fetcher: typeof fetch = fetch, persistence = storage): SubmissionService {
-    return { async submit(period, stations, ballot) {
+    return { async submit(period, stations, ballot, turnstileToken) {
         if (period.mock || !availableVotingPeriods[period.id] || !validBallot(stations, ballot)
             || period.stationIds.length !== stations.length || !period.stationIds.every(id => stations.some(s => s.id === id))) throw new VotingError('invalid');
         let browserId = persistence.read('production:browserId');
@@ -45,9 +45,18 @@ export function createProductionSubmission(fetcher: typeof fetch = fetch, persis
         if (typeof requestId !== 'string' || !uuid.test(requestId)) { requestId = crypto.randomUUID(); persistence.write(key, requestId); }
         if (persistence.read(key) !== requestId) throw new VotingError('storage');
         const response = await fetcher(`${productionApi}/votes`, { method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(15_000),
-            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ periodId: period.id, browserId, requestId, ballot: canonical }) });
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ periodId: period.id, browserId, requestId, ballot: canonical, turnstileToken }) });
         const result = await response.json();
-        if (!response.ok) throw new VotingError(result.error === 'already_voted' ? 'already' : result.error === 'period_closed' ? 'closed' : 'unavailable');
+        if (!response.ok) {
+            switch (result.error) {
+                case 'already_voted': throw new VotingError('already');
+                case 'period_closed': throw new VotingError('closed');
+                case 'rate_limited': throw new VotingError('rateLimited');
+                case 'verification_required':
+                case 'verification_failed': throw new VotingError('verificationFailed');
+                default: throw new VotingError('unavailable');
+            }
+        }
         if (result.environment !== 'production' || typeof result.receipt !== 'string' || !/^VOTE-[a-f0-9-]{36}$/.test(result.receipt)) throw new VotingError('unavailable');
         persistence.write(`production:receipt:${period.id}`, result.receipt);
         return { receipt: result.receipt };

@@ -64,7 +64,7 @@ export interface ScheduleProvider {
     getArchive(): ArchivePeriod[];
 }
 export interface SubmissionService {
-    submit(period: VotingPeriod, stations: Station[], ballot: Ballot): Promise<{
+    submit(period: VotingPeriod, stations: Station[], ballot: Ballot, turnstileToken?: string): Promise<{
         receipt: string;
     }>;
 }

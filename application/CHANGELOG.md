@@ -1,5 +1,10 @@
 # Update Log
 
+## v0.9.5: December 8, 2026
+
+- Fixed an issue with the Korean display on the arrival board.
+- Implemented two measures to prevent duplicate votes.
+
 ## v0.9.4: December 6, 2026
 
 - Added contextual labels for all entrances and exits.
