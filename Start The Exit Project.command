@@ -1,11 +1,15 @@
 #!/bin/sh
 cd "$(dirname "$0")/application" || exit 1
 
-if command -v node >/dev/null 2>&1; then
-  EXIT_PROJECT_NODE="$(command -v node)"
-else
-  EXIT_PROJECT_NODE="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
-fi
+EXIT_PROJECT_NODE="$(command -v node)"
+case "$EXIT_PROJECT_NODE" in
+  ""|*/ChatGPT.app/Contents/Resources/node)
+    EXIT_PROJECT_BUNDLED_NODE="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+    if [ -x "$EXIT_PROJECT_BUNDLED_NODE" ]; then
+      EXIT_PROJECT_NODE="$EXIT_PROJECT_BUNDLED_NODE"
+    fi
+    ;;
+esac
 
 if [ ! -x "$EXIT_PROJECT_NODE" ]; then
   echo 'Node.js is missing. Install Node.js 22.12 or newer, then try again.'
