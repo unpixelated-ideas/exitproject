@@ -8,7 +8,7 @@ export function isLocalTestMode(dev: boolean, url: string): boolean {
         && location.port === '5173' && location.searchParams.get('testVoting') === '1';
 }
 
-const endpoint = 'https://mta-exit-voting-test.cloaks-chimps-6e.workers.dev/votes';
+const endpoint = 'https://exit-project-voting-test.cloaks-chimps-6e.workers.dev/votes';
 const retryKey = 'test-voting:opening:requests';
 type RetryMap = Record<string, string>;
 export function createTestSubmissionService(fetcher: typeof fetch = fetch, persistence = storage) {

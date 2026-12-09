@@ -12,7 +12,7 @@ test('real voting persists browser identity and retries, isolated from test stor
  const persistence = {read: (k:string) => saved.get(k), write: (k:string,v:unknown) => {saved.set(k,v);}};
  let lost = true;
  const fetcher = (async (url, options) => {
-  assert.equal(url, 'https://mta-exit-voting.cloaks-chimps-6e.workers.dev/votes');
+  assert.equal(url, 'https://exit-project-voting.cloaks-chimps-6e.workers.dev/votes');
   requests.push(JSON.parse(String(options?.body)));
   if (lost) {lost=false; throw Error('lost response');}
   return Response.json({environment:'production',receipt});

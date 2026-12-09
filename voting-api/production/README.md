@@ -1,7 +1,7 @@
 # Scheduled real voting
 
-The real service is `https://mta-exit-voting.cloaks-chimps-6e.workers.dev`.
-It uses the separate `mta-exit-votes` D1 database, bound as `DB`, with a
+The real service is `https://exit-project-voting.cloaks-chimps-6e.workers.dev`.
+It uses the separate `exit-project-votes` D1 database, bound as `DB`, with a
 production environment marker. The test Worker and database are separate.
 
 The manifest is generated from the application's 54 voting periods in
@@ -34,8 +34,8 @@ Install the application's dependencies first. From the repository root:
     node voting-api/production/bundle.mjs
     node --test voting-api/production/*.test.mjs
 
-The bundle is `deploy-worker.mjs`. Deploy it only to `mta-exit-voting`, with
-`DB` bound only to `mta-exit-votes`. Apply `schema.sql` only to this database.
+The bundle is `deploy-worker.mjs`. Deploy it only to `exit-project-voting`, with
+`DB` bound only to `exit-project-votes`. Apply `schema.sql` only to this database.
 The hostname and database marker checks reject accidental cross-environment
 connections. Preview hostnames cannot accept real ballots.
 
@@ -62,10 +62,9 @@ period = 60
 
 Deploy the rebuilt Worker and Pages site together before voting opens. Missing
 protection bindings fail closed for new votes. After deployment, check that the
-production Worker health endpoint reports ready and run the pre-opening probe.
+production Worker health endpoint and run the read-only deployment verifier.
 
-`verify-deployment.mjs` checks health and pre-opening rejection. It refuses to
-send a probe after the first opening date. Do not insert synthetic real votes.
+`verify-deployment.mjs` checks health, CORS, the open periods against the release manifest, and test environment isolation. It sends only read-only requests.
 
 `ui-check-server.mjs` serves a copy of the production build on local port 5175,
 redirecting its API URLs to an in-memory Worker/database. For the QA build,

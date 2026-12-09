@@ -2,7 +2,7 @@ import { availableVotingPeriods, periodCutoff } from '../data/schedule';
 import { validBallot } from '../domain/voting';
 import type { SubmissionService, VotingPeriod } from '../domain/types';
 import { storage } from './storage';
-export const productionApi = 'https://mta-exit-voting.cloaks-chimps-6e.workers.dev';
+export const productionApi = 'https://exit-project-voting.cloaks-chimps-6e.workers.dev';
 export const productionMode = import.meta.env?.PROD && window.location.origin === 'https://unpixelated-ideas.github.io';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export class VotingError extends Error {

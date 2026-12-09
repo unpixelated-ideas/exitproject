@@ -1,6 +1,6 @@
 import manifest from './manifest.json' with { type: 'json' };
 import { isPeriodOpen, validateBallot } from './validation.mjs';
-const HOST = 'mta-exit-voting.cloaks-chimps-6e.workers.dev';
+const HOST = 'exit-project-voting.cloaks-chimps-6e.workers.dev';
 const ORIGIN = 'https://unpixelated-ideas.github.io';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 async function verifyTurnstile(token, secret) {

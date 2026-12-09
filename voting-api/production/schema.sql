@@ -1,4 +1,4 @@
--- Production only: mta-exit-votes. Never apply to the test database.
+-- Production only: exit-project-votes. Never apply to the test database.
 CREATE TABLE IF NOT EXISTS environment_marker (
  id INTEGER PRIMARY KEY CHECK(id = 1),
  environment TEXT NOT NULL CHECK(environment = 'production')

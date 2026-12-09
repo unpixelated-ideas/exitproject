@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import worker from './worker.mjs';
 import manifest from './manifest.json' with { type: 'json' };
-const host = 'https://mta-exit-voting.cloaks-chimps-6e.workers.dev';
+const host = 'https://exit-project-voting.cloaks-chimps-6e.workers.dev';
 test('production accepts once per browser/period, recovers retries, rejects closed and test ballots', async context => {
  let clock = '2027-01-02T12:00:00Z';
  context.mock.timers.enable({ apis: ['Date'], now: new Date(clock) });

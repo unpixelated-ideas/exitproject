@@ -15,7 +15,7 @@ test('lost responses and reloads reuse IDs; changed ballots use new IDs', async 
  const persistence = { read: (key: string) => saved.get(key), write: (key: string, value: unknown) => { saved.set(key, structuredClone(value)); } };
  let fail = true;
  const fetcher = (async (url, options) => {
-  assert.equal(url, 'https://mta-exit-voting-test.cloaks-chimps-6e.workers.dev/votes');
+  assert.equal(url, 'https://exit-project-voting-test.cloaks-chimps-6e.workers.dev/votes');
   requests.push(JSON.parse(String(options?.body)));
   if (fail) { fail = false; throw new Error('Lost response'); }
   return Response.json({ environment: 'test', receipt: 'TEST-12345678-1234-1234-1234-123456789012' });

@@ -52,13 +52,13 @@ createServer(async(req,res)=>{try{
   const state=await readClock();
   if(state.fail){res.writeHead(503,{'Content-Type':'application/json'});res.end('{}');return;}
   const chunks=[]; for await(const c of req)chunks.push(c);
-  const response=await worker.fetch(new Request('https://mta-exit-voting.cloaks-chimps-6e.workers.dev'+url.pathname.slice(7),{method:req.method,headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',Origin:'https://unpixelated-ideas.github.io'},...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
+  const response=await worker.fetch(new Request('https://exit-project-voting.cloaks-chimps-6e.workers.dev'+url.pathname.slice(7),{method:req.method,headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',Origin:'https://unpixelated-ideas.github.io'},...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
   res.writeHead(response.status,Object.fromEntries(response.headers));res.end(await response.text());return;
  }
  const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
  if(!path.startsWith(root+'/')){res.writeHead(403);res.end();return;}
  let body=await readFile(path);const ext=extname(path);
- if(ext==='.js')body=Buffer.from(body.toString().replaceAll('exit-project:v2',storageNamespace).replaceAll('mta-exit:v2',storageNamespace + ':legacy').replaceAll('https://mta-exit-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
+ if(ext==='.js')body=Buffer.from(body.toString().replaceAll('exit-project:v2',storageNamespace).replaceAll('mta-exit:v2',storageNamespace + ':legacy').replaceAll('https://exit-project-voting.cloaks-chimps-6e.workers.dev','http://127.0.0.1:5175/qa-api').replaceAll('https://unpixelated-ideas.github.io','http://127.0.0.1:5175'));
  res.writeHead(200,{'Content-Type':({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'})[ext]||'application/octet-stream'});res.end(body);
  }catch(error){res.writeHead(500);res.end(String(error));}
 }).listen(5175,'127.0.0.1',()=>console.log('Local isolated production UI QA: http://127.0.0.1:5175'));
