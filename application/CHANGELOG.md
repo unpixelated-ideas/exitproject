@@ -1,5 +1,9 @@
 # Update Log
 
+## v0.9.6: December 17, 2026
+
+- Fixed minor performance and interface issues, along with rare bugs that could occur when switching languages.
+
 ## v0.9.5: December 8, 2026
 
 - Fixed an issue with the Korean display on the arrival board.

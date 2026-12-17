@@ -45,7 +45,23 @@
   "backToProject": "The Exit Project로 돌아가기",
   "brand": "The Exit Project",
   "vote": "투표",
-  "archive": "지난 결과",
+  "archive": "역 목록",
+  "controls": {
+    "borough": "자치구",
+    "status": "투표 상태",
+    "all": "전체",
+    "swap": "{{first}}번과 {{second}}번 맞바꾸기",
+    "confirmSwap": "출구 번호 {{first}}번과 {{second}}번을 맞바꾸시겠어요?",
+    "undo": "실행 취소",
+    "clearBallot": "이 투표용지의 모든 출구 번호를 지울까요?",
+    "nextEmpty": "번호가 없는 다음 출구",
+    "shareLink": "역 공유",
+    "copied": "링크 복사됨",
+    "sort": "정렬 기준",
+    "view": "보기",
+    "list": "목록",
+    "table": "표"
+  },
   "language": "언어",
   "appearance": "화면 모드",
   "system": "시스템 설정",
@@ -309,6 +325,9 @@
     "complexIds": "환승역 ID:"
   },
   "updateNotes": {
+    "v0_9_6": [
+      "성능과 사용자 인터페이스 관련 사소한 문제와 언어를 전환할 때 드물게 발생하던 오류를 수정했습니다."
+    ],
     "v0_9_5": [
       "도착 안내판의 한국어 표시 문제를 수정했습니다.",
       "중복 투표를 방지하기 위한 두 가지 조치를 도입했습니다."
@@ -376,6 +395,7 @@
     "koreanClockTime12": "{{period}} {{hour}}시 {{minute}}분",
     "koreanClockTime": "{{hour}}시 {{minute}}분",
     "showDirectionDetail": "방향 세부 정보 표시",
+    "showDateTime": "날짜 및 시간 표시",
     "darkBoard": "안내판 다크 모드",
     "noLedCustomization": "이 스타일에는 맞춤 설정 옵션이 없습니다.",
     "conditions": {
@@ -669,7 +689,7 @@
     }
   },
   "stationDetail": {
-    "back": "아카이브로 돌아가기",
+    "back": "역 목록으로 돌아가기",
     "title": "{{station}} · {{brand}}",
     "defaultTitle": "역 상세 정보 · {{brand}}",
     "shareDescription": "출구 프로젝트에서 {{station}}의 출입구를 살펴보세요.",

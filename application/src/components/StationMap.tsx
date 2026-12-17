@@ -67,6 +67,7 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
             if (!element || !marker) continue;
             const number = assignments[entrance.id];
             const selected = selectedExitId === entrance.id;
+            if (selected && !detail) mapRef.current?.panInside(marker.getLatLng(), {padding: [32, 32], animate: false});
             const badge = document.createElement('span');
             if (detail && number === undefined) {
                 const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

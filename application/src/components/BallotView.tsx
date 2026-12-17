@@ -13,6 +13,7 @@ import { storage } from '../services/storage';
 import { createTestSubmissionService, isLocalTestMode } from '../services/testSubmission';
 import { createProductionSubmission, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
 import { useBallot } from '../state/useBallot';
+import { publishedExitLabel } from '../data/exitLabels';
 import { StationMap } from './StationMap';
 import { ExitEditor } from './ExitEditor';
 import { InterfaceIcon } from './InterfaceIcon';
@@ -84,7 +85,10 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         })),
     })), [period.stationIds, i18n]);
     const lang = i18n.language === 'ko' ? 'ko' : 'en';
-    const { ballot, assign, reset } = useBallot(period.id, stations, !preview);
+    const { ballot, assign, reset, restore } = useBallot(period.id, stations, !preview);
+    const [previous, setPrevious] = useState<typeof ballot>();
+    const [reviewMap, setReviewMap] = useState<string>();
+    const [editingReview, setEditingReview] = useState(false);
     const [index, setIndex] = useState(0);
     const [selected, setSelected] = useState<string | undefined>(() => initialExit(stations[0]));
     const [screen, setScreen] = useState<'vote' | 'review' | 'done'>(() => !period.mock && savedReceipt(period.id) ? 'done' : 'vote');
@@ -115,6 +119,8 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
 
     function go(i: number, draft = ballot) {
         if (receipt && !period.mock || preview && i !== 0) return;
+        setPrevious(undefined);
+        setEditingReview(screen === 'review');
         setIndex(i);
         setSelected(initialExit(stations[i], draft));
         setScreen('vote');
@@ -122,15 +128,26 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
     }
     function assignExit(id: string, number?: number) {
         if (readOnly || pending) return;
+        const other = number === undefined ? undefined : Object.keys(assignments).find(key => key !== id && assignments[key] === number);
+        const first = assignments[id];
+        if (other && number !== undefined && first !== undefined) {
+            if (!window.confirm(t('controls.confirmSwap', {first, second: number}))) return;
+            setPrevious(ballot);
+            restore({...ballot, [station.id]: {...assignments, [id]: number, [other]: first}});
+            setSelected(undefined);
+            document.getElementById(`select-${id}`)?.focus();
+            return;
+        }
         const next = assignNumber(station, assignments, id, number);
         if (next === assignments) return;
+        setPrevious(ballot);
         assign(station, id, number);
         if (number === undefined || assignments[id] === number) return;
         const exitIndex = station.exits.findIndex(exit => exit.id === id);
         const inOrder = [...station.exits.slice(exitIndex + 1), ...station.exits.slice(0, exitIndex)];
         const nextExit = inOrder.find(exit => next[exit.id] === undefined);
         const focusTarget = nextExit?.id ?? id;
-        setSelected(focusTarget);
+        setSelected(nextExit?.id);
         requestAnimationFrame(() => document.getElementById(`select-${focusTarget}`)?.focus());
     }
 
@@ -175,7 +192,9 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
                 </div>
                 <div className="period-actions">
                     <button className="reset-button" type="button"
-                        disabled={readOnly || pending || (!period.mock && !!savedReceipt(period.id))} onClick={resetVoting}>{t('reset')}</button>
+                        disabled={readOnly || pending || (!period.mock && !!savedReceipt(period.id))} onClick={() => {
+                            if (!Object.values(ballot).some(item => Object.keys(item).length) || window.confirm(t('controls.clearBallot'))) resetVoting();
+                        }}>{t('reset')}</button>
                     <a className="text-link" href="#/faq">{t('how')} <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
@@ -231,8 +250,22 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
                     setSelected(id);
                     requestAnimationFrame(() => document.getElementById(`select-${id}`)?.focus());
                 }}/>
-                <ExitEditor station={station} assignments={assignments} selected={selected} onSelect={setSelected} onAssign={assignExit} practice={preview} readOnly={readOnly}/>
+                <ExitEditor allowSwap station={station} assignments={assignments} selected={selected} onSelect={setSelected} onAssign={assignExit} practice={preview} readOnly={readOnly}/>
             </div>
+            {!readOnly && <div className="edit-actions">
+                <button disabled={!previous} onClick={() => {
+                    if (!previous) return;
+                    restore(previous);
+                    setSelected(initialExit(station, previous));
+                    setPrevious(undefined);
+                }}>{t('controls.undo')}</button>
+                {!isComplete(station, assignments) && <button onClick={() => {
+                    const id = initialExit(station);
+                    setSelected(id);
+                    requestAnimationFrame(() => document.getElementById(`select-${id}`)?.focus());
+                }}>{t('controls.nextEmpty')}</button>}
+                {editingReview && index !== stations.length - 1 && <button disabled={!isComplete(station, assignments)} onClick={review}>{t('review')}</button>}
+            </div>}
             {!preview && <div className="ballot-actions">
                 <button disabled={index === 0} onClick={() => go(index - 1)}>← {t('previous')}</button>
                 <div>
@@ -251,8 +284,13 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
                     <h3>{item.name[lang]}</h3>
                     <button disabled={pending} onClick={() => go(position)}>{t('edit')}</button>
                 </div>
+                <button aria-expanded={reviewMap === item.id} onClick={() => setReviewMap(reviewMap === item.id ? undefined : item.id)}>
+                    {t('mapNote')}
+                </button>
+                {reviewMap === item.id && <StationMap station={item} assignments={ballot[item.id] ?? {}} readOnly />}
                 <ul>{item.exits.map(exit => <li key={exit.id}>
                     <strong className="review-number">{ballot[item.id]?.[exit.id]}</strong>
+                    {publishedExitLabel(exit.id)?.label && <bdi>{publishedExitLabel(exit.id)?.label} · </bdi>}
                     {exit.description[i18n.language === 'es' ? 'es' : lang] ?? exit.description.en}
                 </li>)}</ul>
             </article>)}

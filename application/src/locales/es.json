@@ -45,7 +45,23 @@
   "backToProject": "Volver a The Exit Project",
   "brand": "The Exit Project",
   "vote": "Votar",
-  "archive": "Archivo",
+  "archive": "Estaciones",
+  "controls": {
+    "borough": "Distrito",
+    "status": "Estado de votación",
+    "all": "Todos",
+    "swap": "Intercambiar {{first}} y {{second}}",
+    "confirmSwap": "¿Intercambiar los números de salida {{first}} y {{second}}?",
+    "undo": "Deshacer",
+    "clearBallot": "¿Borrar todos los números de esta papeleta?",
+    "nextEmpty": "Siguiente salida sin número",
+    "shareLink": "Compartir estación",
+    "copied": "Enlace copiado",
+    "sort": "Ordenar por",
+    "view": "Vista",
+    "list": "Lista",
+    "table": "Tabla"
+  },
   "language": "Idioma",
   "appearance": "Apariencia",
   "system": "Del sistema",
@@ -309,6 +325,9 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_6": [
+      "Corregimos problemas menores de rendimiento y de la interfaz, así como errores poco frecuentes que podían ocurrir al cambiar de idioma."
+    ],
     "v0_9_5": [
       "Corregimos un problema con la visualización en coreano en el panel de llegadas.",
       "Implementamos dos medidas para evitar votos duplicados."
@@ -376,6 +395,7 @@
     "koreanClockTime12": "{{period}} {{hour}}시 {{minute}}분",
     "koreanClockTime": "{{hour}}시 {{minute}}분",
     "showDirectionDetail": "Mostrar detalles del sentido",
+    "showDateTime": "Mostrar fecha y hora",
     "darkBoard": "Panel oscuro",
     "noLedCustomization": "Este estilo no tiene opciones de personalización.",
     "conditions": {
@@ -685,7 +705,7 @@
     }
   },
   "stationDetail": {
-    "back": "Volver al archivo",
+    "back": "Volver a las estaciones",
     "title": "{{station}} · {{brand}}",
     "defaultTitle": "Detalles de la estación · {{brand}}",
     "shareDescription": "Explora las entradas y salidas de {{station}} con el Proyecto de Salidas.",

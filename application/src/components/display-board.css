@@ -124,6 +124,23 @@
 [data-mode="color"] .board-rank { font-variant-numeric: tabular-nums; }
 [data-mode="color"] .board-footer { color: #fff; padding: 0; }
 [data-mode="color"] .board-footer time { padding: 0.2em 0.65em; background: #000; }
+
+.board-color-date {
+  display: block;
+  flex: none;
+  align-self: flex-end;
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+  padding-inline: 0.5em;
+  color: #ffeb57;
+  font: 600 clamp(0.8rem, 2.55cqw, 2rem)/1.25 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.display-board[data-presenting="true"] .board-color-date {
+  font-size: clamp(0.85rem, min(3cqw, 6dvh), 4rem);
+}
 [data-mode="color"] .board-footer [role="status"] {
   padding: 0.2em 0.65em;
   background: var(--arrival-row-background);
@@ -251,12 +268,21 @@
 .board-weather { display: inline-flex; align-items: baseline; gap: 0.25em; padding-inline-end: 0.65em; }
 
 [data-mode="color"] .board-panel[data-color-theme="dark"] {
-  --arrival-row-background: #151515;
+  background: #020c20;
+  --arrival-row-background: transparent;
   --arrival-row-text: #fff;
 }
 
 [data-mode="color"] .board-panel[data-color-theme="dark"] .board-arrivals li {
-  border-bottom-color: #3b3b3b;
+  border-bottom: clamp(1px, 0.23cqw, 4px) solid #fff;
+  min-height: 9.5cqw;
+  padding-block: 0.14em;
+  gap: 0.55em;
+  font-size: 5cqw;
+}
+
+[data-color-theme="dark"] .board-minutes small {
+  font-size: 0.68em;
 }
 
 .board-bilingual-station { display: block; min-width: 0; line-height: 1.12; }

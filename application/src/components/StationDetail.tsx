@@ -51,6 +51,19 @@ export default function StationDetail({ id, clock }: { id: string; clock: Voting
     const detail = useMemo(() => findStationDetail(id), [id]);
     const station = detail?.station;
     const locale = i18n.resolvedLanguage;
+    const [copied, setCopied] = useState('');
+    async function shareStation() {
+        const url = location.href;
+        try {
+            if (navigator.share) await navigator.share({ title: document.title, url });
+            else {
+                await navigator.clipboard.writeText(url);
+                setCopied(url);
+            }
+        } catch (error) {
+            if (!(error instanceof DOMException && error.name === 'AbortError')) window.prompt(t('controls.shareLink'), url);
+        }
+    }
     const name = station ? stationText(station.name, locale) : detail?.row.name;
     const [selected, setSelected] = useState<string>();
     const { now, offline } = clock;
@@ -85,7 +98,9 @@ export default function StationDetail({ id, clock }: { id: string; clock: Voting
     const featured = kind === 'active' && now !== null && votingState(now).featured === state.date;
     const services = [...new Set([...detail.row.regularServices, ...detail.row.nightServices, ...(station?.services ?? [])])];
     return <article className="content-panel station-detail">
-        {back}
+        <div className="station-links">{back}
+            <button onClick={shareStation} aria-live="polite">{t(copied === location.href ? 'controls.copied' : 'controls.shareLink')}</button>
+        </div>
         <div className="station-detail-heading">
             <h1><bdi>{name}</bdi></h1>
             <span className="archive-services" dir="ltr">

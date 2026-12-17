@@ -2,7 +2,7 @@
 
 The board now runs entirely in the browser. No Python server, hosting account,
 API key, or `VITE_BOARD_API_URL` variable is required. The hidden route remains
-`#/display-board`.
+`#/arrivals-board`.
 
 Run `pnpm dev` from `application` for local development. `pnpm build` produces
 the self-contained Pages site, including `public/board-schedule.json`.

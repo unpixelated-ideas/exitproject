@@ -301,10 +301,16 @@ export default function DisplayBoard({ query }: { query?: string }) {
     shared.get('clock') ?? (query ? 'default' : saved('clock-format', 'default')));
   const [showDirectionDetail, setShowDirectionDetail] = useState(() =>
     (shared.get('detail') ?? (query ? 'on' : saved('color-detail', 'on'))) !== 'off');
+  const [showDateTime, setShowDateTime] = useState(() =>
+    (shared.get('colorDateTime') ?? (query ? 'on' : saved('color-date-time', 'on'))) !== 'off');
   const [darkBoard, setDarkBoard] = useState(() =>
     (shared.get('colorTheme') ?? (query ? 'light' : saved('color-theme', 'light'))) === 'dark');
-  const [weatherEnabled, setWeatherEnabled] = useState(() =>
-    (shared.get('weather') ?? (query ? 'on' : saved('weather', 'on'))) !== 'off');
+  const [lightWeather, setLightWeather] = useState(() =>
+    ((!darkBoard && shared.get('weather')) || saved('weather-light', 'on')) === 'on');
+  const [darkWeather, setDarkWeather] = useState(() =>
+    ((darkBoard && shared.get('weather')) || saved('weather-dark', 'off')) === 'on');
+  const weatherEnabled = darkBoard ? darkWeather : lightWeather;
+  const setWeatherEnabled = darkBoard ? setDarkWeather : setLightWeather;
   const [weatherUnit, setWeatherUnit] = useState(() =>
     (shared.get('units') ?? (query ? 'f' : saved('weather-unit', 'f'))) === 'c' ? 'c' : 'f');
   const [showKoreanStationHeading, setShowKoreanStationHeading] = useState(() =>
@@ -334,11 +340,11 @@ export default function DisplayBoard({ query }: { query?: string }) {
   useEffect(() => {
     storage.write('board:clock-format', clockFormat);
     storage.write('board:color-detail', showDirectionDetail ? 'on' : 'off');
+    storage.write('board:color-date-time', showDateTime ? 'on' : 'off');
     storage.write('board:color-theme', darkBoard ? 'dark' : 'light');
-    storage.write('board:weather', weatherEnabled ? 'on' : 'off');
     storage.write('board:weather-unit', weatherUnit);
     storage.write('board:english-stations', showEnglishStations ? 'on' : 'off');
-  }, [clockFormat, showDirectionDetail, darkBoard, weatherEnabled, weatherUnit, showEnglishStations]);
+  }, [clockFormat, showDateTime, showDirectionDetail, darkBoard, weatherUnit, showEnglishStations]);
 
   useEffect(() => {
     if (mode !== 'color' || !weatherEnabled) return;
@@ -461,14 +467,19 @@ export default function DisplayBoard({ query }: { query?: string }) {
   const effectiveClockFormat = clockOptions.includes(clockFormat) ? clockFormat : mode === 'seoul' ? '24' : '12';
   const koreanClock = effectiveClockFormat === 'ko' || effectiveClockFormat === 'ko12';
   const is24Hour = effectiveClockFormat === '24' || effectiveClockFormat === 'ko';
-  const clockParts = mode === 'led' ? [] : new Intl.DateTimeFormat(language, {
+  const darkColor = mode === 'color' && darkBoard;
+  const lightColor = mode === 'color' && !darkBoard;
+  const colorDateTime = darkColor && showDateTime;
+  const dateOptions = { timeZone: zone, weekday: 'short', month: 'long', day: 'numeric' } as const;
+  const clockParts = mode === 'led' || (darkColor && !showDateTime) ? [] : new Intl.DateTimeFormat(language, {
+    ...(colorDateTime && !koreanClock ? dateOptions : {}),
     timeZone: zone,
     hour: is24Hour && !koreanClock ? '2-digit' : 'numeric',
     minute: '2-digit',
     ...(mode === 'information' && !koreanClock ? { second: '2-digit' } : {}),
     hourCycle: is24Hour ? 'h23' : 'h12',
   }).formatToParts(now);
-  const clock = koreanClock && mode !== 'led' ? t(is24Hour ? 'board.koreanClockTime' : 'board.koreanClockTime12', {
+  const clock = koreanClock && clockParts.length ? t(is24Hour ? 'board.koreanClockTime' : 'board.koreanClockTime12', {
     period: clockParts.find(part => part.type === 'dayPeriod')?.value,
     hour: Number(clockParts.find(part => part.type === 'hour')?.value),
     minute: Number(clockParts.find(part => part.type === 'minute')?.value),
@@ -484,6 +495,7 @@ export default function DisplayBoard({ query }: { query?: string }) {
     const params = new URLSearchParams({ station, style: mode, service, direction, lang: language });
     params.set('clock', effectiveClockFormat);
     params.set('detail', showDirectionDetail ? 'on' : 'off');
+    params.set('colorDateTime', showDateTime ? 'on' : 'off');
     params.set('colorTheme', darkBoard ? 'dark' : 'light');
     params.set('weather', weatherEnabled ? 'on' : 'off');
     params.set('units', weatherUnit);
@@ -526,23 +538,6 @@ export default function DisplayBoard({ query }: { query?: string }) {
         setSnapshot(undefined); setFailed(false); setStation(id);
         setService('all'); setDirection('all'); setApproach('');
       }} />
-      <fieldset className="board-styles">
-        <legend>{t('board.mode')}</legend>
-        <div className="board-style-grid">
-          {availableModes.map(item => <label key={item} className="board-style-card">
-            <input className="sr-only" type="radio" name="board-style" value={item}
-              checked={mode === item} onChange={() => chooseMode(item)} />
-            <span className="board-style-card-content">
-              <span className="board-style-art" aria-hidden="true">
-                <span className="board-style-mini" data-style={item}>
-                  <i /><i /><i /><i /><i /><i />
-                </span>
-              </span>
-              <span>{t(`board.${item}`)}{item === 'seoul' && <span className="board-style-beta">{t('board.beta')}</span>}</span>
-            </span>
-          </label>)}
-        </div>
-      </fieldset>
       <div className="board-filters">
       <BoardServicePicker value={service} routes={[...stationRoutes]}
         groups={platforms.length > 1 ? groups.map(platform => ({
@@ -577,6 +572,23 @@ export default function DisplayBoard({ query }: { query?: string }) {
         ))}
       </select></label>
       </div>
+      <fieldset className="board-styles">
+        <legend>{t('board.mode')}</legend>
+        <div className="board-style-grid">
+          {availableModes.map(item => <label key={item} className="board-style-card">
+            <input className="sr-only" type="radio" name="board-style" value={item}
+              checked={mode === item} onChange={() => chooseMode(item)} />
+            <span className="board-style-card-content">
+              <span className="board-style-art" aria-hidden="true">
+                <span className="board-style-mini" data-style={item}>
+                  <i /><i /><i /><i /><i /><i />
+                </span>
+              </span>
+              <span>{t(`board.${item}`)}{item === 'seoul' && <span className="board-style-beta">{t('board.beta')}</span>}</span>
+            </span>
+          </label>)}
+        </div>
+      </fieldset>
       </div>
       <dialog className="board-viewer-settings" ref={settings} aria-labelledby="board-settings-title">
         <form method="dialog" className="board-settings-heading">
@@ -608,8 +620,14 @@ export default function DisplayBoard({ query }: { query?: string }) {
               onChange={event => setShowDirectionDetail(event.target.checked)} />{t('board.showDirectionDetail')}</label>
             <label><input type="checkbox" checked={darkBoard}
               onChange={event => setDarkBoard(event.target.checked)} />{t('board.darkBoard')}</label>
+            {darkBoard && <label><input type="checkbox" checked={showDateTime}
+              onChange={event => setShowDateTime(event.target.checked)} />{t('board.showDateTime')}</label>}
             <label><input type="checkbox" checked={weatherEnabled}
-              onChange={event => setWeatherEnabled(event.target.checked)} />{t('board.showWeather')}</label>
+              onChange={event => {
+                const enabled = event.target.checked;
+                setWeatherEnabled(enabled);
+                storage.write(darkBoard ? 'board:weather-dark' : 'board:weather-light', enabled ? 'on' : 'off');
+              }} />{t('board.showWeather')}</label>
             <label>{t('board.units')}<select value={weatherUnit} disabled={!weatherEnabled}
               onChange={event => setWeatherUnit(event.target.value === 'c' ? 'c' : 'f')}>
               <option value="f">{t('board.fahrenheit')}</option>
@@ -653,7 +671,12 @@ export default function DisplayBoard({ query }: { query?: string }) {
     </section> : <section className="board-panel"
       data-color-theme={mode === 'color' && darkBoard ? 'dark' : undefined}
       aria-label={t('arrivalsBoard')}>
-      <div className="board-heading">
+      {darkColor ? <>
+        <h1 className="sr-only">{stationHeading}</h1>
+        {colorDateTime && <time className="board-color-date" dateTime={new Date(now).toISOString()} dir="auto">
+          <BoardFitText text={koreanClock ? new Intl.DateTimeFormat(language, dateOptions).format(now) + ' ' + clock : clock} />
+        </time>}
+      </> : <div className="board-heading">
         <h1>{showHeaderBullets ? <>
           <BoardFitText text={stationHeading} />
           {headerServices.length > 0 && <span className="board-heading-bullets">
@@ -662,7 +685,7 @@ export default function DisplayBoard({ query }: { query?: string }) {
         </> : stationHeading}</h1>
         {mode !== 'color' && clock && <time>{clock}</time>}
         {mode === 'seoul' && <span>{new Intl.DateTimeFormat(language, { timeZone: zone, dateStyle: 'full' }).format(now)}</span>}
-      </div>
+      </div>}
       <ol className="board-arrivals">
         {arrivals.map((row, index) => {
           const label = platformDirections.get(row.platformId);
@@ -706,9 +729,9 @@ export default function DisplayBoard({ query }: { query?: string }) {
           })}
         </ol>
       </div>}
-      {(status || mode === 'color') && <div className="board-footer">
-        {mode === 'color' && <div className="board-clock-weather">
-          <time>{clock}</time>
+      {(status || lightColor || (darkColor && currentWeather)) && <div className="board-footer">
+        {(lightColor || (darkColor && currentWeather)) && <div className="board-clock-weather">
+          {lightColor && <time>{clock}</time>}
           {currentWeather && <span className="board-weather"
             title={t(`board.conditions.${currentWeather.condition}`)}>
             <span aria-hidden="true">{weatherSymbols[currentWeather.condition] ?? weatherSymbols.unknown}</span>

@@ -4,11 +4,12 @@ import { ExitLabel } from './ExitLabel';
 import { publishedExitLabel, type PublishedExitLabel } from '../data/exitLabels';
 import { InterfaceIcon } from './InterfaceIcon';
 import type { Assignments, Station } from '../domain/types';
-export function ExitEditor({ station, assignments, selected, onSelect, onAssign, practice = false, readOnly = false, previewLabels }: {
+export function ExitEditor({ station, assignments, selected, onSelect, onAssign, allowSwap = false, practice = false, readOnly = false, previewLabels }: {
     station: Station;
     previewLabels?: Readonly<Record<string, PublishedExitLabel>>;
     assignments: Assignments;
     selected: string | undefined;
+    allowSwap?: boolean;
     practice?: boolean;
     readOnly?: boolean;
     onSelect: (id: string | undefined) => void;
@@ -55,10 +56,12 @@ export function ExitEditor({ station, assignments, selected, onSelect, onAssign,
                     <div className="number-buttons">{station.exits.map((_, i) => {
                         const n = i + 1;
                         const used = Object.entries(assignments).some(([id, value]) => id !== exit.id && value === n);
-                        return <button type="button" key={n}
-                            aria-label={t(used ? 'numberUsed' : 'exit', { number: n })}
-                            aria-pressed={number === n} disabled={readOnly || used}
-                            onClick={() => onAssign(exit.id, n)}>{n}</button>;
+                        const swap = used && allowSwap && number !== undefined;
+                        const action = swap ? t('controls.swap', { first: number, second: n }) : undefined;
+                        return <button type="button" key={n} title={action} className={swap ? 'swap-option' : undefined}
+                            aria-label={action ?? t(used ? 'numberUsed' : 'exit', { number: n })}
+                            aria-pressed={number === n} disabled={readOnly || (used && !swap)}
+                            onClick={() => onAssign(exit.id, n)}>{n}{swap && <span aria-hidden="true"> ⇄</span>}</button>;
                     })}</div>
                     {!readOnly && number !== undefined && <button type="button" className="clear" onClick={() => {
                         onAssign(exit.id);

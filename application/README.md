@@ -49,7 +49,7 @@ See `../voting-api/production/README.md` for verified deployment status and rema
 
 The interface uses neutral voting copy without prototype/test banners. The active stations use supplied real entrance coordinates; the schedule and submission service remain mock implementations. The Archive is a complete, static station directory with separate entrance/elevator counts and scheduled-service data. Browser storage uses the `exit-project:v2` namespace so the original QA ballot and appearance choices do not seed the experience: the first visit starts in System appearance with every exit unassigned. Subsequent explicit preferences and personal drafts persist normally.
 
-This is a functional frontend demonstration, not a public voting system. Try the introduction, number every exit at 135 St (2/3), 207 St - Inwood (A), and Tottenville (SIR), revisit stations, review, and simulate submission. These stations have six, six, and four entrances respectively. A separate one-exit fixture in tests/fixtures supports the future April Fools special without appearing on the ordinary ballot. Archive and supporting information pages are included. Only English and Korean are enabled; eleven future languages remain visibly disabled.
+This is a functional frontend demonstration, not a public voting system. Try the introduction, number every exit at 135 St (2/3), 207 St - Inwood (A), and Tottenville (SIR), revisit stations, review, and simulate submission. These stations have six, six, and four entrances respectively. A separate one-exit fixture in tests/fixtures supports the future April Fools special without appearing on the ordinary ballot. Archive and supporting information pages are included. English, Spanish, and Korean are enabled. Eleven planned languages, including 제주어, are shown as disabled options.
 
 Active entrance types and coordinates are supplied station data. Dates and winning arrangements remain mock fixtures. The Archive directory uses the saved source inventory and entrance records documented below. Dates intentionally sit outside 2027. The active demo is explicitly selected regardless of the clock. Entrance IDs use station ID and coordinates, not array position. Temporary letter labels distinguish entrances without implying voted numbers. The new demo-ballot-v2 draft key isolates old placeholder votes. The real 2027 schedule, group sizes and cadence remain undecided. This is not a full-system dataset or a proposed actual voting schedule.
 
@@ -79,11 +79,21 @@ The repository publishes the frontend demonstration to https://unpixelated-ideas
 
 ## Archive directory
 
-The Archive includes 493 operating stations in 444 station/complex rows, with search and seven sortable columns. Non-elevator access points and entrance elevators are separate; regular services include weekends and limited scheduled trips, with additional overnight routes shown separately. Planned T connections are labeled explicitly. Rows are not yet linked to voting results.
+The Archive includes 493 operating stations in 444 station/complex rows, with search and seven sortable columns. Non-elevator access points and entrance elevators are separate; regular services include weekends and limited scheduled trips, with additional overnight routes shown separately. Planned T connections are labeled explicitly. Each station or complex name links to its read-only detail page.
 
-The directory snapshot, source provenance, guarded identifier corrections, and offline rebuild instructions are documented in [reference-files/archive/README.md](reference-files/archive/README.md). Generated data lives in `src/data/archive-directory.json`, separate from the active ballot fixtures. English/Korean interface text and existing themes are supported. The full directory loads only when the Archive is opened.
+The directory snapshot, source provenance, guarded identifier corrections, and offline rebuild instructions are documented in [reference-files/archive/README.md](reference-files/archive/README.md). Generated data lives in `src/data/archive-directory.json`, separate from the active ballot fixtures. The directory data loads when the Archive or a station detail page is opened.
 
 Resumable implementation checkpoints are saved in `../ARCHIVE_IMPLEMENTATION.md`.
+
+## Station detail pages
+
+Station links use `#/station/<archive-row-id>`, for example `#/station/complex-438` for 135 St. Keep Archive row IDs stable when rebuilding the directory. The fragment works with the existing GitHub Pages entry point. The page sets a localized title and description without schedule details. Share crawlers that only read the initial HTML use the site's generic preview.
+
+The station detail page joins Archive rows to existing ballot stations and uses the shared voting clock, period windows and Archive date visibility. It shows entrance elevators as unnumbered access points because the ballot currently excludes them. The active voting link opens the home experience for the featured period or the existing dated ballot route during an overlap.
+
+The production API currently records ballots and exposes voting windows. It has no finalized-results endpoint or tallying implementation. Publish only approved outcomes to `public/finalized-results.json`. The file starts empty. Its top-level keys are period dates (`YYYY-MM-DD`). Each value is an array of existing `StationResult` records with an explicit `finalized: true` flag. Use the ballot station ID for `stationId` and stable ballot exit IDs for every key of `winning`. Winning numbers must form one complete valid assignment for the eligible exits. Closed station pages retry unavailable or invalid publications once per minute while open. The page displays the results as published and performs no tallying.
+
+Run the station route, voting-state, publication and locale tests with `pnpm test`. Illustrative results and controlled timestamps are confined to the tests.
 
 ## Unlinked voting planner
 

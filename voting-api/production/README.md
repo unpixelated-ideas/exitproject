@@ -64,7 +64,7 @@ Deploy the rebuilt Worker and Pages site together before voting opens. Missing
 protection bindings fail closed for new votes. After deployment, check that the
 production Worker health endpoint and run the read-only deployment verifier.
 
-`verify-deployment.mjs` checks health, CORS, the open periods against the release manifest, and test environment isolation. It sends only read-only requests.
+`verify-deployment.mjs` checks health, CORS, open periods against the release manifest, and test environment isolation. It sends only read-only requests.
 
 `ui-check-server.mjs` serves a copy of the production build on local port 5175,
 redirecting its API URLs to an in-memory Worker/database. For the QA build,

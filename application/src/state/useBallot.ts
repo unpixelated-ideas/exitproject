@@ -7,5 +7,5 @@ export function useBallot(periodId: string, stations: Station[], persist = true)
     useEffect(() => {
         if (persist) storage.write(`ballot:${periodId}`, ballot);
     }, [ballot, periodId, persist]);
-    return { ballot, assign: (station: Station, id: string, n?: number) => setBallot(old => ({ ...old, [station.id]: assignNumber(station, old[station.id] ?? {}, id, n) })), reset: () => setBallot({}) };
+    return { ballot, restore: setBallot, assign: (station: Station, id: string, n?: number) => setBallot(old => ({ ...old, [station.id]: assignNumber(station, old[station.id] ?? {}, id, n) })), reset: () => setBallot({}) };
 }

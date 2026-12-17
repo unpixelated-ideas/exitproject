@@ -1,10 +1,11 @@
-export const languages = [['en', 'English'], ['es', 'Español'], ['ru', 'Русский'], ['zh', '中文'], ['ko', '한국어'], ['ht', 'Kreyòl'], ['yi', 'ייִדיש'], ['it', 'Italiano'], ['pt', 'Português'], ['bn', 'বাংলা'], ['pl', 'Polski'], ['ar', 'العربية'], ['ga', 'Gaeilge']];
+export const languages = [['en', 'English'], ['es', 'Español'], ['ru', 'Русский'], ['zh', '中文'], ['ko', '한국어'], ['jje', '제주어'], ['ht', 'Kreyòl'], ['yi', 'ייִדיש'], ['it', 'Italiano'], ['pt', 'Português'], ['bn', 'বাংলা'], ['pl', 'Polski'], ['ar', 'العربية'], ['ga', 'Gaeilge']];
 
 export const availableLanguages = new Set(['en', 'es', 'ko']);
 
 const comingSoon: Record<string, string> = {
     ru: 'Скоро',
     zh: '即将推出',
+    jje: '준비 중',
     ht: 'Ap vini byento',
     yi: 'קומט באַלד',
     it: 'In arrivo',

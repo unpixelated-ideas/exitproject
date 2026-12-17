@@ -45,7 +45,23 @@
   "backToProject": "Back to The Exit Project",
   "brand": "The Exit Project",
   "vote": "Vote",
-  "archive": "Archive",
+  "archive": "Stations",
+  "controls": {
+    "borough": "Borough",
+    "status": "Voting status",
+    "all": "All",
+    "swap": "Swap {{first}} and {{second}}",
+    "confirmSwap": "Swap exit numbers {{first}} and {{second}}?",
+    "undo": "Undo",
+    "clearBallot": "Clear all numbers on this ballot?",
+    "nextEmpty": "Next unnumbered exit",
+    "shareLink": "Share station",
+    "copied": "Link copied",
+    "sort": "Sort by",
+    "view": "View",
+    "list": "List",
+    "table": "Table"
+  },
   "language": "Language",
   "appearance": "Appearance",
   "system": "System",
@@ -309,6 +325,9 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_6": [
+      "Fixed minor performance and interface issues, along with rare bugs that could occur when switching languages."
+    ],
     "v0_9_5": [
       "Fixed an issue with the Korean display on the arrival board.",
       "Implemented two measures to prevent duplicate votes."
@@ -376,6 +395,7 @@
     "koreanClockTime12": "{{period}} {{hour}}시 {{minute}}분",
     "koreanClockTime": "{{hour}}시 {{minute}}분",
     "showDirectionDetail": "Show direction detail",
+    "showDateTime": "Show date and time",
     "darkBoard": "Dark board",
     "noLedCustomization": "This style has no display customization options.",
     "conditions": {
@@ -669,7 +689,7 @@
     }
   },
   "stationDetail": {
-    "back": "Back to Archive",
+    "back": "Back to stations",
     "title": "{{station}} · {{brand}}",
     "defaultTitle": "Station details · {{brand}}",
     "shareDescription": "Explore the entrances and exits at {{station}} with the Exit Project.",
