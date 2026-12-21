@@ -11,7 +11,7 @@ import { stationProvider } from '../data/stations';
 import { assignNumber, isComplete, validBallot } from '../domain/voting';
 import { storage } from '../services/storage';
 import { createTestSubmissionService, isLocalTestMode } from '../services/testSubmission';
-import { createProductionSubmission, productionApi, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
+import { createProductionSubmission, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
 import { useBallot } from '../state/useBallot';
 import { publishedExitLabel } from '../data/exitLabels';
 import { StationMap } from './StationMap';
@@ -31,32 +31,6 @@ const practicePeriod = { ...opening, id: 'preview-135-st-v1', stationIds: [pract
 export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps & { clock: VotingClock; date?: string }) {
     const { t, i18n } = useTranslation();
     const { now, confirmed, offline, refresh } = clock;
-    const [invite, setInvite] = useState<{ code: string; period: VotingPeriod }>();
-    const [denied, setDenied] = useState(false);
-    if (productionMode && !date && new URLSearchParams(location.search).has('rehearsal')) {
-        if (invite) return <>
-            <p className="content-panel">Private rehearsal · This vote will not count. Closes {new Date(invite.period.endsAt).toLocaleString()}.</p>
-            <PeriodBallot {...preferences} period={invite.period} rehearsalCode={invite.code} preview={false} unlocked onSubmitFinished={refresh} />
-        </>;
-        return <form className="content-panel" onSubmit={async event => {
-            event.preventDefault();
-            const code = String(new FormData(event.currentTarget).get('code')).trim();
-            try {
-                const response = await fetch(productionApi + '/rehearsal', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ code }), signal: AbortSignal.timeout(15000)
-                });
-                if (!response.ok) throw new Error();
-                const data = await response.json();
-                if (data.id !== 'rehearsal-2026') throw new Error();
-                setInvite({ code, period: { ...opening, mock: false, id: data.id, startsAt: data.startsAt, endsAt: data.closesAt } });
-            } catch { setDenied(true); }
-        }}>
-            <label>Private rehearsal code <input name="code" type="password" required autoComplete="off" /></label>
-            <button className="primary">Open rehearsal</button>
-            {denied && <p role="alert">Check your code and rehearsal window, then try again.</p>}
-        </form>;
-    }
     if (testMode && !date) {
         const period = { ...opening, id: 'test-opening-v1' };
         return <PeriodBallot {...preferences} key={period.id} period={period} preview={false} unlocked onSubmitFinished={refresh} />;
@@ -94,7 +68,7 @@ export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps
     </>;
 }
 
-const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, rehearsalCode, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; unlocked: boolean; preview: boolean; rehearsalCode?: string; onSubmitFinished: () => void }) {
+const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; unlocked: boolean; preview: boolean; onSubmitFinished: () => void }) {
     const { t, i18n } = useTranslation();
     // Temporarily exclude elevators from ballot rows, maps, numbering and submission.
     // Keep the source data intact so they can be restored later.
@@ -181,8 +155,7 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, reh
     function review() { if (!unlocked || receipt && !period.mock) return; setScreen('review'); requestAnimationFrame(() => heading.current?.focus()); }
     async function submit() { if (!unlocked || pending || (needsVerification && !turnstileToken))
         return; setPending(true); setError(''); try {
-        const service = rehearsalCode ? createProductionSubmission(fetch, storage, rehearsalCode) : testService ?? productionService;
-        const result = await service.submit(period, stations, ballot, turnstileToken || undefined);
+        const result = await (testService ?? productionService).submit(period, stations, ballot, turnstileToken || undefined);
         setReceipt(result.receipt);
         
         setScreen('done');
