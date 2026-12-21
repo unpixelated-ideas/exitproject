@@ -499,6 +499,7 @@ footer p { font-size: .875rem; }
 }
 .station-map-exit-label { display: block; inline-size: max-content; max-inline-size: 14rem; white-space: normal; overflow-wrap: anywhere; }
 .exit-label-credits { margin-block-start: var(--space-2); color: var(--muted); font-size: .75rem; }
+.map-wrap .exit-label-credits { margin-block-start: 4px; font-size: .6875rem; line-height: 1.4; }
 
 .archive-station-link {
     display: inline-flex;
@@ -592,3 +593,32 @@ footer p { font-size: .875rem; }
   .number-picker:not([hidden]) { animation: reveal-picker 150ms ease-out; }
   @keyframes reveal-picker { from { opacity: 0; transform: translateY(-3px); } }
 }
+
+.confirmation .receipt-toggle {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 2rem;
+    height: 2rem;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--text);
+    cursor: pointer;
+}
+.receipt-toggle svg { width: 1.2rem; height: 1.2rem; }
+.confirmation .receipt-toggle:is(:hover, [aria-expanded="true"]),
+#ballot-receipt { background: var(--strong); color: var(--on-strong); }
+#ballot-receipt {
+    width: fit-content;
+    padding: .75rem 1rem;
+    border-radius: var(--radius-control);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.next-ballot { max-width: 24rem; margin: 2rem auto 0; }
+.next-ballot h3 { margin: 0 0 .75rem; font-size: 1rem; }
+.next-ballot .launch-countdown > div { padding-inline: 0; }
+.next-ballot .launch-countdown span { overflow-wrap: anywhere; }

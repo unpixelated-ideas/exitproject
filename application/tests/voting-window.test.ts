@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextVotingBoundary, votingState } from '../src/data/schedule';
+import { nextVotingBoundary, nextVotingOpening, votingState } from '../src/data/schedule';
 import { launchCountdown } from '../src/data/launch';
 import { availableLanguages } from '../src/data/languages';
 import en from '../src/locales/en.json';
@@ -66,4 +66,11 @@ test('all enabled languages provide every voting-window string and interpolation
         }
     }
     for (const locale of Object.values(resources)) compare(en.votingWindow, locale.votingWindow);
+});
+
+test('confirmation counts down to the next opening, skipping closing times', () => {
+    assert.equal(nextVotingOpening(Date.parse('2027-01-01T05:00:01Z')), Date.parse('2027-01-04T05:00:00Z'));
+    assert.equal(nextVotingOpening(Date.parse('2027-01-04T05:00:00Z')), Date.parse('2027-01-11T05:00:00Z'));
+    assert.equal(nextVotingOpening(Date.parse('2027-03-31T12:00:00Z')), Date.parse('2027-04-01T04:00:01Z'));
+    assert.equal(nextVotingOpening(Date.parse('2027-12-27T05:00:00Z')), undefined);
 });

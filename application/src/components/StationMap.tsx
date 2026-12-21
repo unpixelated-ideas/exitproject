@@ -132,10 +132,17 @@ export function StationMap({ station, assignments, selectedExitId, onSelectExit,
         }
     }, [detail, station, t]);
 
+    const hasOpenStreetMapLabels = !detail && station.exits.some(exit => {
+        const label = previewLabels ? previewLabels[exit.id] : publishedExitLabel(exit.id);
+        return label?.primarySource.name === 'OpenStreetMap';
+    });
     const hasCoordinates = station.exits.some(e => e.coordinates);
     return <div className={detail ? "map-wrap detail-map" : "map-wrap"}>
         {hasCoordinates ? <div ref={container} className="station-map" role="region" aria-label={detail ? t('stationDetail.mapTitle', { station: stationText(station.name, i18n.resolvedLanguage) }) : `${station.name[lang]} · ${t('mapLabel')}`} /> : <p>{t('mapUnavailable')}</p>}
-        <div className="map-caption"><span>{t('mapNote')}</span>{!detail && !readOnly && <span>{t('mapHelp')}</span>}</div>
+        {detail && <div className="map-caption"><span>{t("mapNote")}</span></div>}
+        {hasOpenStreetMapLabels && <p className="exit-label-credits">
+            <a href="https://www.openstreetmap.org/copyright">{t('exitLabel.osmCredit')}</a>
+        </p>}
         {tileError && <p className="muted" role="status">{t('mapTileError')}</p>}
     </div>;
 }

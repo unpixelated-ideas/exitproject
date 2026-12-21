@@ -1,5 +1,60 @@
 {
-  "exitLabel": {"osmCredit": "© Colaboradores de OpenStreetMap", "osmData": "Datos de las salidas (ODbL)", "source": "Fuente:", "showSource": "Mostrar la fuente de {{label}}"},
+  "nomination": {
+    "faq": "¿Cómo funcionan las nominaciones de establecimientos locales?",
+    "credit": "The Exit Project eligió los lugares indicados a partir de nominaciones de la comunidad. El reconocimiento es gratuito y no implica el respaldo de la MTA ni de los establecimientos.",
+    "route": "Cómo llegar a pie",
+    "walkTo": "Cómo llegar a pie a {{name}}",
+    "sample": "Vista previa local. Los números de salida y los datos de los establecimientos son ficticios.",
+    "submitWithout": "Enviar la boleta sin nominaciones incompletas",
+    "sending": "Guardando nominaciones…",
+    "saved": "Nominaciones guardadas.",
+    "closed": "Tu boleta se guardó. El plazo terminó antes de guardar las nominaciones.",
+    "conflict": "Tu boleta se guardó. Se conservaron las nominaciones anteriores.",
+    "failed": "Tu boleta se guardó. No pudimos confirmar tus nominaciones. Vuelve a intentarlo antes de salir de esta página.",
+    "retry": "Reintentar nominaciones",
+    "walk": "A cinco minutos a pie de alguna salida.",
+    "limit": "Un lugar por estación o complejo",
+    "public": "Lugares abiertos al público, como cafeterías, librerías, bibliotecas y cadenas locales de Nueva York.",
+    "full": "Ver todas las pautas",
+    "close": "Cerrar",
+    "title": "Nomina un establecimiento local",
+    "optional": "opcional",
+    "name": "Nombre del establecimiento",
+    "needName": "Escribe el nombre para incluir la nominación. También puedes eliminarla o continuar sin ella.",
+    "remove": "Eliminar nominación",
+    "eligibility": "Elige un lugar abierto al público a cinco minutos a pie como máximo de una salida.",
+    "rules": "Pautas para las nominaciones",
+    "access": "El lugar debe ser fijo o habitual, como un camión de comida con una ubicación regular, y estar en funcionamiento al recibir el reconocimiento.",
+    "examples": "Por ejemplo, tiendas independientes, cafeterías, bares, peluquerías, cadenas locales de Nueva York, bibliotecas, museos, galerías y teatros.",
+    "excluded": "Cadenas nacionales e internacionales y sus franquicias.",
+    "participation": "Una nominación opcional por persona y estación o complejo. Los establecimientos pueden nominarse e invitar a sus clientes a participar.",
+    "selection": "The Exit Project considera las nominaciones, la cercanía y la importancia para el barrio y toma la decisión final.",
+    "recognition": "Los establecimientos pueden rechazar el reconocimiento. Este no implica apoyo del establecimiento ni de la MTA, ni patrocinio pagado.",
+    "preview": "Vista previa local. No se enviará nada.",
+    "finish": "Finalizar vista previa",
+    "done": "Vista previa finalizada. No se enviaron votos ni nominaciones.",
+    "skip": "Continuar sin las nominaciones incompletas",
+    "eligibleTitle": "Lugares elegibles",
+    "excludedTitle": "Lugares excluidos",
+    "participationTitle": "Cómo nominar",
+    "selectionTitle": "Cómo elegimos",
+    "fees": "Se permiten entradas de pago, compras, reservas y restricciones legales de edad en bares.",
+    "private": "El acceso no puede exigir membresía, empleo, residencia ni afiliación institucional.",
+    "incentives": "Se prohíben pagos e incentivos a cambio de nominaciones.",
+    "limits": "No hay mínimo. Cada salida puede tener un establecimiento o ninguno y cada local solo puede representar una salida en toda la red.",
+    "other": "Lugares de culto, dispensarios de cannabis, locales de entretenimiento para adultos, viviendas y negocios solo en línea.",
+    "distanceLabel": "Distancia",
+    "eligibleLabel": "Se aceptan",
+    "excludedLabel": "Se excluyen",
+    "distance": "Hasta 5 minutos a pie desde una salida."
+  },
+  "exitLabel": {
+    "sources": "Fuentes de datos y licencias",
+    "osmCredit": "© Colaboradores de OpenStreetMap",
+    "osmData": "Datos de las salidas (ODbL)",
+    "source": "Fuente:",
+    "showSource": "Mostrar la fuente de {{label}}"
+  },
   "launch": {
     "soon": "La votación abre pronto",
     "opens": "La votación comienza el {{date}}",
@@ -52,7 +107,8 @@
     "all": "Todos",
     "swap": "Intercambiar {{first}} y {{second}}",
     "confirmSwap": "¿Intercambiar los números de salida {{first}} y {{second}}?",
-    "undo": "Deshacer",
+    "clearStation": "¿Borrar todos los números de salida de {{station}} y empezar de nuevo?",
+    "redo": "Rehacer",
     "clearBallot": "¿Borrar todos los números de esta papeleta?",
     "nextEmpty": "Siguiente salida sin número",
     "shareLink": "Compartir estación",
@@ -442,6 +498,7 @@
     "individualServices": "Servicios individuales",
     "allDirections": "Todos los sentidos",
     "moreSettings": "Personalización del panel",
+    "useBrowserFont": "Usar la fuente predeterminada del navegador",
     "clockFormat": "Formato de hora",
     "clock12": "Reloj de 12 horas",
     "clock24": "Reloj de 24 horas",
@@ -517,6 +574,7 @@
           "id": "votes",
           "heading": "Papeletas y envío",
           "paragraphs": [
+            "Si nominas un lugar, enviamos el nombre y la estación por separado tras aceptar tu papeleta. Verificamos los identificadores del navegador y de la solicitud con el recibo. Guardamos el nombre original, la estación, el período, la hora y el recibo para revisión privada. Podemos publicar los lugares reconocidos. No incluyas datos personales. El borrador de la nominación se pierde al salir o recargar la página.",
             "Tu papeleta contiene los identificadores de las estaciones y de sus entradas y salidas, y los números que les asignas. Los borradores se guardan en este navegador por período de votación. Si envías tu papeleta durante un período abierto de 2027, el servicio de votación del proyecto en Cloudflare recibe la papeleta, un identificador aleatorio del navegador y un identificador de solicitud. La base de datos guarda la papeleta, el período, el comprobante, el identificador de solicitud, la hora de envío y un hash que combina el período con el identificador del navegador. No guarda el identificador original del navegador.",
             "No se requiere una cuenta ni una dirección de correo electrónico. El código de votación no guarda direcciones IP, hashes de direcciones IP ni huellas digitales del navegador en la base de datos de papeletas. Se acepta un envío por identificador de navegador y por período. Esto no verifica tu identidad, ya que se puede eludir usando otro navegador o borrando sus datos. Si repites un envío idéntico, recuperas el mismo comprobante. El modo de prueba local usa otro servicio y otra base de datos. Los votos de prueba no cuentan como votos reales."
           ]
@@ -752,5 +810,8 @@
       "body": "Estos son los números de salida que la comunidad eligió durante el período de votación para {{station}}.",
       "disclaimer": "La comunidad eligió estos números de salida como parte de The Exit Project. No son designaciones oficiales de la MTA."
     }
-  }
+  },
+  "showReceipt": "Mostrar número de recibo",
+  "hideReceipt": "Ocultar número de recibo",
+  "nextBallotOpens": "La próxima votación comienza en"
 }

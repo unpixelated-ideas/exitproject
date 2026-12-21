@@ -63,8 +63,11 @@ export interface ScheduleProvider {
     getActivePeriod(): VotingPeriod;
     getArchive(): ArchivePeriod[];
 }
+export type NominationEntry = { stationId: string; name: string };
+export type NominationSender = (entries: NominationEntry[]) => Promise<'saved' | 'closed' | 'conflict' | 'failed'>;
 export interface SubmissionService {
     submit(period: VotingPeriod, stations: Station[], ballot: Ballot, turnstileToken?: string): Promise<{
         receipt: string;
+        nominate?: NominationSender;
     }>;
 }

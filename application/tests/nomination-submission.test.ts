@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createProductionSubmission } from '../src/services/productionVoting.ts';
+import { availableVotingPeriods } from '../src/data/schedule.ts';
+import { stationProvider } from '../src/data/stations.ts';
+const period = { ...availableVotingPeriods['2027-01-01'], id: '2027-01-01', mock: false };
+const stations = stationProvider.getStations(period.stationIds).map(s => ({...s, exits: s.exits.filter(e => e.type !== 'Elevator')}));
+const ballot = Object.fromEntries(stations.map(s => [s.id, Object.fromEntries(s.exits.map((e,i) => [e.id,i+1]))]));
+const receipt = 'VOTE-12345678-1234-4123-8123-123456789012';
+test('nomination failure and retry leave receipt and vote request untouched', async () => {
+ const saved = new Map<string,unknown>();
+ const requests: string[] = [];
+ const fetcher: typeof fetch = async (url,options) => {
+  requests.push(String(options?.body));
+  if (String(url).endsWith('/votes')) return Response.json({environment:'production',receipt});
+  if (requests.length===2) throw Error('timeout');
+  return Response.json({environment:'production',saved:true});
+ };
+ const service = createProductionSubmission(fetcher,{read:k=>saved.get(k),write:(k,v)=>{saved.set(k,v);}});
+ await assert.rejects(service.submit({...period,mock:true},stations,ballot));
+ const result = await service.submit(period,stations,ballot);
+ assert.equal(requests.length,1);
+ const entries = [{stationId:stations[0].id,name:'Pâtisserie'}];
+ assert.equal(await result.nominate?.(entries),'failed');
+ assert.equal(saved.get('production:receipt:'+period.id),receipt);
+ assert.equal(await result.nominate?.(entries),'saved');
+ assert.equal(requests[1],requests[2]);
+ assert.equal(requests[0].includes('Pâtisserie'),false);
+ assert.equal(JSON.stringify([...saved]).includes('Pâtisserie'),false);
+ assert.deepEqual(JSON.parse(requests[1]).entries,entries);
+});

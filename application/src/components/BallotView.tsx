@@ -1,24 +1,25 @@
+import { Nomination, invalidName, type Draft } from './Nomination';
 import type { VotingClock } from '../state/useVotingClock';
 import { VoteVerification } from './VoteVerification';
 import { VotingNotice } from './VotingNotice';
-import type { VotingPeriod } from '../domain/types';
+import type { NominationSender, Station, VotingPeriod } from '../domain/types';
 import { ServiceBullet } from './ServiceBullet';
 import { memo, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { availableVotingPeriods, periodStatus, scheduleProvider, votingState } from '../data/schedule';
+import { availableVotingPeriods, nextVotingOpening, periodStatus, scheduleProvider, votingState } from '../data/schedule';
 import { launchTime, launchTimeZone } from '../data/launch';
 import { stationProvider } from '../data/stations';
 import { assignNumber, isComplete, validBallot } from '../domain/voting';
 import { storage } from '../services/storage';
 import { createTestSubmissionService, isLocalTestMode } from '../services/testSubmission';
-import { createProductionSubmission, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
+import { createProductionSubmission, productionApi, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
 import { useBallot } from '../state/useBallot';
 import { publishedExitLabel } from '../data/exitLabels';
 import { StationMap } from './StationMap';
 import { ExitEditor } from './ExitEditor';
 import { InterfaceIcon } from './InterfaceIcon';
 import { IntroModal, type IntroAppearanceProps } from './IntroModal';
-import { LaunchBanner, PracticeCompletion } from './LaunchPreview';
+import { Countdown, LaunchBanner, PracticeCompletion } from './LaunchPreview';
 
 const testMode = isLocalTestMode(import.meta.env.DEV, window.location.href);
 const testService = testMode ? createTestSubmissionService() : null;
@@ -28,9 +29,47 @@ const opening = scheduleProvider.getActivePeriod();
 const practiceStation = stationProvider.getStations(['438'])[0];
 const practicePeriod = { ...opening, id: 'preview-135-st-v1', stationIds: [practiceStation.id] };
 
+// Keep the station list stable across voting clock ticks so Leaflet retains its map.
+const sample = import.meta.env.DEV && new URLSearchParams(location.search).get('nominations');
+const nominationPreview = sample && ['108', '443', 'complex-611', 'all'].includes(sample) ? {
+    ...opening,
+    id: 'nomination-preview-' + sample,
+    mock: true,
+    stationIds: sample === 'all' ? ['108', '443', 'complex-611'] : [sample],
+} : null;
+
 export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps & { clock: VotingClock; date?: string }) {
     const { t, i18n } = useTranslation();
     const { now, confirmed, offline, refresh } = clock;
+    const [invite, setInvite] = useState<{ code: string; period: VotingPeriod }>();
+    const [denied, setDenied] = useState(false);
+    if (productionMode && !date && new URLSearchParams(location.search).has('rehearsal')) {
+        if (invite) return <>
+            <p className="content-panel">Private rehearsal · This vote will not count. Closes {new Date(invite.period.endsAt).toLocaleString()}.</p>
+            <PeriodBallot {...preferences} period={invite.period} rehearsalCode={invite.code} preview={false} unlocked onSubmitFinished={refresh} />
+        </>;
+        return <form className="content-panel" onSubmit={async event => {
+            event.preventDefault();
+            const code = String(new FormData(event.currentTarget).get('code')).trim();
+            try {
+                const response = await fetch(productionApi + '/rehearsal', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code }), signal: AbortSignal.timeout(15000)
+                });
+                if (!response.ok) throw new Error();
+                const data = await response.json();
+                if (data.id !== 'combined-2026') throw new Error();
+                setInvite({ code, period: { ...opening, mock: false, id: data.id, startsAt: data.startsAt, endsAt: data.closesAt } });
+            } catch { setDenied(true); }
+        }}>
+            <label>Private rehearsal code <input name="code" type="password" required autoComplete="off" /></label>
+            <button className="primary">Open rehearsal</button>
+            {denied && <p role="alert">Check your code and rehearsal window, then try again.</p>}
+        </form>;
+    }
+    if (!date && nominationPreview) {
+        return <PeriodBallot {...preferences} key={nominationPreview.id} period={nominationPreview} preview={false} unlocked onSubmitFinished={refresh} />;
+    }
     if (testMode && !date) {
         const period = { ...opening, id: 'test-opening-v1' };
         return <PeriodBallot {...preferences} key={period.id} period={period} preview={false} unlocked onSubmitFinished={refresh} />;
@@ -64,11 +103,11 @@ export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps
                 {t(offline || !productionMode ? 'productionVoting.unavailable' : 'votingWindow.loading')}
             </p>}
         </div>}
-        <PeriodBallot {...preferences} key={period.id} period={period} preview={preview} unlocked={unlocked} onSubmitFinished={refresh} />
+        <PeriodBallot {...preferences} key={period.id} period={period} now={now} preview={preview} unlocked={unlocked} onSubmitFinished={refresh} />
     </>;
 }
 
-const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; unlocked: boolean; preview: boolean; onSubmitFinished: () => void }) {
+const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview, rehearsalCode, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; now?: number; rehearsalCode?: string; unlocked: boolean; preview: boolean; onSubmitFinished: () => void }) {
     const { t, i18n } = useTranslation();
     // Temporarily exclude elevators from ballot rows, maps, numbering and submission.
     // Keep the source data intact so they can be restored later.
@@ -85,15 +124,39 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         })),
     })), [period.stationIds, i18n]);
     const lang = i18n.language === 'ko' ? 'ko' : 'en';
-    const { ballot, assign, reset, restore } = useBallot(period.id, stations, !preview);
-    const [previous, setPrevious] = useState<typeof ballot>();
+    const demo = import.meta.env.DEV && period.mock && period.id.startsWith('nomination-preview-');
+    const liveNominations = productionMode && !testMode && !preview && !period.mock;
+    const [status, setStatus] = useState<Awaited<ReturnType<NominationSender>> | 'sending'>();
+    const retry = useRef<(() => Promise<void>) | null>(null);
+    const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+    const partial = Object.values(drafts).some(draft => draft.name && invalidName(draft.name));
+    const { ballot, assign, reset, restore } = useBallot(period.id, stations, !preview && !demo);
+    function sendNominations(send: NominationSender) {
+        const entries = stations.flatMap(({ id }) => {
+            const name = drafts[id]?.name;
+            return name && !invalidName(name) ? [{ stationId: id, name }] : [];
+        });
+        if (!entries.length) return;
+        async function attempt() {
+            setStatus('sending');
+            const outcome = await send(entries).catch(() => 'failed' as const);
+            setStatus(outcome);
+            if (outcome !== 'failed') retry.current = null;
+        }
+        retry.current = attempt;
+        void attempt();
+    }
+    function nomination(item: Station) {
+        return <Nomination key={item.id} draft={drafts[item.id]}
+            change={value => setDrafts(previous => ({ ...previous, [item.id]: value }))} />;
+    }
     const [reviewMap, setReviewMap] = useState<string>();
     const [editingReview, setEditingReview] = useState(false);
     const [index, setIndex] = useState(0);
     const [selected, setSelected] = useState<string | undefined>(() => initialExit(stations[0]));
     const [screen, setScreen] = useState<'vote' | 'review' | 'done'>(() => !period.mock && savedReceipt(period.id) ? 'done' : 'vote');
     const introKey = `intro:${testMode ? period.id : '2027-01-01'}`;
-    const [intro, setIntro] = useState(() => storage.read(introKey) !== true && storage.read(`intro:${period.id}`) !== true);
+    const [intro, setIntro] = useState(() => !demo && storage.read(introKey) !== true && storage.read(`intro:${period.id}`) !== true);
     const [pending, setPending] = useState(false);
     const [turnstileToken, setTurnstileToken] = useState('');
     const [verificationAttempt, setVerificationAttempt] = useState(0);
@@ -108,7 +171,7 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
     const periodTitle = t(period.specialEvent ? 'votingWindow.specialName' : 'exitList');
     const formattedCount = new Intl.NumberFormat(i18n.resolvedLanguage).format(stations.length);
     const readOnly = !unlocked && !preview;
-    const periodDate = !preview && !testMode ? new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+    const periodDate = !preview && !testMode && !demo ? new Intl.DateTimeFormat(i18n.resolvedLanguage, {
         month: 'long', day: 'numeric', timeZone: launchTimeZone,
     }).format(Date.parse(period.startsAt)) : '';
     const showNavigatorTitle = periodTitle !== t('exitList');
@@ -119,7 +182,6 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
 
     function go(i: number, draft = ballot) {
         if (receipt && !period.mock || preview && i !== 0) return;
-        setPrevious(undefined);
         setEditingReview(screen === 'review');
         setIndex(i);
         setSelected(initialExit(stations[i], draft));
@@ -132,7 +194,6 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         const first = assignments[id];
         if (other && number !== undefined && first !== undefined) {
             if (!window.confirm(t('controls.confirmSwap', {first, second: number}))) return;
-            setPrevious(ballot);
             restore({...ballot, [station.id]: {...assignments, [id]: number, [other]: first}});
             setSelected(undefined);
             document.getElementById(`select-${id}`)?.focus();
@@ -140,7 +201,6 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         }
         const next = assignNumber(station, assignments, id, number);
         if (next === assignments) return;
-        setPrevious(ballot);
         assign(station, id, number);
         if (number === undefined || assignments[id] === number) return;
         const exitIndex = station.exits.findIndex(exit => exit.id === id);
@@ -151,12 +211,20 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         requestAnimationFrame(() => document.getElementById(`select-${focusTarget}`)?.focus());
     }
 
-    function resetVoting() { reset(); setReceipt(''); setError(''); go(0, {}); }
+    function resetVoting() { setDrafts({}); reset(); setReceipt(''); setError(''); go(0, {}); }
     function review() { if (!unlocked || receipt && !period.mock) return; setScreen('review'); requestAnimationFrame(() => heading.current?.focus()); }
-    async function submit() { if (!unlocked || pending || (needsVerification && !turnstileToken))
+    async function submit() {
+        if (demo) {
+            setScreen('done');
+            requestAnimationFrame(() => heading.current?.focus());
+            return;
+        }
+        if (!unlocked || pending || (needsVerification && !turnstileToken))
         return; setPending(true); setError(''); try {
-        const result = await (testService ?? productionService).submit(period, stations, ballot, turnstileToken || undefined);
+        const service = rehearsalCode ? createProductionSubmission(fetch, storage, rehearsalCode) : testService ?? productionService;
+        const result = await service.submit(period, stations, ballot, turnstileToken || undefined);
         setReceipt(result.receipt);
+        if (liveNominations && result.nominate) sendNominations(result.nominate);
         
         setScreen('done');
         requestAnimationFrame(() => heading.current?.focus());
@@ -171,6 +239,7 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
         onSubmitFinished();
     } }
     return <>
+        {demo && <p className="save-note" role="note">{t('nomination.preview')}</p>}
         {testMode && <section className="content-panel test-voting-notice" role="note">
             <h2>{t('testVoting.title')}</h2>
             <p>{t('testVoting.notice')}</p>
@@ -253,19 +322,16 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
                 <ExitEditor allowSwap station={station} assignments={assignments} selected={selected} onSelect={setSelected} onAssign={assignExit} practice={preview} readOnly={readOnly}/>
             </div>
             {!readOnly && <div className="edit-actions">
-                <button disabled={!previous} onClick={() => {
-                    if (!previous) return;
-                    restore(previous);
-                    setSelected(initialExit(station, previous));
-                    setPrevious(undefined);
-                }}>{t('controls.undo')}</button>
-                {!isComplete(station, assignments) && <button onClick={() => {
-                    const id = initialExit(station);
-                    setSelected(id);
-                    requestAnimationFrame(() => document.getElementById(`select-${id}`)?.focus());
-                }}>{t('controls.nextEmpty')}</button>}
+                <button disabled={pending || !Object.keys(assignments).length} onClick={() => {
+                    if (!window.confirm(t('controls.clearStation', { station: station.name[lang] }))) return;
+                    restore({ ...ballot, [station.id]: {} });
+                    const first = station.exits[0]?.id;
+                    setSelected(first);
+                    requestAnimationFrame(() => document.getElementById(`select-${first}`)?.focus());
+                }}>{t('controls.redo')}</button>
                 {editingReview && index !== stations.length - 1 && <button disabled={!isComplete(station, assignments)} onClick={review}>{t('review')}</button>}
             </div>}
+            {(demo || (liveNominations && unlocked)) && nomination(station)}
             {!preview && <div className="ballot-actions">
                 <button disabled={index === 0} onClick={() => go(index - 1)}>← {t('previous')}</button>
                 <div>
@@ -293,21 +359,47 @@ const PeriodBallot = memo(function PeriodBallot({ period, unlocked, preview, onS
                     {publishedExitLabel(exit.id)?.label && <bdi>{publishedExitLabel(exit.id)?.label} · </bdi>}
                     {exit.description[i18n.language === 'es' ? 'es' : lang] ?? exit.description.en}
                 </li>)}</ul>
+                {(demo || liveNominations) && drafts[item.id]?.name && <fieldset className="nomination-review" disabled={pending || !unlocked}>{nomination(item)}</fieldset>}
             </article>)}
-            <p className="vote-privacy-note">{testMode ? t('testVoting.notice') :
-                <a href={`#/privacy?lang=${i18n.resolvedLanguage}`}>{t('legal.voteNotice')}</a>}</p>
+            {!demo && <p className="vote-privacy-note">{testMode ? t('testVoting.notice') :
+                <a href={`#/privacy?lang=${i18n.resolvedLanguage}`}>{t('legal.voteNotice')}</a>}</p>}
             {needsVerification && unlocked && <VoteVerification key={verificationAttempt} onToken={setTurnstileToken} />}
             {error && <p role="alert">{t(testMode ? 'testVoting.error' : `productionVoting.${error}`)}</p>}
             <button className="primary" disabled={!unlocked || pending || (needsVerification && !turnstileToken) || !validBallot(stations, ballot)} onClick={() => void submit()}>
-                {t(pending ? 'submitting' : testMode ? 'testVoting.submit' : 'submit')} →
+                {t(pending ? 'submitting' : demo ? partial ? 'nomination.skip' : 'nomination.finish' : liveNominations && partial ? 'nomination.submitWithout' : testMode ? 'testVoting.submit' : 'submit')} →
             </button>
         </section> : <section className="ballot-panel confirmation">
             <div className="success-symbol" aria-hidden="true">✓</div>
-            <h2 ref={heading} tabIndex={-1}>{t('thanks')}</h2>
-            <p>{t(testMode ? 'testVoting.saved' : 'thanksBody')}</p>
-            {receipt && <p>{t(testMode ? 'testVoting.receipt' : 'productionVoting.receipt', { receipt })}</p>}
-            {testMode && <button className="primary" onClick={resetVoting}>{t('again')} →</button>}
+            <h2 ref={heading} tabIndex={-1}>{t(demo ? 'nomination.done' : 'thanks')}</h2>
+            {demo ? <p>{t('nomination.preview')}</p> : <SubmissionDetails receipt={receipt} now={now} />}
+            {status && <p role="status">{t(`nomination.${status}`)}</p>}
+            {status === 'failed' && <button type="button" onClick={() => void retry.current?.()}>{t('nomination.retry')}</button>}
+            {(demo || testMode) && <button className="primary" onClick={resetVoting}>{t('again')} →</button>}
         </section>}
         {preview && completed === stations.length && <PracticeCompletion station={station.name[lang]} onReset={resetVoting} />}
     </>;
 });
+
+function SubmissionDetails({ receipt, now }: { receipt: string; now?: number }) {
+    const { t } = useTranslation();
+    const [visible, setVisible] = useState(false);
+    const opening = now == null ? undefined : nextVotingOpening(now);
+    const label = t('nextBallotOpens');
+    const action = t(visible ? 'hideReceipt' : 'showReceipt');
+    return <>
+        <p>{t(testMode ? 'testVoting.saved' : 'thanksBody')}{receipt && <>&nbsp;<button
+            type="button" className="receipt-toggle" aria-label={action} title={action}
+            aria-expanded={visible} aria-controls="ballot-receipt"
+            onClick={() => setVisible(value => !value)}
+            onKeyDown={event => { if (event.key === 'Escape') setVisible(false); }}>
+            <InterfaceIcon name="info" />
+        </button></>}</p>
+        <p id="ballot-receipt" hidden={!visible}>
+            {t(testMode ? 'testVoting.receipt' : 'productionVoting.receipt', { receipt })}
+        </p>
+        {opening !== undefined && now != null && <div className="next-ballot">
+            <h3>{label}</h3>
+            <Countdown now={now} deadline={opening} label={label} />
+        </div>}
+    </>;
+}

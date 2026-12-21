@@ -65,6 +65,12 @@ export function votingState(now: number) {
         finalReminder: now >= finalReminder && now < finalCutoff, finalCutoff };
 }
 
+const openings = votingPeriodDates.map(date => Date.parse(availableVotingPeriods[date].startsAt));
+
+export function nextVotingOpening(now: number) {
+    return openings.find(opening => opening > now);
+}
+
 const boundaries = votingPeriodDates.flatMap(date => {
     const period = availableVotingPeriods[date];
     return [Date.parse(period.startsAt), periodCutoff(period)];

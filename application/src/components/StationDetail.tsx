@@ -1,7 +1,9 @@
+import { productionApi } from '../services/productionVoting';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import osmDataUrl from '../data/openstreetmap-exit-labels.json?url&no-inline';
 import { launchTimeZone } from '../data/launch';
+import { useRecognition } from '../state/useRecognition';
+import type { Place } from '../domain/recognition';
 import { votingState } from '../data/schedule';
 import { groupArchiveServices } from '../domain/archive';
 import { finalizedStationAssignments, findStationDetail, stationVotingState } from '../domain/stationDetails';
@@ -26,10 +28,11 @@ function useFinalizedResults(station: Station | undefined, date: string | undefi
         let retry: ReturnType<typeof setTimeout>;
         async function load(station: Station, date: string) {
             try {
-                const response = await fetch(`${import.meta.env.BASE_URL}finalized-results.json`, {
+                const response = await fetch(`${productionApi}/results?periodId=${encodeURIComponent(date)}&stationId=${encodeURIComponent(station.id)}`, {
                     cache: 'no-cache', signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]),
                 });
-                const results = response.ok ? finalizedStationAssignments(await response.json(), date, station) : undefined;
+                const data = response.ok ? await response.json() : undefined;
+                const results = data?.result ? finalizedStationAssignments({ [date]: [data.result] }, date, station) : undefined;
                 if (controller.signal.aborted) return;
                 if (results) {
                     setResults(results);
@@ -66,11 +69,25 @@ export default function StationDetail({ id, clock }: { id: string; clock: Voting
     }
     const name = station ? stationText(station.name, locale) : detail?.row.name;
     const [selected, setSelected] = useState<string>();
-    const { now, offline } = clock;
+    const sample = import.meta.env.DEV && station?.id === '443' &&
+        new URLSearchParams(location.search).get('recognition') === 'sample';
+    const now = sample ? Date.UTC(2028, 1) : clock.now;
+    const offline = clock.offline;
     const date = detail?.date;
     const closed = stationVotingState(date, now).kind === 'pending';
-    const results = useFinalizedResults(station, date, closed);
+    const published = useFinalizedResults(station, date, closed && !sample);
+    const example = useMemo(() => {
+        if (!sample || !station || !date) return;
+        const exits = station.exits.filter(e => e.type !== 'Elevator');
+        const winning = Object.fromEntries(exits.map((e,i) => [e.id, exits.length - i]));
+        return {
+            results: finalizedStationAssignments({ [date]: [{ stationId: station.id, finalized: true, winning }] }, date, station),
+            places: new Map([[exits[0].id, { name: 'Corner Books', address: '1 Sample Street, Bronx' }]]),
+        };
+    }, [sample, station, date]);
+    const results = example?.results ?? published;
     const state = stationVotingState(date, now, results);
+    const places = useRecognition(date, station?.id, state.kind === 'results' ? published : undefined);
     const assignments = state.kind === 'results' ? state.results : unnumbered;
 
     useEffect(() => {
@@ -98,6 +115,7 @@ export default function StationDetail({ id, clock }: { id: string; clock: Voting
     const featured = kind === 'active' && now !== null && votingState(now).featured === state.date;
     const services = [...new Set([...detail.row.regularServices, ...detail.row.nightServices, ...(station?.services ?? [])])];
     return <article className="content-panel station-detail">
+        {sample && <p role="note">{t('nomination.sample')}</p>}
         <div className="station-links">{back}
             <button onClick={shareStation} aria-live="polite">{t(copied === location.href ? 'controls.copied' : 'controls.shareLink')}</button>
         </div>
@@ -135,12 +153,13 @@ export default function StationDetail({ id, clock }: { id: string; clock: Voting
                         document.getElementById(`location-${exitId}`)?.focus();
                     }} /> : <p>{t('mapUnavailable')}</p>}
             </div>
-            <StationExitList station={station} assignments={assignments} selected={selected} onSelect={setSelected} />
+            <StationExitList places={kind === 'results' ? example?.places ?? places : undefined} station={station} assignments={assignments} selected={selected} onSelect={setSelected} />
         </div>
     </article>;
 }
 
-const StationExitList = memo(function StationExitList({ station, assignments, selected, onSelect }: {
+const StationExitList = memo(function StationExitList({ station, assignments, selected, onSelect, places }: {
+    places?: Map<string, Place>;
     station?: Station;
     assignments: Assignments;
     selected?: string;
@@ -159,6 +178,11 @@ const StationExitList = memo(function StationExitList({ station, assignments, se
         return <ul role="list">{items.map(exit => {
             const number = assignments[exit.id];
             const { description, location, accessibleName } = detailExitText(exit, t, i18n.resolvedLanguage, number);
+            const place = number === undefined ? undefined : places?.get(exit.id);
+            const directions = place && exit.coordinates && new URLSearchParams({
+                api: '1', origin: exit.coordinates.latitude + ',' + exit.coordinates.longitude,
+                destination: place.address, travelmode: 'walking',
+            });
             const keyboardTarget = Boolean(exit.coordinates);
             const contents = <>
                 <span className={`station-detail-exit-badge${number === undefined ? '' : ' numbered'}`} aria-hidden="true">
@@ -172,6 +196,13 @@ const StationExitList = memo(function StationExitList({ station, assignments, se
                         aria-pressed={selected === exit.id} aria-label={accessibleName} onClick={() => onSelect(exit.id)}>{contents}</button>
                     : <span className="station-detail-exit" aria-label={accessibleName}>{contents}</span>}
                 {location && <ExitLabel {...location} sourceOnly />}
+                {place && <div className="station-recognition">
+                    <strong><bdi>{place.name}</bdi></strong>
+                    <bdi>{place.address}</bdi>
+                    {directions && <a href={'https://www.google.com/maps/dir/?' + directions}
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label={t('nomination.walkTo', { name: place.name })}>{t('nomination.route')} ↗</a>}
+                </div>}
             </li>;
         })}</ul>;
     }
@@ -179,6 +210,7 @@ const StationExitList = memo(function StationExitList({ station, assignments, se
     return <div className="station-detail-exits">
         <section aria-labelledby="station-exit-locations">
             <h2 id="station-exit-locations">{t('exitLocations')}</h2>
+            {!!places?.size && <p className="muted">{t('nomination.credit')}</p>}
             {exits.length ? renderLocations(exits) : <p className="muted">{t('stationDetail.noExits')}</p>}
         </section>
         {elevators.length > 0 && <section aria-labelledby="station-elevators">
@@ -187,7 +219,6 @@ const StationExitList = memo(function StationExitList({ station, assignments, se
         </section>}
         {hasOpenStreetMapLabels && <p className="exit-label-credits">
             <a href="https://www.openstreetmap.org/copyright">{t('exitLabel.osmCredit')}</a>
-            {' · '}<a href={osmDataUrl}>{t('exitLabel.osmData')}</a>
         </p>}
     </div>;
 });

@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import osmDataUrl from '../data/openstreetmap-exit-labels.json?url&no-inline';
 import { ExitLabel } from './ExitLabel';
 import { publishedExitLabel, type PublishedExitLabel } from '../data/exitLabels';
 import { InterfaceIcon } from './InterfaceIcon';
@@ -18,7 +17,6 @@ export function ExitEditor({ station, assignments, selected, onSelect, onAssign,
     const { t, i18n } = useTranslation();
     const lang = i18n.resolvedLanguage ?? 'en';
     const labels = station.exits.map(exit => previewLabels ? previewLabels[exit.id] : publishedExitLabel(exit.id));
-    const hasOpenStreetMapLabels = labels.some(label => label?.primarySource.name === 'OpenStreetMap');
     return <section className="exit-editor" aria-labelledby="exit-list-title">
         <h3 id="exit-list-title" tabIndex={-1}>{t('exitLocations')}</h3>
         <p className="muted">{t(readOnly ? 'votingWindow.readOnly' : practice ? 'launch.listHelp' : 'listHelp')}</p>
@@ -70,9 +68,5 @@ export function ExitEditor({ station, assignments, selected, onSelect, onAssign,
                 </div>
             </div>;
         })}</div>
-        {hasOpenStreetMapLabels && <p className="exit-label-credits">
-            <a href="https://www.openstreetmap.org/copyright">{t('exitLabel.osmCredit')}</a>
-            {' · '}<a href={osmDataUrl}>{t('exitLabel.osmData')}</a>
-        </p>}
     </section>;
 }

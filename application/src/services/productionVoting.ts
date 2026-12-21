@@ -27,9 +27,9 @@ export async function openProductionPeriods(signal?: AbortSignal, fetcher: typeo
     });
     return { periods, serverNow: Date.parse(data.serverNow) };
 }
-export function createProductionSubmission(fetcher: typeof fetch = fetch, persistence = storage): SubmissionService {
+export function createProductionSubmission(fetcher: typeof fetch = fetch, persistence = storage, rehearsalCode?: string): SubmissionService {
     return { async submit(period, stations, ballot, turnstileToken) {
-        if (period.mock || !availableVotingPeriods[period.id] || !validBallot(stations, ballot)
+        if (period.mock || (!availableVotingPeriods[period.id] && !(rehearsalCode && period.id === 'combined-2026')) || !validBallot(stations, ballot)
             || period.stationIds.length !== stations.length || !period.stationIds.every(id => stations.some(s => s.id === id))) throw new VotingError('invalid');
         let browserId = persistence.read('production:browserId');
         if (typeof browserId !== 'string' || !uuid.test(browserId)) {
@@ -45,7 +45,7 @@ export function createProductionSubmission(fetcher: typeof fetch = fetch, persis
         if (typeof requestId !== 'string' || !uuid.test(requestId)) { requestId = crypto.randomUUID(); persistence.write(key, requestId); }
         if (persistence.read(key) !== requestId) throw new VotingError('storage');
         const response = await fetcher(`${productionApi}/votes`, { method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(15_000),
-            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ periodId: period.id, browserId, requestId, ballot: canonical, turnstileToken }) });
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: rehearsalCode, periodId: period.id, browserId, requestId, ballot: canonical, turnstileToken }) });
         const result = await response.json();
         if (!response.ok) {
             switch (result.error) {
@@ -59,6 +59,26 @@ export function createProductionSubmission(fetcher: typeof fetch = fetch, persis
         }
         if (result.environment !== 'production' || typeof result.receipt !== 'string' || !/^VOTE-[a-f0-9-]{36}$/.test(result.receipt)) throw new VotingError('unavailable');
         persistence.write(`production:receipt:${period.id}`, result.receipt);
-        return { receipt: result.receipt };
+        // Keep proof of ballot ownership in the receipt callback, never in nomination drafts.
+        return {
+            receipt: result.receipt,
+            async nominate(entries) {
+                try {
+                    const response = await fetcher(`${productionApi}/nominations`, {
+                        method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(15_000),
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code: rehearsalCode, periodId: period.id, browserId, requestId, receipt: result.receipt, entries }),
+                    });
+                    const status = await response.json();
+                    if (status.environment !== 'production') return 'failed';
+                    if (response.ok && status.saved === true) return 'saved';
+                    if (status.error === 'period_closed') return 'closed';
+                    if (status.error === 'already_submitted') return 'conflict';
+                } catch {
+                    // A timeout can mask a committed write. Reuse the exact batch on retry.
+                }
+                return 'failed';
+            },
+        };
     } };
 }
