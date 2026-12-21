@@ -105,29 +105,55 @@ function Guidelines() {
     </div>;
 }
 
-export function Nomination({ draft = { name: '' }, change }: {
+export function Nomination({ draft = { name: '' }, change, review = false, stationName }: {
+    stationName?: string;
+    review?: boolean;
     draft?: Draft;
     change: (value: Draft) => void;
 }) {
     const { t } = useTranslation();
     const hint = useId();
     const input = useRef<HTMLInputElement>(null);
-    const issue = draft.name && invalidName(draft.name);
+    const [edit, setEdit] = useState<string>();
+    const name = edit ?? draft.name;
+    const issue = name && invalidName(name);
+    if (review && edit === undefined && !issue) return <div className="nomination-summary">
+        {name && <bdi>{name}</bdi>}
+        <button type="button" aria-label={name ? t('nomination.edit') + ' ' + name : t('nomination.add') + ' · ' + stationName} onClick={() => setEdit(name)}>
+            {t(name ? 'nomination.edit' : 'nomination.add')}
+        </button>
+    </div>;
+    const fields = <>
+        <label>{t('nomination.name')}
+            <input ref={input} type="text" dir="auto" autoComplete="off" maxLength={160} value={name} autoFocus={review}
+                aria-describedby={issue ? hint : undefined}
+                onChange={event => review ? setEdit(event.target.value) : change({ name: event.target.value })} />
+        </label>
+        <p id={hint} role="status">{issue && t('nomination.needName')}</p>
+        {review && <>
+            <button type="submit" disabled={invalidName(name)}>{t('nomination.save')}</button>
+            <button type="button" onClick={() => setEdit(undefined)}>{t('nomination.cancel')}</button>
+        </>}
+        {draft.name && <button type="button" onClick={() => {
+            change({ name: '' });
+            if (review) setEdit(undefined);
+            else input.current?.focus();
+        }}>{t('nomination.remove')}</button>}
+    </>;
+    if (review) return <form className="nomination compact-nomination" onSubmit={event => {
+        event.preventDefault();
+        if (invalidName(name)) return;
+        change({ name: name.trim() });
+        setEdit(undefined);
+    }} onKeyDown={event => {
+        if (event.key === 'Escape') setEdit(undefined);
+    }}>{fields}</form>;
     return <details className="nomination" open>
         <summary>{t('nomination.title')} <span className="muted">({t('nomination.optional')})</span></summary>
         <div className="nomination-heading">
             <p className="muted">{t('nomination.walk')}</p>
             <Guidelines />
         </div>
-        <label>{t('nomination.name')}
-            <input ref={input} type="text" dir="auto" autoComplete="off" maxLength={160} value={draft.name}
-                aria-describedby={issue ? hint : undefined}
-                onChange={event => change({ name: event.target.value })} />
-        </label>
-        <p id={hint} role="status">{issue && t('nomination.needName')}</p>
-        {draft.name && <button type="button" onClick={() => {
-            change({ name: '' });
-            input.current?.focus();
-        }}>{t('nomination.remove')}</button>}
+        {fields}
     </details>;
 }

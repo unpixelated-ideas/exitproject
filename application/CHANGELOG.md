@@ -1,5 +1,13 @@
 # Update Log
 
+## v0.9.7: December 21, 2026
+
+- Tested the voting process twice to verify that it worked as expected.
+- Added the option to nominate small businesses for each station.
+- Fixed display issues with disclaimers.
+- Fixed incorrect colors when visiting the site for the first time in dark mode.
+- Made the voting results card easier to use.
+
 ## v0.9.6: December 17, 2026
 
 - Fixed minor performance and interface issues, along with rare bugs that could occur when switching languages.

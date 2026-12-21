@@ -21,6 +21,10 @@
     "optional": "opcional",
     "name": "Nombre del establecimiento",
     "needName": "Escribe el nombre para incluir la nominación. También puedes eliminarla o continuar sin ella.",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "add": "Añadir nominación",
     "remove": "Eliminar nominación",
     "eligibility": "Elige un lugar abierto al público a cinco minutos a pie como máximo de una salida.",
     "rules": "Pautas para las nominaciones",
@@ -191,7 +195,9 @@
   "review": "Revisar tus votos",
   "completeHint": "Numera todas las salidas para continuar.",
   "saved": "El borrador se guarda en este navegador si el almacenamiento local está disponible.",
-  "reviewHelp": "Revisa los números que propusiste antes de enviar tu papeleta.",
+  "reviewHelp": "Abre cada estación para revisar los números de salida antes de enviar tu voto.",
+  "reviewExits_one": "{{count}} salida",
+  "reviewExits_other": "{{count}} salidas",
   "edit": "Editar estación",
   "submit": "Enviar papeleta",
   "submitting": "Enviando…",
@@ -381,6 +387,13 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_7": [
+      "Probamos el proceso de votación dos veces para comprobar que funcionaba correctamente.",
+      "Añadimos la opción de nominar pequeños negocios para cada estación.",
+      "Corregimos problemas de visualización de los avisos legales.",
+      "Corregimos los colores que se mostraban de forma incorrecta al visitar el sitio por primera vez en modo oscuro.",
+      "Facilitamos el uso de la tarjeta de resultados de la votación."
+    ],
     "v0_9_6": [
       "Corregimos problemas menores de rendimiento y de la interfaz, así como errores poco frecuentes que podían ocurrir al cambiar de idioma."
     ],

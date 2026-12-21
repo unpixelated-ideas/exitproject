@@ -12,5 +12,7 @@ const periods = Object.fromEntries(Object.entries(availableVotingPeriods).map(([
     closesAt: new Date(periodCutoff(period)).toISOString(),
     stations: Object.fromEntries(stationProvider.getStations(period.stationIds).map(station => [station.id,
         station.exits.filter(exit => exit.type !== 'Elevator').map(exit => exit.id)])),
+    coordinates: Object.fromEntries(stationProvider.getStations(period.stationIds).flatMap(station =>
+        station.exits.filter(exit => exit.type !== 'Elevator').map(exit => [exit.id, exit.coordinates]))),
 }]));
 writeFileSync(new URL('./manifest.json', import.meta.url), JSON.stringify({ timeZone: launchTimeZone, periods }, null, 2) + '\n');

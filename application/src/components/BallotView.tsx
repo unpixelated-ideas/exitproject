@@ -12,7 +12,7 @@ import { stationProvider } from '../data/stations';
 import { assignNumber, isComplete, validBallot } from '../domain/voting';
 import { storage } from '../services/storage';
 import { createTestSubmissionService, isLocalTestMode } from '../services/testSubmission';
-import { createProductionSubmission, productionApi, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
+import { createProductionSubmission, productionMode, savedReceipt, VotingError } from '../services/productionVoting';
 import { useBallot } from '../state/useBallot';
 import { publishedExitLabel } from '../data/exitLabels';
 import { StationMap } from './StationMap';
@@ -41,32 +41,6 @@ const nominationPreview = sample && ['108', '443', 'complex-611', 'all'].include
 export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps & { clock: VotingClock; date?: string }) {
     const { t, i18n } = useTranslation();
     const { now, confirmed, offline, refresh } = clock;
-    const [invite, setInvite] = useState<{ code: string; period: VotingPeriod }>();
-    const [denied, setDenied] = useState(false);
-    if (productionMode && !date && new URLSearchParams(location.search).has('rehearsal')) {
-        if (invite) return <>
-            <p className="content-panel">Private rehearsal · This vote will not count. Closes {new Date(invite.period.endsAt).toLocaleString()}.</p>
-            <PeriodBallot {...preferences} period={invite.period} rehearsalCode={invite.code} preview={false} unlocked onSubmitFinished={refresh} />
-        </>;
-        return <form className="content-panel" onSubmit={async event => {
-            event.preventDefault();
-            const code = String(new FormData(event.currentTarget).get('code')).trim();
-            try {
-                const response = await fetch(productionApi + '/rehearsal', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ code }), signal: AbortSignal.timeout(15000)
-                });
-                if (!response.ok) throw new Error();
-                const data = await response.json();
-                if (data.id !== 'combined-2026') throw new Error();
-                setInvite({ code, period: { ...opening, mock: false, id: data.id, startsAt: data.startsAt, endsAt: data.closesAt } });
-            } catch { setDenied(true); }
-        }}>
-            <label>Private rehearsal code <input name="code" type="password" required autoComplete="off" /></label>
-            <button className="primary">Open rehearsal</button>
-            {denied && <p role="alert">Check your code and rehearsal window, then try again.</p>}
-        </form>;
-    }
     if (!date && nominationPreview) {
         return <PeriodBallot {...preferences} key={nominationPreview.id} period={nominationPreview} preview={false} unlocked onSubmitFinished={refresh} />;
     }
@@ -107,7 +81,7 @@ export function BallotView({ clock, date, ...preferences }: IntroAppearanceProps
     </>;
 }
 
-const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview, rehearsalCode, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; now?: number; rehearsalCode?: string; unlocked: boolean; preview: boolean; onSubmitFinished: () => void }) {
+const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview, onSubmitFinished, ...preferences }: IntroAppearanceProps & { period: VotingPeriod; now?: number; unlocked: boolean; preview: boolean; onSubmitFinished: () => void }) {
     const { t, i18n } = useTranslation();
     // Temporarily exclude elevators from ballot rows, maps, numbering and submission.
     // Keep the source data intact so they can be restored later.
@@ -147,7 +121,7 @@ const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview
         void attempt();
     }
     function nomination(item: Station) {
-        return <Nomination key={item.id} draft={drafts[item.id]}
+        return <Nomination review={screen === 'review'} stationName={item.name[lang]} key={item.id} draft={drafts[item.id]}
             change={value => setDrafts(previous => ({ ...previous, [item.id]: value }))} />;
     }
     const [reviewMap, setReviewMap] = useState<string>();
@@ -221,8 +195,7 @@ const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview
         }
         if (!unlocked || pending || (needsVerification && !turnstileToken))
         return; setPending(true); setError(''); try {
-        const service = rehearsalCode ? createProductionSubmission(fetch, storage, rehearsalCode) : testService ?? productionService;
-        const result = await service.submit(period, stations, ballot, turnstileToken || undefined);
+        const result = await (testService ?? productionService).submit(period, stations, ballot, turnstileToken || undefined);
         setReceipt(result.receipt);
         if (liveNominations && result.nominate) sendNominations(result.nominate);
         
@@ -346,20 +319,27 @@ const PeriodBallot = memo(function PeriodBallot({ period, now, unlocked, preview
             <h2 ref={heading} tabIndex={-1}>{t('review')}</h2>
             <p>{t('reviewHelp')}</p>
             {stations.map((item, position) => <article className="review-station" key={item.id}>
-                <div className="row-between">
-                    <h3>{item.name[lang]}</h3>
-                    <button disabled={pending} onClick={() => go(position)}>{t('edit')}</button>
-                </div>
-                <button aria-expanded={reviewMap === item.id} onClick={() => setReviewMap(reviewMap === item.id ? undefined : item.id)}>
-                    {t('mapNote')}
-                </button>
-                {reviewMap === item.id && <StationMap station={item} assignments={ballot[item.id] ?? {}} readOnly />}
-                <ul>{item.exits.map(exit => <li key={exit.id}>
-                    <strong className="review-number">{ballot[item.id]?.[exit.id]}</strong>
-                    {publishedExitLabel(exit.id)?.label && <bdi>{publishedExitLabel(exit.id)?.label} · </bdi>}
-                    {exit.description[i18n.language === 'es' ? 'es' : lang] ?? exit.description.en}
-                </li>)}</ul>
-                {(demo || liveNominations) && drafts[item.id]?.name && <fieldset className="nomination-review" disabled={pending || !unlocked}>{nomination(item)}</fieldset>}
+                <details className="review-exits" onToggle={event => {
+                    if (!event.currentTarget.open && reviewMap === item.id) setReviewMap(undefined);
+                }}>
+                    <summary>
+                        <h3>{item.name[lang]}</h3>
+                        <span className="muted">{t('reviewExits', { count: item.exits.length })}</span>
+                    </summary>
+                    <div className="review-actions">
+                        <button disabled={pending} onClick={() => go(position)}>{t('edit')}</button>
+                        <button aria-expanded={reviewMap === item.id} onClick={() => setReviewMap(reviewMap === item.id ? undefined : item.id)}>
+                            {t('mapNote')}
+                        </button>
+                    </div>
+                    {reviewMap === item.id && <StationMap station={item} assignments={ballot[item.id] ?? {}} readOnly />}
+                    <ul>{item.exits.map(exit => <li key={exit.id}>
+                        <strong className="review-number">{ballot[item.id]?.[exit.id]}</strong>
+                        {publishedExitLabel(exit.id)?.label && <bdi>{publishedExitLabel(exit.id)?.label} · </bdi>}
+                        {exit.description[i18n.language === 'es' ? 'es' : lang] ?? exit.description.en}
+                    </li>)}</ul>
+                </details>
+                {(demo || liveNominations) && <fieldset className="nomination-review" data-empty={!drafts[item.id]?.name} disabled={pending || !unlocked}>{nomination(item)}</fieldset>}
             </article>)}
             {!demo && <p className="vote-privacy-note">{testMode ? t('testVoting.notice') :
                 <a href={`#/privacy?lang=${i18n.resolvedLanguage}`}>{t('legal.voteNotice')}</a>}</p>}

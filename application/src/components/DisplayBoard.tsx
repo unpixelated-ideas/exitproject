@@ -299,6 +299,8 @@ export default function DisplayBoard({ query }: { query?: string }) {
   const [approach, setApproach] = useState(() => shared.get('approach') ?? (query ? '' : saved('seoul-approach', '')));
   const [clockFormat, setClockFormat] = useState(() =>
     shared.get('clock') ?? (query ? 'default' : saved('clock-format', 'default')));
+  const [useBrowserFont, setUseBrowserFont] = useState(() =>
+    (shared.get('font') ?? (query ? 'helvetica' : saved('font', 'helvetica'))) === 'browser');
   const [showDirectionDetail, setShowDirectionDetail] = useState(() =>
     (shared.get('detail') ?? (query ? 'on' : saved('color-detail', 'on'))) !== 'off');
   const [showDateTime, setShowDateTime] = useState(() =>
@@ -338,13 +340,14 @@ export default function DisplayBoard({ query }: { query?: string }) {
   }, [showKoreanStationHeading]);
 
   useEffect(() => {
+    storage.write('board:font', useBrowserFont ? 'browser' : 'helvetica');
     storage.write('board:clock-format', clockFormat);
     storage.write('board:color-detail', showDirectionDetail ? 'on' : 'off');
     storage.write('board:color-date-time', showDateTime ? 'on' : 'off');
     storage.write('board:color-theme', darkBoard ? 'dark' : 'light');
     storage.write('board:weather-unit', weatherUnit);
     storage.write('board:english-stations', showEnglishStations ? 'on' : 'off');
-  }, [clockFormat, showDateTime, showDirectionDetail, darkBoard, weatherUnit, showEnglishStations]);
+  }, [useBrowserFont, clockFormat, showDateTime, showDirectionDetail, darkBoard, weatherUnit, showEnglishStations]);
 
   useEffect(() => {
     if (mode !== 'color' || !weatherEnabled) return;
@@ -493,6 +496,7 @@ export default function DisplayBoard({ query }: { query?: string }) {
 
   async function copyLink() {
     const params = new URLSearchParams({ station, style: mode, service, direction, lang: language });
+    params.set('font', useBrowserFont ? 'browser' : 'helvetica');
     params.set('clock', effectiveClockFormat);
     params.set('detail', showDirectionDetail ? 'on' : 'off');
     params.set('colorDateTime', showDateTime ? 'on' : 'off');
@@ -597,6 +601,10 @@ export default function DisplayBoard({ query }: { query?: string }) {
         </form>
         <div className="board-upcoming">
           <h3>{t('board.moreSettings')}</h3>
+          <div className="board-weather-settings">
+            <label><input type="checkbox" checked={useBrowserFont}
+              onChange={event => setUseBrowserFont(event.target.checked)} />{t('board.useBrowserFont')}</label>
+          </div>
           {language === 'ko' && <div className="board-weather-settings">
             <label><input type="checkbox" checked={showKoreanStationHeading}
               onChange={event => setShowKoreanStationHeading(event.target.checked)} />{t('board.showKoreanStationHeading')}</label>
@@ -634,7 +642,6 @@ export default function DisplayBoard({ query }: { query?: string }) {
               <option value="c">{t('board.celsius')}</option>
             </select></label>
           </div>}
-          {mode === 'led' && <p>{t('board.noLedCustomization')}</p>}
         </div>
       </dialog>
     </>}
@@ -669,6 +676,8 @@ export default function DisplayBoard({ query }: { query?: string }) {
         station: stationTitle.replace(/ \([^()]+\)$/, ''),
       }) : t('board.chooseApproachHelp')}</p>
     </section> : <section className="board-panel"
+      key={useBrowserFont ? 'browser' : 'helvetica'}
+      data-font={useBrowserFont ? 'browser' : 'helvetica'}
       data-color-theme={mode === 'color' && darkBoard ? 'dark' : undefined}
       aria-label={t('arrivalsBoard')}>
       {darkColor ? <>

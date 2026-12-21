@@ -1,5 +1,5 @@
 .board-panel {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
   color-scheme: dark;
   color: #f5f7ff;
   max-width: 82rem;
@@ -8,6 +8,7 @@
   background: #10213b;
   border: 2px solid #26384e;
 }
+.board-panel[data-font="browser"] { font-family: sans-serif; }
 .board-heading, .board-footer {
   display: flex;
   justify-content: space-between;
@@ -133,7 +134,9 @@
   max-inline-size: 100%;
   padding-inline: 0.5em;
   color: #ffeb57;
-  font: 600 clamp(0.8rem, 2.55cqw, 2rem)/1.25 Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 2.55cqw, 2rem);
+  line-height: 1.25;
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -161,7 +164,7 @@
   background: radial-gradient(circle, transparent 0.8px, rgb(16 17 13 / 84%) 1.35px) 0 0 / 3px 3px;
 }
 [data-mode="led"] .board-heading { color: #e7eea2; padding-block: 0.22rem; }
-[data-mode="led"] .board-heading h1 { font: 600 clamp(0.7rem, 1.6cqw, 1rem) ui-monospace, monospace; }
+[data-mode="led"] .board-heading h1 { font-weight: 600; font-size: clamp(0.7rem, 1.6cqw, 1rem); line-height: normal; }
 [data-mode="led"] .board-arrivals {
   background: #14150f;
   padding: 0.2rem;

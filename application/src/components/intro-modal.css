@@ -22,16 +22,20 @@
 }
 
 :root[data-theme="dark"] .intro-modal {
-    --intro-surface: #17211c;
-    --intro-text: #f4f8f5;
-    --intro-muted: #c5d1c9;
-    --intro-action: #c4ecc9;
-    --intro-on-action: #10271c;
-    --border: #52635a;
+    --intro-surface: color-mix(in srgb, var(--panel) 90%, var(--ace-blue));
+    --intro-text: var(--text);
+    --intro-muted: var(--muted);
+    --intro-action: var(--selected);
+    --intro-on-action: var(--on-strong);
+    --border: #455b7c;
 }
 
 .intro-modal::backdrop {
     background: rgb(13 22 17 / .55);
+}
+
+:root[data-theme="dark"] .intro-modal::backdrop {
+    background: rgb(5 14 35 / .55);
 }
 
 .intro-modal-top {
@@ -99,7 +103,7 @@
 .intro-modal-feature--numbers .intro-modal-feature-icon { background: #eee5f8; color: #603b86; }
 .intro-modal-feature--train .intro-modal-feature-icon { background: #e0edfa; color: #25598a; }
 
-:root[data-theme="dark"] .intro-modal-feature--calendar .intro-modal-feature-icon { background: #254534; color: #bceacc; }
+:root[data-theme="dark"] .intro-modal-feature--calendar .intro-modal-feature-icon { background: #193a70; color: #bdd8ff; }
 :root[data-theme="dark"] .intro-modal-feature--numbers .intro-modal-feature-icon { background: #3e3152; color: #e2cbf5; }
 :root[data-theme="dark"] .intro-modal-feature--train .intro-modal-feature-icon { background: #253e55; color: #c5e0ff; }
 

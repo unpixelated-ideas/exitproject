@@ -21,6 +21,10 @@
     "optional": "optional",
     "name": "Establishment name",
     "needName": "Enter a name to include this nomination. You can also remove it or continue without it.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add nomination",
     "remove": "Remove nomination",
     "eligibility": "Choose a place open to the public within a five-minute walk of a station exit.",
     "rules": "Nomination guidelines",
@@ -191,7 +195,9 @@
   "review": "Review your votes",
   "completeHint": "Number every exit to continue.",
   "saved": "Draft saved on this browser when local storage is available.",
-  "reviewHelp": "Check your proposed numbers before submitting your ballot.",
+  "reviewHelp": "Expand a station to check your exit numbers before submitting.",
+  "reviewExits_one": "{{count}} exit",
+  "reviewExits_other": "{{count}} exits",
   "edit": "Edit station",
   "submit": "Submit ballot",
   "submitting": "Submitting…",
@@ -381,6 +387,13 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_7": [
+      "Tested the voting process twice to verify that it worked as expected.",
+      "Added the option to nominate small businesses for each station.",
+      "Fixed display issues with disclaimers.",
+      "Fixed incorrect colors when visiting the site for the first time in dark mode.",
+      "Made the voting results card easier to use."
+    ],
     "v0_9_6": [
       "Fixed minor performance and interface issues, along with rare bugs that could occur when switching languages."
     ],
