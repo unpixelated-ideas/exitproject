@@ -52,6 +52,14 @@
     "excludedLabel": "Excluded",
     "distance": "Up to 5 minutes on foot from a station exit."
   },
+  "aboutPage": {
+    "title": "About The Exit Project",
+    "why": "Why number exits?",
+    "participate": "How to take part",
+    "results": "What happens to your vote?",
+    "creator": "Creator",
+    "advisor": "Technical Advisor & Collaborator"
+  },
   "exitLabel": {
     "sources": "Data sources and licensing",
     "osmCredit": "© OpenStreetMap contributors",
@@ -224,16 +232,15 @@
   "backVote": "Return to voting",
   "pages": {
     "about": [
-      "The Exit Project is an independent civic initiative with a simple idea: what if every entrance and exit in the New York City Subway and Staten Island Railway had a number? Exit numbers could make unfamiliar stations easier to navigate, help people give clearer directions, and make it easier to identify specific locations in an emergency.",
-      "Throughout 2027, we'll invite New Yorkers and other subway riders to vote on how entrances and exits should be numbered. Each week, a different group of stations will be featured. Participants can examine the entrances and exits at each station and decide which numbers make the most sense to them. At the end of the year, we'll compile the results into a comprehensive, station-by-station numbering proposal.",
-      "Our goal is to present that proposal to the MTA as both a practical starting point and a demonstration of public support for exit numbering. We can't promise the MTA will adopt the results, but we hope to make a constructive case for improving subway wayfinding. The Exit Project is entirely independent of the MTA and other government agencies. It's also completely free and non-commercial."
+      "What if every entrance and exit on the New York City Subway and Staten Island Railway had a number? You could tell a friend exactly where to meet you, find your way out of an unfamiliar station, or describe where you are in an emergency.",
+      "Each week in 2027, we’ll feature a new group of stations. Look at the entrances and exits at a station you know and vote for the numbers that make sense to you.",
+      "At the end of the year, we’ll bring the results together in a station-by-station proposal for the MTA. The Exit Project is a free, noncommercial civic initiative, independent of the MTA and other government agencies. The MTA will decide whether to adopt the proposal."
     ],
     "lifelong": [
       "Maybe you know the subway like the back of your hand. You've been using the same stations for years, and you know exactly which staircase will put you on the right corner. That's great! Exit numbers aren't intended to replace that knowledge or change how you use the subway.",
       "But New York is a big city, and nobody knows every station equally well. Even lifelong New Yorkers occasionally find themselves somewhere unfamiliar. And, whether we like it or not, visitors and people moving to New York are part of what makes this city what it is. They deserve a subway system that's easy to navigate, too. Making things simpler for someone else doesn't make the subway any less useful to you.",
       "There's also a practical benefit beyond convenience. In an emergency, being able to identify a particular entrance or exit could make it easier to communicate an exact location and help emergency responders coordinate. Exit numbers won't solve every wayfinding problem, but they're a relatively simple improvement that could make an already complicated system easier for everyone to use."
     ],
-    "feedback": "Feedback collection will be added before public voting. For now, note what felt confusing, what worked well and any accessibility issues you encountered.",
     "privacy": "No account is required. Drafts, preferences, a random browser identifier, retry identifiers, and receipts are stored in this browser. During open voting periods, submitted ballots are stored by the project’s Cloudflare service. Clearing browser data does not delete submitted ballots. Read the Privacy Policy for details.",
     "terms": "The Exit Project is an independent civic project. Proposed numbers do not change official station signage. The public voting terms and methodology will be established before launch.",
     "updates": "Version 0.1 · Exit numbering with synchronized map and list controls, English and Korean, appearance settings and ballot review."
@@ -317,11 +324,8 @@
     {
       "q": "How can I support the Exit Project?",
       "paragraphs": [
-        "The most useful thing you can do is participate! Vote when new stations become available, share the project with others, and encourage your friends and fellow subway riders to take part.",
-        "If you have suggestions or questions, visit the Feedback page linked in the site's footer."
-      ],
-      "linkPage": "feedback",
-      "linkText": "Feedback"
+        "The most useful thing you can do is participate! Vote when new stations become available, share the project with others, and encourage your friends and fellow subway riders to take part."
+      ]
     },
     {
       "q": "I've lived in New York my whole life. Why would I need exit numbers?",
@@ -387,6 +391,10 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_8": [
+      "Fixed an issue where Adaptive Dark Mode could override your choice of Light Mode or Dark Mode in Safari on macOS 27.3, iOS 27.3, visionOS 27.3, and iPadOS 27.3.",
+      "Simplified the About page to make the project easier to understand."
+    ],
     "v0_9_7": [
       "Tested the voting process twice to verify that it worked as expected.",
       "Added the option to nominate small businesses for each station.",

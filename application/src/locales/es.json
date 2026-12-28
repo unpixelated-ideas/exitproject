@@ -52,6 +52,14 @@
     "excludedLabel": "Se excluyen",
     "distance": "Hasta 5 minutos a pie desde una salida."
   },
+  "aboutPage": {
+    "title": "Acerca de The Exit Project",
+    "why": "¿Por qué numerar las salidas?",
+    "participate": "Cómo participar",
+    "results": "¿Qué pasa con tu voto?",
+    "creator": "Creador",
+    "advisor": "Asesor técnico y colaborador"
+  },
   "exitLabel": {
     "sources": "Fuentes de datos y licencias",
     "osmCredit": "© Colaboradores de OpenStreetMap",
@@ -224,16 +232,15 @@
   "backVote": "Volver a la votación",
   "pages": {
     "about": [
-      "The Exit Project es una iniciativa cívica independiente que parte de una idea sencilla: ¿y si cada entrada y salida del metro de Nueva York y del Staten Island Railway tuviera un número? Numerar las salidas podría facilitar la orientación en estaciones desconocidas, ayudar a dar indicaciones más claras y permitir identificar puntos concretos en una emergencia.",
-      "A lo largo de 2027 invitaremos a los neoyorquinos y a otras personas que usan el metro a votar sobre cómo numerar las entradas y salidas. Cada semana se presentará un grupo diferente de estaciones. Quienes participen podrán examinar los accesos de cada estación y decidir qué números tienen más sentido. Al final del año reuniremos los resultados en una propuesta integral, estación por estación.",
-      "Queremos presentar la propuesta a la MTA como punto de partida y como muestra del apoyo público a la numeración de salidas. No podemos garantizar que la MTA adopte los resultados, pero esperamos aportar una propuesta constructiva para mejorar la orientación en el metro. The Exit Project es totalmente independiente de la MTA y de otras entidades gubernamentales. Es gratuito y no tiene fines comerciales."
+      "¿Y si cada entrada y salida del metro de Nueva York y del ferrocarril de Staten Island tuviera un número? Podrías decirle a un amigo exactamente dónde encontrarte, orientarte en una estación desconocida o indicar dónde estás en una emergencia.",
+      "Cada semana de 2027 presentaremos un nuevo grupo de estaciones. Elige una estación que conozcas, consulta sus entradas y salidas y vota por la numeración que te parezca más lógica.",
+      "Al final del año, reuniremos los resultados en una propuesta para la MTA con la numeración de cada estación. The Exit Project es una iniciativa cívica gratuita y sin fines comerciales, independiente de la MTA y de otras agencias gubernamentales. La MTA decidirá si adopta la propuesta."
     ],
     "lifelong": [
       "Quizá conozcas el metro como la palma de tu mano. Llevas años usando las mismas estaciones y sabes exactamente qué escalera te deja en la esquina que buscas. ¡Eso está muy bien! Los números de salida no buscan reemplazar ese conocimiento ni cambiar tu manera de usar el metro.",
       "Pero Nueva York es una ciudad grande y nadie conoce todas sus estaciones por igual. Hasta quienes llevan toda la vida aquí se encuentran a veces en una estación desconocida. Los visitantes y quienes se mudan a Nueva York también son parte de lo que define a esta ciudad. Merecen un metro fácil de recorrer. Hacerle las cosas más fáciles a otra persona no le resta utilidad al metro para ti.",
       "Hay otra ventaja práctica. En una emergencia, poder identificar una entrada o salida concreta puede facilitar que comuniques tu ubicación exacta y que los equipos de emergencia se coordinen. Numerar las salidas no resolverá todos los problemas de orientación, pero es una mejora relativamente sencilla que podría facilitar el uso de un sistema ya de por sí complejo."
     ],
-    "feedback": "Podrás enviarnos comentarios antes de que se abra la votación al público. Por ahora, anota lo que te resultó confuso, lo que funcionó bien y cualquier problema de accesibilidad que hayas encontrado.",
     "privacy": "No se requiere una cuenta. Los borradores, las preferencias, un identificador aleatorio del navegador, los identificadores para reintentos y los comprobantes se guardan en este navegador. Durante los períodos de votación abiertos, el servicio del proyecto en Cloudflare guarda las papeletas enviadas. Borrar los datos del navegador no elimina las papeletas enviadas. Consulta la Política de privacidad para más detalles.",
     "terms": "The Exit Project es un proyecto cívico independiente. Los números propuestos no modifican la señalización oficial de las estaciones. Los términos y el método de votación pública se establecerán antes del lanzamiento.",
     "updates": "Versión 0.1 · Numeración de salidas con mapa y lista sincronizados, interfaz en inglés y coreano, opciones de apariencia y revisión de papeletas."
@@ -317,11 +324,8 @@
     {
       "q": "¿Cómo puedo apoyar a The Exit Project?",
       "paragraphs": [
-        "¡Participa! Vota cuando se publiquen nuevas estaciones, comparte el proyecto e invita a tus amistades y a otras personas que usan el metro a participar.",
-        "Si tienes preguntas o sugerencias, visita la página de comentarios mediante el enlace al pie del sitio."
-      ],
-      "linkPage": "feedback",
-      "linkText": "Comentarios"
+        "¡Participa! Vota cuando se publiquen nuevas estaciones, comparte el proyecto e invita a tus amistades y a otras personas que usan el metro a participar."
+      ]
     },
     {
       "q": "He vivido en Nueva York toda mi vida. ¿Para qué me sirven los números de salida?",
@@ -387,6 +391,10 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_8": [
+      "Corregimos un problema por el que el modo oscuro adaptativo podía cambiar el modo claro u oscuro que habías elegido en Safari en macOS 27.3, iOS 27.3, visionOS 27.3 y iPadOS 27.3.",
+      "Simplificamos la página «Acerca del proyecto» para explicar el proyecto con más claridad."
+    ],
     "v0_9_7": [
       "Probamos el proceso de votación dos veces para comprobar que funcionaba correctamente.",
       "Añadimos la opción de nominar pequeños negocios para cada estación.",

@@ -1,5 +1,10 @@
 # Update Log
 
+## v0.9.8: December 21, 2026
+
+- Fixed an issue where Adaptive Dark Mode could override your choice of Light Mode or Dark Mode in Safari on macOS 27.3, iOS 27.3, visionOS 27.3, and iPadOS 27.3.
+- Simplified the About page to make the project easier to understand.
+
 ## v0.9.7: December 21, 2026
 
 - Tested the voting process twice to verify that it worked as expected.

@@ -15,6 +15,7 @@ const StationDetail = lazy(() => import('./components/StationDetail'));
 const DisplayBoard = lazy(() => import('./components/DisplayBoard'));
 const ExitLabelPreview = import.meta.env.DEV ? lazy(() => import('./components/ExitLabelPreview')) : null;
 const VotingPlanner = lazy(() => import('./components/VotingPlanner'));
+const localizedRoutes = new Set(['about', 'faq', 'lifelong', 'privacy', 'terms']);
 
 export default function App() {
 const { t, i18n } = useTranslation();
@@ -33,7 +34,7 @@ useEffect(() => {
     const [path, search] = location.hash.split('?', 2);
     const params = new URLSearchParams(search);
     const language = i18n.resolvedLanguage;
-    if (!language || !(params.has('lang') || ['about', 'faq', 'lifelong', 'feedback', 'privacy', 'terms'].includes(route))) return;
+    if (!language || !(params.has('lang') || localizedRoutes.has(route))) return;
     if (params.get('lang') === language) return;
     params.set('lang', language);
     history.replaceState(null, '', `${path}?${params}`);
@@ -45,4 +46,11 @@ useEffect(() => {
     onSelect={value => void i18n.changeLanguage(value)} />
 <PreferenceMenu label={t('appearance')} icon={appearanceIcons[appearance]} value={appearance} selectedLabel={t(appearance)}
     options={appearances.map(value => ({ value, label: t(value) }))}
-    onSelect={value => setAppearance(value as Appearance)} /><ThemeSelector /></div></div></header><main id="main" tabIndex={-1} className={route === 'arrivals-board' ? 'board-page' : undefined}>{route === 'exit-label-preview' && ExitLabelPreview ? <Suspense fallback={null}><ExitLabelPreview /></Suspense> : route === 'arrivals-board' ? <Suspense fallback={<p>{t('board.loading')}</p>}><DisplayBoard key={query ?? ''} query={query} /></Suspense> : !route || route.startsWith('ballot/') ? <BallotView appearance={appearance} setAppearance={setAppearance} clock={clock} date={route ? route.slice(7) : undefined} /> : stationId !== undefined ? <Suspense fallback={<p role="status">{t('stationDetail.loading')}</p>}><StationDetail key={stationId} id={stationId} clock={clock} /></Suspense> : route === 'archive' ? <Archive now={clock.now} /> : route === 'privacy' || route === 'terms' ? <LegalPage page={route} /> : route === 'voting-planner' ? <Suspense fallback={<p>{t('planner.loading')}</p>}><VotingPlanner /></Suspense> : <ContentPage page={route}/>}</main><footer><div className="footer-top"><a className="brand" href="#/">{t('brand')} <span aria-hidden="true">↗</span></a><span>{t('footerNote')}</span></div><nav>{['about', 'faq', 'archive', 'arrivals-board', 'lifelong', 'updates', 'privacy', 'terms', 'feedback'].map(key => ['about', 'faq', 'lifelong', 'feedback', 'updates', 'archive', 'arrivals-board', 'privacy', 'terms'].includes(key) ? <a key={key} href={`#/${key}${['about', 'faq', 'lifelong', 'feedback', 'privacy', 'terms'].includes(key) ? `?lang=${i18n.resolvedLanguage}` : ''}`} aria-current={route === key ? 'page' : undefined}>{t(key === 'arrivals-board' ? 'arrivalsBoard' : key)}</a> : <span key={key} role="link" aria-disabled="true" className="footer-link-disabled">{t(key)}</span>)}</nav><p>{t('disclaimer')}</p></footer></>; }
+    onSelect={value => setAppearance(value as Appearance)} /><ThemeSelector /></div></div></header><main id="main" tabIndex={-1} className={route === 'arrivals-board' ? 'board-page' : undefined}>{route === 'exit-label-preview' && ExitLabelPreview ? <Suspense fallback={null}><ExitLabelPreview /></Suspense> : route === 'arrivals-board' ? <Suspense fallback={<p>{t('board.loading')}</p>}><DisplayBoard key={query ?? ''} query={query} /></Suspense> : !route || route.startsWith('ballot/') ? <BallotView appearance={appearance} setAppearance={setAppearance} clock={clock} date={route ? route.slice(7) : undefined} /> : stationId !== undefined ? <Suspense fallback={<p role="status">{t('stationDetail.loading')}</p>}><StationDetail key={stationId} id={stationId} clock={clock} /></Suspense> : route === 'archive' ? <Archive now={clock.now} /> : route === 'privacy' || route === 'terms' ? <LegalPage page={route} /> : route === 'voting-planner' ? <Suspense fallback={<p>{t('planner.loading')}</p>}><VotingPlanner /></Suspense> : <ContentPage page={route}/>}</main><footer><div className="footer-top"><a className="brand" href="#/">{t('brand')} <span aria-hidden="true">↗</span></a><span>{t('footerNote')}</span></div><nav>
+    {['about', 'faq', 'archive', 'arrivals-board', 'lifelong', 'updates', 'privacy', 'terms'].map(key =>
+        <a key={key} href={`#/${key}${localizedRoutes.has(key) ? `?lang=${i18n.resolvedLanguage}` : ''}`} aria-current={route === key ? 'page' : undefined}>
+            {t(key === 'arrivals-board' ? 'arrivalsBoard' : key)}
+        </a>
+    )}
+    <span role="link" aria-disabled="true" className="footer-link-disabled">{t('feedback')}</span>
+</nav><p>{t('disclaimer')}</p></footer></>; }

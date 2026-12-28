@@ -24,6 +24,41 @@ test('greedy order follows strongest eligible pair and never revisits it', () =>
  assert.equal(result.assignments[0].number, 1);
  assert.equal(result.assignments.length, 4);
 });
+function tallyNorthToSouth(votes) {
+ const { period, ballot } = fixture(votes[0].length);
+ period.stations.s.forEach((exitId, i) => { period.coordinates[exitId].latitude = 40 - i; });
+ return tabulateStation(period, 's', votes.map(ballot));
+}
+test('a tied pair is skipped if it would leave the final exit with zero support', () => {
+ const result = tallyNorthToSouth([[1,3,2], [3,2,1]]);
+ assert.deepEqual(result.winning, { A: 1, B: 3, C: 2 });
+ assert.equal(result.counts.B[2], 1);
+ assert.equal(result.counts.C[3], 0);
+});
+test('a five-vote pair yields to the strongest viable choice without changing earlier winners', () => {
+ const result = tallyNorthToSouth([
+  ...Array(2).fill([4,2,3,1]),
+  ...Array(3).fill([1,4,3,2]),
+  ...Array(4).fill([1,2,4,3]),
+ ]);
+ assert.equal(result.counts.C[3], 5);
+ assert.deepEqual(result.assignments.map(({ exitId, number, votes }) => [exitId, number, votes]), [
+  ['A', 1, 7], ['B', 2, 6], ['C', 4, 4], ['D', 3, 4],
+ ]);
+});
+test('the remaining exits must have distinct supported numbers available together', () => {
+ // After A1, choosing B2 would leave C and D both needing 3, with E able to take 4 or 5.
+ // Every exit and every number still has support in isolation.
+ const votes = [[1,4,3,2,5], [5,2,1,3,4]];
+ const result = tallyNorthToSouth(votes);
+ assert.deepEqual(result.winning, { A: 1, B: 4, C: 3, D: 2, E: 5 });
+ assert.deepEqual(tallyNorthToSouth(votes.toReversed()), result);
+});
+test('a viable tie winner stands even when a different result has higher total support', () => {
+ // A2, B1, C3 has five votes across its pairs. A2, B3, C1 has six, but B1 wins its tie.
+ const result = tallyNorthToSouth([[1,2,3], [2,3,1], [2,3,1], [3,1,2], [3,1,2]]);
+ assert.deepEqual(result.winning, { A: 2, B: 1, C: 3 });
+});
 test('northern, eastern, number, and identifier ties are deterministic', () => {
  const { period, ballot } = fixture(2, { A: {latitude: 1, longitude: 1}, B: {latitude: 2, longitude: 0} });
  assert.equal(tabulateStation(period, 's', [ballot([1,2])]).assignments[0].exitId, 'B');
