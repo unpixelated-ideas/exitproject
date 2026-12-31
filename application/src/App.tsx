@@ -52,5 +52,5 @@ useEffect(() => {
             {t(key === 'arrivals-board' ? 'arrivalsBoard' : key)}
         </a>
     )}
-    <span role="link" aria-disabled="true" className="footer-link-disabled">{t('feedback')}</span>
+    <a href={t('feedbackUrl')} target="_blank" rel="noopener noreferrer">{t('feedback')}</a>
 </nav><p>{t('disclaimer')}</p></footer></>; }

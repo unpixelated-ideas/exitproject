@@ -528,7 +528,7 @@ export default function DisplayBoard({ query }: { query?: string }) {
   return <div className="display-board" data-mode={mode} data-presenting={presenting} ref={screen}>
     {!presenting && <>
       <div className="board-viewer-heading">
-        <div><a className="board-home-link" href="#/">← {t('backToProject')}</a><h1>{t('arrivalsBoard')}</h1></div>
+        <h1>{t('arrivalsBoard')}</h1>
         <button className="board-viewer-action" onClick={() => settings.current?.showModal()}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
             <path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6" />

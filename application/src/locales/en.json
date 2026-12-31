@@ -1,6 +1,5 @@
 {
   "nomination": {
-    "faq": "How do local establishment nominations work?",
     "credit": "The Exit Project selected the places below from community nominations. Recognition is unpaid and implies no endorsement by the MTA or the establishments.",
     "route": "Walking directions",
     "walkTo": "Walking directions to {{name}}",
@@ -222,6 +221,7 @@
   "faq": "FAQ",
   "lifelong": "But I’ve lived here my whole life…",
   "updates": "Update Log",
+  "feedbackUrl": "https://forms.gle/fBdBqXHTko2JgYjH7",
   "feedback": "Feedback",
   "privacy": "Privacy Policy",
   "terms": "Terms of Use",
@@ -237,9 +237,10 @@
       "At the end of the year, we’ll bring the results together in a station-by-station proposal for the MTA. The Exit Project is a free, noncommercial civic initiative, independent of the MTA and other government agencies. The MTA will decide whether to adopt the proposal."
     ],
     "lifelong": [
-      "Maybe you know the subway like the back of your hand. You've been using the same stations for years, and you know exactly which staircase will put you on the right corner. That's great! Exit numbers aren't intended to replace that knowledge or change how you use the subway.",
-      "But New York is a big city, and nobody knows every station equally well. Even lifelong New Yorkers occasionally find themselves somewhere unfamiliar. And, whether we like it or not, visitors and people moving to New York are part of what makes this city what it is. They deserve a subway system that's easy to navigate, too. Making things simpler for someone else doesn't make the subway any less useful to you.",
-      "There's also a practical benefit beyond convenience. In an emergency, being able to identify a particular entrance or exit could make it easier to communicate an exact location and help emergency responders coordinate. Exit numbers won't solve every wayfinding problem, but they're a relatively simple improvement that could make an already complicated system easier for everyone to use."
+      "You’ve used the same station for years. You know which staircase puts you on the right corner without even looking up. But how would you describe that staircase to someone who’s never been there?",
+      "Imagine someone needs help at the foot of those stairs. Even if you know the neighborhood by heart, it can be hard to picture the cross streets from underground. With numbered exits, you could give the station name and say, “We’re at the bottom of the stairs at Exit 3.” That gives you and emergency responders a common point of reference.",
+      "Now think of your favorite neighborhood bakery. The owner could add a simple line to the shop’s website or a pickup confirmation. “Take Exit 3 and turn left. We’re the second storefront on the block.” A first-time customer could choose the right staircase before reaching the street.",
+      "Even lifelong New Yorkers sometimes get off at an unfamiliar stop. And when you’re the one giving directions to a friend, a new neighbor or a visitor, an exit number gives you a way to share what you’ve known for years."
     ],
     "privacy": "No account is required. Drafts, preferences, a random browser identifier, retry identifiers, and receipts are stored in this browser. During open voting periods, submitted ballots are stored by the project’s Cloudflare service. Clearing browser data does not delete submitted ballots. Read the Privacy Policy for details.",
     "terms": "The Exit Project is an independent civic project. Proposed numbers do not change official station signage. The public voting terms and methodology will be established before launch.",
@@ -247,18 +248,39 @@
   },
   "questions": [
     {
-      "q": "How does voting work?",
+      "id": "why",
+      "q": "Why do subway exits need numbers?",
       "paragraphs": [
-        "Each week throughout 2027, we'll feature a selection of subway and Staten Island Railway stations. You'll be able to examine the entrances and exits at each station and assign numbers to them. There isn't a prescribed numbering order, so you're free to choose the arrangement that makes the most sense to you."
+        "A single station can have exits on several blocks. “Meet me at Exit 3” can be easier to follow than a list of cross streets, especially when you’re still underground."
       ]
     },
     {
-      "q": "What happens if I miss a week?",
+      "id": "lifelong",
+      "q": "I've lived in New York my whole life. Why would I need exit numbers?",
       "paragraphs": [
-        "Voting takes place during each station's scheduled voting period. Once that period has ended, you won't be able to submit a vote for those stations. But don't worry! There will be plenty of other stations to vote on throughout the year."
+        "Even at a station you know by heart, an exit number could help you tell emergency responders exactly which staircase you’re near.",
+        "Local businesses could also use exit numbers to help customers find them. A neighborhood café could put “Across the street from Exit 3” on its website or takeout menus."
+      ],
+      "linkPage": "lifelong",
+      "linkText": "Read more: But I've lived here my whole life…"
+    },
+    {
+      "id": "numbers",
+      "q": "Why numbers instead of letters?",
+      "paragraphs": [
+        "Some station complexes have more than 26 entrances and exits. After Z, we’d need labels like AA and AB. With numbers, we can just keep counting.",
+        "Numbers are generally more recognizable across different languages than labels based on the English alphabet. That's particularly useful in a city as linguistically diverse as New York."
       ]
     },
     {
+      "id": "entrances",
+      "q": "Do entrances and exits use the same numbers?",
+      "paragraphs": [
+        "Yes. If you can enter and leave through the same doorway, it gets one number. Entrances used only to enter also get numbers. Elevators are excluded from voting and the tally."
+      ]
+    },
+    {
+      "id": "complexes",
       "q": "Why are some stations grouped together?",
       "paragraphs": [
         "Some subway stations are connected as part of a larger station complex. When you can travel between stations without leaving the fare-controlled area, we treat them as one group for numbering purposes.",
@@ -266,6 +288,7 @@
       ]
     },
     {
+      "id": "transfers",
       "q": "What about out-of-station transfers?",
       "paragraphs": [
         "Stations connected by an out-of-station transfer are treated separately. Even when that transfer is free, passengers must leave the fare-controlled area to travel between the stations.",
@@ -273,36 +296,50 @@
       ]
     },
     {
-      "q": "Do entrances and exits use the same numbers?",
+      "id": "cost",
+      "q": "Does it cost anything to participate?",
       "paragraphs": [
-        "Yes. A numbered access point uses the same identifier whether you're entering or leaving the station."
+        "No. Voting is free and you don’t need an account or an email address."
       ]
     },
     {
-      "q": "Why numbers instead of letters?",
+      "id": "voting",
+      "q": "How does voting work?",
       "paragraphs": [
-        "Numbers are generally more recognizable across different languages than labels based on the English alphabet. That's particularly useful in a city as linguistically diverse as New York.",
-        "There's also a practical consideration. Some station complexes have more than 26 entrances and exits. A letter-based system would eventually need to continue beyond Z, introducing combinations such as AA, AB, and AC. Numbers provide a simpler way to handle large complexes."
+        "Each ballot covers a group of subway or Staten Island Railway stations. Use the map or the list to give each entrance or exit a different number. For a station with four exits, use 1 through 4 in any order you like.",
+        "Complete every station on the ballot, then review and submit your choices before it closes."
       ]
     },
     {
-      "q": "Why do subway exits need numbers?",
+      "id": "missed-week",
+      "q": "What happens if I miss a week?",
       "paragraphs": [
-        "Exit numbers could reduce confusion at unfamiliar stations, make directions easier to communicate, and help people identify specific entrances and exits during emergencies.",
-        "And you don't have to be new to New York to benefit from them. Even longtime residents encounter stations they don't know particularly well."
-      ],
-      "linkPage": "lifelong",
-      "linkText": "Read more: But I've lived here my whole life…"
-    },
-    {
-      "q": "How will the voting results be used?",
-      "paragraphs": [
-        "After voting concludes at the end of 2027, we'll tally the results and develop a station-by-station exit numbering proposal. We'll use the preferences expressed by voters to inform the recommended numbers.",
-        "The exact method for reconciling conflicting or closely contested assignments is still being developed.",
-        "The final report is intended for presentation to the MTA."
+        "Each ballot stays open for a week, and some overlap. Check Stations for available voting dates. Once a ballot closes, you can’t vote on it, but you can still take part in any other open ballot."
       ]
     },
     {
+      "id": "nominations",
+      "q": "How do local establishment nominations work?",
+      "paragraphs": []
+    },
+    {
+      "id": "results",
+      "q": "How are votes counted and results used?",
+      "paragraphs": [
+        "After each ballot closes, we count how many voters chose each number for each exit. We assign the most popular pairing that still lets every remaining exit get a different number chosen by at least one voter. We keep that assignment and repeat.",
+        "Ties favor the northernmost exit, then the easternmost, then the lower number. If there’s still a tie, we use the exit ID. Nominations don’t affect the count.",
+        "You can find finalized results on each station’s page under Stations. Voting ends at midnight as January 3, 2028 begins in New York. We plan to present the station-by-station proposal to the MTA."
+      ]
+    },
+    {
+      "id": "mta",
+      "q": "Is the Exit Project affiliated with the MTA?",
+      "paragraphs": [
+        "No. The Exit Project is an independent civic initiative and is not affiliated with, sponsored by, or endorsed by the MTA or any other government agency."
+      ]
+    },
+    {
+      "id": "adoption",
       "q": "Will the MTA actually implement these numbers?",
       "paragraphs": [
         "We hope the MTA will consider the recommendations, but there's no guarantee that it will.",
@@ -310,30 +347,11 @@
       ]
     },
     {
-      "q": "Is the Exit Project affiliated with the MTA?",
-      "paragraphs": [
-        "No. The Exit Project is an independent civic initiative and is not affiliated with, sponsored by, or endorsed by the MTA or any other government agency."
-      ]
-    },
-    {
-      "q": "Does it cost anything to participate?",
-      "paragraphs": [
-        "No. Voting is completely free. The Exit Project is non-commercial, and we're not asking for donations."
-      ]
-    },
-    {
+      "id": "support",
       "q": "How can I support the Exit Project?",
       "paragraphs": [
         "The most useful thing you can do is participate! Vote when new stations become available, share the project with others, and encourage your friends and fellow subway riders to take part."
       ]
-    },
-    {
-      "q": "I've lived in New York my whole life. Why would I need exit numbers?",
-      "paragraphs": [
-        "Even if you're familiar with the stations you use most often, there are hundreds of others across the subway system. Exit numbers could make navigating unfamiliar stations easier for everyone."
-      ],
-      "linkPage": "lifelong",
-      "linkText": "Read more: But I've lived here my whole life…"
     }
   ],
   "theme": "Theme",
@@ -391,6 +409,12 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v0_9_9": [
+      "The feedback form now opens in your selected language.",
+      "You can now share a direct link to any question in the FAQ.",
+      "Updated the wording on the “But I’ve lived here my whole life…” page.",
+      "Completed our final check before the 2027 launch. Happy New Year!"
+    ],
     "v0_9_8": [
       "Fixed an issue where Adaptive Dark Mode could override your choice of Light Mode or Dark Mode in Safari on macOS 27.3, iOS 27.3, visionOS 27.3, and iPadOS 27.3.",
       "Simplified the About page to make the project easier to understand."
@@ -833,5 +857,6 @@
   },
   "showReceipt": "Show receipt number",
   "hideReceipt": "Hide receipt number",
-  "nextBallotOpens": "Next ballot opens in"
+  "nextBallotOpens": "Next ballot opens in",
+  "faqManual": "Copy this link"
 }

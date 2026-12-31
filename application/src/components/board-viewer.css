@@ -28,7 +28,6 @@ main.board-page { max-width: none; padding: 0; }
   gap: 0.7rem;
 }
 .board-viewer-heading { margin-bottom: 0.55rem; flex-wrap: wrap; }
-.board-home-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 0.9rem; text-underline-offset: 3px; }
 .board-viewer-heading h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 650; }
 .board-viewer-action, .board-controls select, .board-station-search input {
   min-height: 44px;

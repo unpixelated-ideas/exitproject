@@ -1,6 +1,5 @@
 {
   "nomination": {
-    "faq": "¿Cómo funcionan las nominaciones de establecimientos locales?",
     "credit": "The Exit Project eligió los lugares indicados a partir de nominaciones de la comunidad. El reconocimiento es gratuito y no implica el respaldo de la MTA ni de los establecimientos.",
     "route": "Cómo llegar a pie",
     "walkTo": "Cómo llegar a pie a {{name}}",
@@ -222,6 +221,7 @@
   "faq": "Preguntas frecuentes",
   "lifelong": "Pero si he vivido aquí toda mi vida…",
   "updates": "Registro de cambios",
+  "feedbackUrl": "https://forms.gle/1XEHxggnUedeAVUH6",
   "feedback": "Comentarios",
   "privacy": "Política de privacidad",
   "terms": "Términos de uso",
@@ -237,9 +237,10 @@
       "Al final del año, reuniremos los resultados en una propuesta para la MTA con la numeración de cada estación. The Exit Project es una iniciativa cívica gratuita y sin fines comerciales, independiente de la MTA y de otras agencias gubernamentales. La MTA decidirá si adopta la propuesta."
     ],
     "lifelong": [
-      "Quizá conozcas el metro como la palma de tu mano. Llevas años usando las mismas estaciones y sabes exactamente qué escalera te deja en la esquina que buscas. ¡Eso está muy bien! Los números de salida no buscan reemplazar ese conocimiento ni cambiar tu manera de usar el metro.",
-      "Pero Nueva York es una ciudad grande y nadie conoce todas sus estaciones por igual. Hasta quienes llevan toda la vida aquí se encuentran a veces en una estación desconocida. Los visitantes y quienes se mudan a Nueva York también son parte de lo que define a esta ciudad. Merecen un metro fácil de recorrer. Hacerle las cosas más fáciles a otra persona no le resta utilidad al metro para ti.",
-      "Hay otra ventaja práctica. En una emergencia, poder identificar una entrada o salida concreta puede facilitar que comuniques tu ubicación exacta y que los equipos de emergencia se coordinen. Numerar las salidas no resolverá todos los problemas de orientación, pero es una mejora relativamente sencilla que podría facilitar el uso de un sistema ya de por sí complejo."
+      "Llevas años usando la misma estación. Sin siquiera levantar la vista, sabes qué escalera te deja en la esquina que buscas. Pero ¿cómo le explicarías a alguien que nunca ha estado allí cuál es esa escalera?",
+      "Imagina que alguien necesita ayuda al pie de esa escalera. Aunque conozcas el barrio como la palma de tu mano, bajo tierra puede costarte recordar qué calles se cruzan arriba. Si las salidas tuvieran número, podrías dar el nombre de la estación y decir «Estamos al pie de la escalera de la salida 3». Así, tú y los equipos de emergencia tendrían un punto de referencia en común.",
+      "Piensa ahora en tu panadería favorita del barrio. Quien la atiende podría incluir estas indicaciones en la página web o en la confirmación de un pedido para recoger en el local. «Toma la salida 3 y gira a la izquierda. Somos el segundo local de la cuadra». Así, quienes vayan por primera vez podrían elegir la escalera correcta antes de salir a la calle.",
+      "Hasta quienes llevan toda la vida en Nueva York se bajan a veces en una estación desconocida. Y cuando te toque orientar a un amigo, a alguien que acaba de mudarse al barrio o a un visitante, un número de salida te ayudará a compartir lo que sabes desde hace años."
     ],
     "privacy": "No se requiere una cuenta. Los borradores, las preferencias, un identificador aleatorio del navegador, los identificadores para reintentos y los comprobantes se guardan en este navegador. Durante los períodos de votación abiertos, el servicio del proyecto en Cloudflare guarda las papeletas enviadas. Borrar los datos del navegador no elimina las papeletas enviadas. Consulta la Política de privacidad para más detalles.",
     "terms": "The Exit Project es un proyecto cívico independiente. Los números propuestos no modifican la señalización oficial de las estaciones. Los términos y el método de votación pública se establecerán antes del lanzamiento.",
@@ -247,18 +248,39 @@
   },
   "questions": [
     {
-      "q": "¿Cómo funciona la votación?",
+      "id": "why",
+      "q": "¿Por qué numerar las salidas del metro?",
       "paragraphs": [
-        "Cada semana de 2027 presentaremos un grupo de estaciones del metro y del Staten Island Railway. Podrás examinar sus entradas y salidas y asignarles números. Puedes elegir la distribución que te parezca más lógica."
+        "Una estación puede tener salidas en varias cuadras. Puede ser más fácil seguir una indicación como «Nos vemos en la salida 3» que recordar varios cruces de calles, sobre todo si aún estás bajo tierra."
       ]
     },
     {
-      "q": "¿Qué pasa si me pierdo una semana?",
+      "id": "lifelong",
+      "q": "He vivido en Nueva York toda mi vida. ¿Para qué me sirven los números de salida?",
       "paragraphs": [
-        "Solo se puede votar durante el período programado para cada estación. Una vez que termine, ya no podrás votar por esas estaciones. ¡Todavía quedarán muchas otras por las que votar durante el año!"
+        "Incluso en una estación que conoces de memoria, el número de salida podría ayudarte a indicar a los equipos de emergencia junto a qué escalera estás.",
+        "Los negocios del barrio también podrían usar los números de salida para que sus clientes los encuentren más fácilmente. Una cafetería podría poner «Frente a la salida 3, al otro lado de la calle» en su sitio web o en el menú para llevar."
+      ],
+      "linkPage": "lifelong",
+      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
+    },
+    {
+      "id": "numbers",
+      "q": "¿Por qué usar números en vez de letras?",
+      "paragraphs": [
+        "Algunos complejos tienen más de 26 entradas y salidas. Después de la Z harían falta combinaciones como AA y AB. Con números basta con seguir contando.",
+        "Por lo general, los números se reconocen con más facilidad en distintos idiomas que las etiquetas basadas en el alfabeto inglés. Eso es especialmente útil en una ciudad tan diversa como Nueva York."
       ]
     },
     {
+      "id": "entrances",
+      "q": "¿Las entradas y las salidas usan los mismos números?",
+      "paragraphs": [
+        "Sí. Si puedes entrar y salir por el mismo acceso, este recibe un solo número. También numeramos los accesos de entrada exclusiva. Los ascensores quedan fuera de la votación y del recuento."
+      ]
+    },
+    {
+      "id": "complexes",
       "q": "¿Por qué se agrupan algunas estaciones?",
       "paragraphs": [
         "Algunas estaciones del metro están conectadas dentro de un complejo. Si puedes pasar de una estación a otra sin salir de la zona de pago, se numeran como un solo grupo.",
@@ -266,6 +288,7 @@
       ]
     },
     {
+      "id": "transfers",
       "q": "¿Qué pasa con los transbordos que requieren salir de la estación?",
       "paragraphs": [
         "Las estaciones conectadas por transbordos fuera de la zona de pago se tratan por separado. Aunque el transbordo sea gratuito, hay que salir de esa zona para cambiar de estación.",
@@ -273,36 +296,50 @@
       ]
     },
     {
-      "q": "¿Las entradas y las salidas usan los mismos números?",
+      "id": "cost",
+      "q": "¿Hay que pagar para participar?",
       "paragraphs": [
-        "Sí. Cada punto de acceso numerado usa el mismo número al entrar y al salir."
+        "No. Votar es gratis y no necesitas una cuenta ni un correo electrónico."
       ]
     },
     {
-      "q": "¿Por qué usar números en vez de letras?",
+      "id": "voting",
+      "q": "¿Cómo funciona la votación?",
       "paragraphs": [
-        "Por lo general, los números se reconocen con más facilidad en distintos idiomas que las etiquetas basadas en el alfabeto inglés. Eso es especialmente útil en una ciudad tan diversa como Nueva York.",
-        "También hay un motivo práctico. Algunos complejos tienen más de 26 entradas y salidas. Con letras haría falta seguir después de la Z con combinaciones como AA, AB y AC. Los números simplifican la tarea en los complejos grandes."
+        "Cada papeleta incluye un grupo de estaciones del metro o del Staten Island Railway. Usa el mapa o la lista para asignar un número distinto a cada acceso. Si hay cuatro, usa del 1 al 4 en el orden que prefieras.",
+        "Completa todas las estaciones de la papeleta, revisa tus elecciones y envía tu voto antes del cierre."
       ]
     },
     {
-      "q": "¿Por qué numerar las salidas del metro?",
+      "id": "missed-week",
+      "q": "¿Qué pasa si me pierdo una semana?",
       "paragraphs": [
-        "Los números pueden reducir la confusión en estaciones desconocidas, facilitar las indicaciones y ayudar a identificar entradas y salidas específicas durante una emergencia.",
-        "Esto también les puede servir a quienes viven aquí desde hace años, porque a veces pasan por estaciones que conocen poco."
-      ],
-      "linkPage": "lifelong",
-      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
-    },
-    {
-      "q": "¿Cómo se usarán los resultados de la votación?",
-      "paragraphs": [
-        "Al terminar la votación a finales de 2027, contaremos los votos y elaboraremos una propuesta de numeración estación por estación. Los números recomendados se basarán en las preferencias expresadas por los votantes.",
-        "El método exacto para resolver asignaciones en conflicto o con resultados muy reñidos todavía está en desarrollo.",
-        "Tenemos previsto presentar el informe final a la MTA."
+        "Cada votación dura una semana y algunas coinciden. Consulta las fechas disponibles en Estaciones. Una vez cerrada la votación, ya no podrás votar por esas estaciones, pero puedes participar en cualquier otra votación abierta."
       ]
     },
     {
+      "id": "nominations",
+      "q": "¿Cómo funcionan las nominaciones de establecimientos locales?",
+      "paragraphs": []
+    },
+    {
+      "id": "results",
+      "q": "¿Cómo se cuentan los votos y se usan los resultados?",
+      "paragraphs": [
+        "Al cerrar cada votación, contamos cuántas personas eligieron cada número para cada salida. Asignamos la combinación más votada que permita dar a cada salida restante un número distinto que alguien haya elegido para ella. Mantenemos esa asignación y repetimos el proceso.",
+        "En caso de empate, tiene prioridad la salida más al norte, luego la más al este y después el número menor. Si persiste el empate, usamos el identificador de la salida. Las nominaciones no afectan el recuento.",
+        "Puedes consultar los resultados definitivos en la página de cada estación en Estaciones. La votación termina a las 00:00 del 3 de enero de 2028, hora de Nueva York. Tenemos previsto presentar a la MTA una propuesta para cada estación."
+      ]
+    },
+    {
+      "id": "mta",
+      "q": "¿The Exit Project está afiliado a la MTA?",
+      "paragraphs": [
+        "No. The Exit Project es una iniciativa cívica independiente sin afiliación, patrocinio ni respaldo de la MTA o de cualquier otra entidad gubernamental."
+      ]
+    },
+    {
+      "id": "adoption",
       "q": "¿La MTA adoptará estos números?",
       "paragraphs": [
         "Esperamos que la MTA considere las recomendaciones, aunque no podemos garantizarlo.",
@@ -310,30 +347,11 @@
       ]
     },
     {
-      "q": "¿The Exit Project está afiliado a la MTA?",
-      "paragraphs": [
-        "No. The Exit Project es una iniciativa cívica independiente sin afiliación, patrocinio ni respaldo de la MTA o de cualquier otra entidad gubernamental."
-      ]
-    },
-    {
-      "q": "¿Hay que pagar para participar?",
-      "paragraphs": [
-        "No. Votar es gratis. The Exit Project no tiene fines comerciales y no solicita donaciones."
-      ]
-    },
-    {
+      "id": "support",
       "q": "¿Cómo puedo apoyar a The Exit Project?",
       "paragraphs": [
         "¡Participa! Vota cuando se publiquen nuevas estaciones, comparte el proyecto e invita a tus amistades y a otras personas que usan el metro a participar."
       ]
-    },
-    {
-      "q": "He vivido en Nueva York toda mi vida. ¿Para qué me sirven los números de salida?",
-      "paragraphs": [
-        "Aunque conozcas las estaciones que más usas, hay cientos de otras en el metro. Los números podrían facilitarle a cualquiera la orientación en estaciones desconocidas."
-      ],
-      "linkPage": "lifelong",
-      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
     }
   ],
   "theme": "Tema",
@@ -391,6 +409,12 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v0_9_9": [
+      "El formulario de comentarios ahora se abre en el idioma que elegiste.",
+      "Ahora puedes compartir un enlace directo a cualquier pregunta de la sección de Preguntas frecuentes.",
+      "Actualizamos el texto de la página «Pero si he vivido aquí toda mi vida…».",
+      "Completamos la revisión final antes del lanzamiento de 2027. ¡Feliz Año Nuevo!"
+    ],
     "v0_9_8": [
       "Corregimos un problema por el que el modo oscuro adaptativo podía cambiar el modo claro u oscuro que habías elegido en Safari en macOS 27.3, iOS 27.3, visionOS 27.3 y iPadOS 27.3.",
       "Simplificamos la página «Acerca del proyecto» para explicar el proyecto con más claridad."
@@ -834,5 +858,6 @@
   },
   "showReceipt": "Mostrar número de recibo",
   "hideReceipt": "Ocultar número de recibo",
-  "nextBallotOpens": "La próxima votación comienza en"
+  "nextBallotOpens": "La próxima votación comienza en",
+  "faqManual": "Copia este enlace"
 }
