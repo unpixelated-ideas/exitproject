@@ -38,7 +38,14 @@ export function Archive({ now }: { now: number | null }) {
 }
 
 
-type Question = { id: string; q: string; paragraphs: string[]; linkPage?: string; linkText?: string };
+type Question = {
+    id: string;
+    q: string;
+    paragraphs: string[];
+    sections?: { heading: string; paragraphs?: string[]; items?: string[] }[];
+    linkPage?: string;
+    linkText?: string;
+};
 
 function Faq() {
     const { t } = useTranslation();
@@ -48,7 +55,7 @@ function Faq() {
 }
 
 function FaqItem({ item, selected }: { item: Question; selected: string | null }) {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const details = useRef<HTMLDetailsElement>(null);
     const lang = i18n.resolvedLanguage;
     const [open, setOpen] = useState(false);
@@ -67,20 +74,15 @@ function FaqItem({ item, selected }: { item: Question; selected: string | null }
     return <details ref={details} className="faq-item" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary>{item.q}</summary>
         {open && <CopyLink key={lang} label={item.q} questionId={item.id} />}
-        {item.id === 'nominations' ? <div className="faq-answer">
-            {[
-                ['participationTitle', 'participation', 'incentives'],
-                ['eligibleTitle', 'eligibility', 'access', 'fees', 'examples'],
-                ['excludedTitle', 'excluded', 'other', 'private'],
-                ['selectionTitle', 'selection', 'limits', 'recognition'],
-            ].map(([heading, ...items]) => <section key={heading}>
-                <h3>{t('nomination.' + heading)}</h3>
-                <ul>{items.map(k => <li key={k}>{t('nomination.' + k)}</li>)}</ul>
-            </section>)}
-        </div> : <div className="faq-answer">
+        <div className="faq-answer">
             {item.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {item.sections?.map(({ heading, paragraphs, items }) => <section key={heading}>
+                <h3>{heading}</h3>
+                {paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                {items && <ul>{items.map(text => <li key={text}>{text}</li>)}</ul>}
+            </section>)}
             {item.linkPage && <p><a href={`#/${item.linkPage}?lang=${lang}`}>{item.linkText}</a></p>}
-        </div>}
+        </div>
     </details>;
 }
 

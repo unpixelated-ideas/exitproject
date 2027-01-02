@@ -136,6 +136,13 @@ main:has(.archive-directory){max-width:1800px}
 .informational-page details{padding:0;border-block-end:1px solid var(--border)}
 .informational-page summary{padding-block:18px;min-height:44px;cursor:pointer;font-weight:700;line-height:1.5}
 .informational-page .faq-answer{padding-block:0 20px}
+.informational-page .faq-answer>section{
+    margin-block-start:var(--space-5);
+    padding-block-start:var(--space-4);
+    border-block-start:1px solid var(--border);
+}
+.informational-page .faq-answer>section>h3{margin-block-end:var(--space-2)}
+.informational-page .faq-answer>section>ul{margin-block:0}
 html[lang="ko"] .informational-page{word-break:keep-all;line-break:strict}
 
 /* Shared preference menus */

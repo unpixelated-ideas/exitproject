@@ -1,4 +1,4 @@
-export const languages = [['en', 'English'], ['es', 'Español'], ['ru', 'Русский'], ['zh', '中文'], ['ko', '한국어'], ['jje', '제주어'], ['ht', 'Kreyòl'], ['yi', 'ייִדיש'], ['it', 'Italiano'], ['pt', 'Português'], ['bn', 'বাংলা'], ['pl', 'Polski'], ['ar', 'العربية'], ['ga', 'Gaeilge']];
+export const languages = [['en', 'English'], ['es', 'Español'], ['ru', 'Русский'], ['zh', '中文'], ['ko', '한국어'], ['jje', '제주어'], ['ht', 'Kreyòl'], ['yi', 'ייִדיש'], ['it', 'Italiano'], ['pt', 'Português'], ['bn', 'বাংলা'], ['pl', 'Polski'], ['ar', 'العربية'], ['ga', 'Gaeilge'], ['fr', 'Français'], ['ur', 'اردو']];
 
 export const availableLanguages = new Set(['en', 'es', 'ko']);
 
@@ -14,6 +14,8 @@ const comingSoon: Record<string, string> = {
     pl: 'Wkrótce',
     ar: 'قريبًا',
     ga: 'Ag teacht go luath',
+    fr: 'Bientôt disponible',
+    ur: 'جلد دستیاب ہوگی',
 };
 
 export const languageOptions = languages.map(([value, name]) => {

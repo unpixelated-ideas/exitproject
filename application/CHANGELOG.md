@@ -1,5 +1,12 @@
 # Update Log
 
+## v1: January 1, 2027
+
+- Voting is live! The Exit Project has begun!
+- Updated the FAQ and “But I’ve lived here my whole life…” pages.
+- Updated the list of languages planned for release.
+- Improved page load times on slower connections.
+
 ## v0.9.9: December 30, 2026
 
 - The feedback form now opens in your selected language.

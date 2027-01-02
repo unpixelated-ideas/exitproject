@@ -219,7 +219,7 @@
   "winning": "Exit numbering",
   "about": "About",
   "faq": "FAQ",
-  "lifelong": "But I’ve lived here my whole life…",
+  "lifelong": "“But I’ve lived here my whole life…”",
   "updates": "Update Log",
   "feedbackUrl": "https://forms.gle/fBdBqXHTko2JgYjH7",
   "feedback": "Feedback",
@@ -237,10 +237,13 @@
       "At the end of the year, we’ll bring the results together in a station-by-station proposal for the MTA. The Exit Project is a free, noncommercial civic initiative, independent of the MTA and other government agencies. The MTA will decide whether to adopt the proposal."
     ],
     "lifelong": [
-      "You’ve used the same station for years. You know which staircase puts you on the right corner without even looking up. But how would you describe that staircase to someone who’s never been there?",
-      "Imagine someone needs help at the foot of those stairs. Even if you know the neighborhood by heart, it can be hard to picture the cross streets from underground. With numbered exits, you could give the station name and say, “We’re at the bottom of the stairs at Exit 3.” That gives you and emergency responders a common point of reference.",
-      "Now think of your favorite neighborhood bakery. The owner could add a simple line to the shop’s website or a pickup confirmation. “Take Exit 3 and turn left. We’re the second storefront on the block.” A first-time customer could choose the right staircase before reaching the street.",
-      "Even lifelong New Yorkers sometimes get off at an unfamiliar stop. And when you’re the one giving directions to a friend, a new neighbor or a visitor, an exit number gives you a way to share what you’ve known for years."
+      "New Yorkers have been successfully navigating the subway for generations without numbered exits. The Exit Project does not seek to diminish that experience or suggest that the existing system is without merit.",
+      "However, even a lifetime of riding the subway does not necessarily translate into familiarity with every entrance and exit across the city. Moreover, knowing which exit to use and being able to communicate that information to someone else are two different things.",
+      "Numbered exits would provide a common point of reference for a variety of everyday situations, including arranging meeting places, giving directions, navigating unfamiliar stations, and directing customers to local businesses.",
+      "There are also important applications beyond everyday convenience. In an emergency, having a readily identifiable exit number could help riders and first responders communicate a precise location without first having to establish their geographical orientation.",
+      "Importantly, exit numbers would supplement existing street names and corner descriptions, not replace them. Riders who prefer the current signage could continue to rely on it just as they do today.",
+      "The merits of a public wayfinding system should not be measured solely by whether any individual rider needs it. They should be measured by how effectively it serves the public as a whole.",
+      "Whether someone has lived in New York for five days or five decades, everyone stands to benefit from a clearer, more consistent way of communicating locations throughout the subway system."
     ],
     "privacy": "No account is required. Drafts, preferences, a random browser identifier, retry identifiers, and receipts are stored in this browser. During open voting periods, submitted ballots are stored by the project’s Cloudflare service. Clearing browser data does not delete submitted ballots. Read the Privacy Policy for details.",
     "terms": "The Exit Project is an independent civic project. Proposed numbers do not change official station signage. The public voting terms and methodology will be established before launch.",
@@ -251,18 +254,62 @@
       "id": "why",
       "q": "Why do subway exits need numbers?",
       "paragraphs": [
-        "A single station can have exits on several blocks. “Meet me at Exit 3” can be easier to follow than a list of cross streets, especially when you’re still underground."
+        "A single station can have exits on several blocks. “Meet me at Exit 3” can be easier to follow than a list of cross streets, especially when you’re still underground.",
+        "Exit numbers would provide a common point of reference for riders, local businesses, MTA personnel, and emergency responders."
       ]
     },
     {
       "id": "lifelong",
-      "q": "I've lived in New York my whole life. Why would I need exit numbers?",
+      "q": "Is this primarily intended to help tourists and people who are new to New York?",
       "paragraphs": [
-        "Even at a station you know by heart, an exit number could help you tell emergency responders exactly which staircase you’re near.",
-        "Local businesses could also use exit numbers to help customers find them. A neighborhood café could put “Across the street from Exit 3” on its website or takeout menus."
+        "No. The proposal is intended to benefit anyone who uses the subway, regardless of whether they have lived in New York for five days or five decades.",
+        "Knowing a neighborhood well and having a convenient way to communicate a precise location are two different things. Even at a station you know by heart, exit numbers could make it easier to arrange meeting points, give directions, and communicate your location to others.",
+        "Local businesses could also use exit numbers to help customers find them. A neighborhood café could put “Across the street from Exit 3” on its website or takeout menus, in addition to the nearest intersection."
       ],
       "linkPage": "lifelong",
-      "linkText": "Read more: But I've lived here my whole life…"
+      "linkText": "Read more: \"But I've lived here my whole life…\""
+    },
+    {
+      "id": "street-grid",
+      "q": "Isn't New York's street grid already easy to navigate?",
+      "paragraphs": [
+        "New York's street grids and street naming conventions are valuable navigational assets, and exit numbering is intended to complement them.",
+        "However, street layouts vary considerably across the five boroughs. Not all subway stations are located along regular street grids, and even in neighborhoods with predictable street layouts, underground station configurations do not always correspond neatly to the streets above.",
+        "Exit numbers would provide an additional point of reference without diminishing the usefulness of the city's existing street names, numbered streets, avenues, or neighborhood landmarks."
+      ]
+    },
+    {
+      "id": "other-cities",
+      "q": "Why should New York adopt something just because other cities do it?",
+      "paragraphs": [
+        "It shouldn't. New York has its own history, geography, transit infrastructure, and wayfinding conventions.",
+        "While other transit systems demonstrate how exit numbering can work in practice, the Exit Project seeks to develop a proposal specifically suited to New York. Public participation is central to that effort because the people who use the subway are in a position to help shape how it works."
+      ]
+    },
+    {
+      "id": "street-signs",
+      "q": "Would exit numbers replace existing exit labels?",
+      "paragraphs": [
+        "No. Exit numbers are intended to supplement existing exit labels that identify streets, intersections, street corners, landmarks, and other geographical features, not replace them.",
+        "While these labels provide valuable geographical context, they sometimes require riders to determine their orientation while still underground. Exit numbers provide a simple, station-specific reference with less dependence on language or neighborhood familiarity.",
+        "This is useful not only for everyday navigation, giving directions, and arranging meeting points, but also in emergencies, when the ability to quickly and accurately communicate one's location could save lives."
+      ]
+    },
+    {
+      "id": "memorization",
+      "q": "Would I have to memorize exit numbers?",
+      "paragraphs": [
+        "No. Riders who prefer to navigate using street names, landmarks, or their existing knowledge of a station could continue doing so exactly as they do today.",
+        "Exit numbers would simply be available whenever they are useful, much like other information already displayed on subway signage."
+      ]
+    },
+    {
+      "id": "internal-numbering",
+      "q": "Doesn’t the MTA already have an internal numbering system?",
+      "paragraphs": [
+        "Yes. However, the MTA’s existing alphanumeric identifiers were designed for internal operations and are not consistently displayed for public wayfinding.",
+        "The introduction of public-facing exit numbers could also present an opportunity to develop a unified system that serves riders, MTA personnel, and emergency responders alike. A common, easily understood way of identifying entrances and exits could benefit everyone who uses or operates the subway."
+      ]
     },
     {
       "id": "numbers",
@@ -270,6 +317,22 @@
       "paragraphs": [
         "Some station complexes have more than 26 entrances and exits. After Z, we’d need labels like AA and AB. With numbers, we can just keep counting.",
         "Numbers are generally more recognizable across different languages than labels based on the English alphabet. That's particularly useful in a city as linguistically diverse as New York."
+      ]
+    },
+    {
+      "id": "priorities",
+      "q": "Doesn’t the MTA have more important problems to address?",
+      "paragraphs": [
+        "The subway faces significant challenges involving reliability, accessibility, safety, and infrastructure. The Exit Project does not suggest that exit numbering should take precedence over any of these.",
+        "Improving wayfinding is not inherently incompatible with addressing those challenges. Exit numbering could potentially be introduced gradually as existing signage is replaced, stations are renovated, or wayfinding systems are updated."
+      ]
+    },
+    {
+      "id": "implementation-cost",
+      "q": "Would implementing exit numbers be expensive?",
+      "paragraphs": [
+        "Any systemwide signage change would involve costs, including planning, installation, and updates to digital resources.",
+        "One possible approach would be to incorporate exit numbers into existing signage replacement and station renovation programs rather than replacing every sign at once. The Exit Project does not prescribe a particular implementation schedule or budget, which would ultimately be determined by the MTA."
       ]
     },
     {
@@ -293,6 +356,14 @@
       "paragraphs": [
         "Stations connected by an out-of-station transfer are treated separately. Even when that transfer is free, passengers must leave the fare-controlled area to travel between the stations.",
         "That means each station can have its own numbering system. For example, you might leave one station through Exit 1 and enter the next station through its own Exit 1."
+      ]
+    },
+    {
+      "id": "why-vote",
+      "q": "Why is the public voting on exit numbers rather than using a standardized numbering convention?",
+      "paragraphs": [
+        "New Yorkers have extensive firsthand knowledge of their subway stations and the neighborhoods they serve. The voting process provides an opportunity to incorporate that knowledge into a systemwide proposal.",
+        "The results are recommendations rather than binding design specifications. Should the MTA pursue exit numbering, it could evaluate those recommendations alongside its own operational, accessibility, and wayfinding requirements."
       ]
     },
     {
@@ -320,7 +391,51 @@
     {
       "id": "nominations",
       "q": "How do local establishment nominations work?",
-      "paragraphs": []
+      "paragraphs": [
+        "Subway stations are an integral part of the neighborhoods they serve. The Exit Project offers participants an opportunity to recognize local establishments that contribute to the character of those neighborhoods while illustrating how exit numbers could help people navigate between subway stations and nearby destinations.",
+        "Participation is entirely optional and does not affect the outcome of exit numbering votes."
+      ],
+      "sections": [
+        {
+          "heading": "How to nominate an establishment",
+          "items": [
+            "Each participant may nominate one local establishment per station or station complex.",
+            "Establishments are welcome to nominate themselves and encourage their customers to participate.",
+            "Offering payments or other incentives in exchange for nominations is prohibited."
+          ]
+        },
+        {
+          "heading": "Which establishments qualify?",
+          "paragraphs": [
+            "An establishment must be open to the general public, located within a five-minute walk of a station exit, and operating at a regular location at the time of recognition. Food trucks that operate at a consistent location are also eligible.",
+            "Eligible establishments include independent shops, restaurants, cafés, pubs, salons, NYC-based local chains, libraries, museums, galleries, theaters, and other publicly accessible neighborhood destinations.",
+            "Establishments may require purchases, admission fees, or reservations. Bars with lawful age restrictions are also eligible."
+          ]
+        },
+        {
+          "heading": "Which establishments are ineligible?",
+          "items": [
+            "National and international chains, including franchises.",
+            "Houses of worship, cannabis dispensaries, and adult entertainment venues.",
+            "Private residences and online-only businesses.",
+            "Establishments whose access is restricted to members, employees, residents, or individuals affiliated with a particular institution."
+          ]
+        },
+        {
+          "heading": "How are establishments selected?",
+          "paragraphs": [
+            "The Exit Project makes the final selections based on nominations, walking distance, and neighborhood significance. The number of nominations an establishment receives is a consideration, but not the sole determining factor.",
+            "A single nomination is sufficient for consideration. Each exit may be associated with one establishment or none, and each establishment location may be associated with only one exit."
+          ]
+        },
+        {
+          "heading": "What does recognition mean?",
+          "paragraphs": [
+            "Recognition is intended to celebrate local establishments and their relationship to the neighborhoods served by the subway. It is not a paid advertising or sponsorship opportunity, nor does it constitute a proposal to rename subway exits after businesses.",
+            "Recognition does not imply endorsement of the Exit Project by the establishment, or endorsement of the establishment by the MTA."
+          ]
+        }
+      ]
     },
     {
       "id": "results",
@@ -329,6 +444,15 @@
         "After each ballot closes, we count how many voters chose each number for each exit. We assign the most popular pairing that still lets every remaining exit get a different number chosen by at least one voter. We keep that assignment and repeat.",
         "Ties favor the northernmost exit, then the easternmost, then the lower number. If there’s still a tie, we use the exit ID. Nominations don’t affect the count.",
         "You can find finalized results on each station’s page under Stations. Voting ends at midnight as January 3, 2028 begins in New York. We plan to present the station-by-station proposal to the MTA."
+      ]
+    },
+    {
+      "id": "using-proposed-numbers",
+      "q": "Can I use the proposed exit numbers when giving directions today?",
+      "paragraphs": [
+        "Of course! Anyone is welcome to reference the exit numbers selected through the Exit Project when giving directions, arranging meeting points, or describing locations.",
+        "However, these numbers are unofficial and will not necessarily appear on station signage, maps, or navigation apps. When using them, keep in mind that others may not be familiar with the Exit Project.",
+        "When communicating with emergency services, continue to rely on official station signage and established location descriptions."
       ]
     },
     {
@@ -409,6 +533,12 @@
     "complexIds": "Complexes:"
   },
   "updateNotes": {
+    "v1": [
+      "Voting is live! The Exit Project has begun!",
+      "Updated the FAQ and “But I’ve lived here my whole life…” pages.",
+      "Updated the list of languages planned for release.",
+      "Improved page load times on slower connections."
+    ],
     "v0_9_9": [
       "The feedback form now opens in your selected language.",
       "You can now share a direct link to any question in the FAQ.",

@@ -219,7 +219,7 @@
   "winning": "Numeración de salidas",
   "about": "Acerca del proyecto",
   "faq": "Preguntas frecuentes",
-  "lifelong": "Pero si he vivido aquí toda mi vida…",
+  "lifelong": "«Pero si he vivido aquí toda mi vida…»",
   "updates": "Registro de cambios",
   "feedbackUrl": "https://forms.gle/1XEHxggnUedeAVUH6",
   "feedback": "Comentarios",
@@ -237,10 +237,13 @@
       "Al final del año, reuniremos los resultados en una propuesta para la MTA con la numeración de cada estación. The Exit Project es una iniciativa cívica gratuita y sin fines comerciales, independiente de la MTA y de otras agencias gubernamentales. La MTA decidirá si adopta la propuesta."
     ],
     "lifelong": [
-      "Llevas años usando la misma estación. Sin siquiera levantar la vista, sabes qué escalera te deja en la esquina que buscas. Pero ¿cómo le explicarías a alguien que nunca ha estado allí cuál es esa escalera?",
-      "Imagina que alguien necesita ayuda al pie de esa escalera. Aunque conozcas el barrio como la palma de tu mano, bajo tierra puede costarte recordar qué calles se cruzan arriba. Si las salidas tuvieran número, podrías dar el nombre de la estación y decir «Estamos al pie de la escalera de la salida 3». Así, tú y los equipos de emergencia tendrían un punto de referencia en común.",
-      "Piensa ahora en tu panadería favorita del barrio. Quien la atiende podría incluir estas indicaciones en la página web o en la confirmación de un pedido para recoger en el local. «Toma la salida 3 y gira a la izquierda. Somos el segundo local de la cuadra». Así, quienes vayan por primera vez podrían elegir la escalera correcta antes de salir a la calle.",
-      "Hasta quienes llevan toda la vida en Nueva York se bajan a veces en una estación desconocida. Y cuando te toque orientar a un amigo, a alguien que acaba de mudarse al barrio o a un visitante, un número de salida te ayudará a compartir lo que sabes desde hace años."
+      "Durante generaciones, los neoyorquinos se han orientado en el metro sin necesidad de numerar las salidas. The Exit Project no pretende restarle valor a esa experiencia ni sugerir que el sistema actual carezca de ventajas.",
+      "Sin embargo, haber viajado en metro toda la vida no significa conocer todas las entradas y salidas de la ciudad. Además, saber qué salida tomar y poder explicárselo a otra persona son dos cosas distintas.",
+      "Las salidas numeradas ofrecerían un punto de referencia común en situaciones cotidianas, como acordar dónde encontrarse, dar indicaciones, orientarse en estaciones desconocidas o ayudar a los clientes a llegar a los comercios del barrio.",
+      "Su utilidad va más allá de la comodidad cotidiana. En una emergencia, un número de salida fácil de identificar podría ayudar a los pasajeros y a los equipos de emergencia a comunicar una ubicación precisa sin tener que averiguar primero hacia dónde están orientados.",
+      "Los números de salida complementarían los nombres de las calles y las indicaciones de las esquinas. Quienes prefieran los letreros actuales podrían seguir guiándose por ellos como hasta ahora.",
+      "El valor de un sistema de orientación para el público no debería medirse solo por si un pasajero en particular lo necesita, sino por lo bien que sirve al conjunto de la población.",
+      "Ya sea que alguien lleve cinco días o cinco décadas en Nueva York, todos podemos beneficiarnos de una forma más clara y uniforme de indicar ubicaciones en toda la red de metro."
     ],
     "privacy": "No se requiere una cuenta. Los borradores, las preferencias, un identificador aleatorio del navegador, los identificadores para reintentos y los comprobantes se guardan en este navegador. Durante los períodos de votación abiertos, el servicio del proyecto en Cloudflare guarda las papeletas enviadas. Borrar los datos del navegador no elimina las papeletas enviadas. Consulta la Política de privacidad para más detalles.",
     "terms": "The Exit Project es un proyecto cívico independiente. Los números propuestos no modifican la señalización oficial de las estaciones. Los términos y el método de votación pública se establecerán antes del lanzamiento.",
@@ -251,18 +254,62 @@
       "id": "why",
       "q": "¿Por qué numerar las salidas del metro?",
       "paragraphs": [
-        "Una estación puede tener salidas en varias cuadras. Puede ser más fácil seguir una indicación como «Nos vemos en la salida 3» que recordar varios cruces de calles, sobre todo si aún estás bajo tierra."
+        "Una estación puede tener salidas en varias cuadras. Puede ser más fácil seguir una indicación como «Nos vemos en la salida 3» que recordar varios cruces de calles, sobre todo si aún estás bajo tierra.",
+        "Los números de salida ofrecerían un punto de referencia común para los pasajeros, los comercios locales, el personal de la MTA y los equipos de emergencia."
       ]
     },
     {
       "id": "lifelong",
-      "q": "He vivido en Nueva York toda mi vida. ¿Para qué me sirven los números de salida?",
+      "q": "¿Está pensado principalmente para turistas y personas recién llegadas a Nueva York?",
       "paragraphs": [
-        "Incluso en una estación que conoces de memoria, el número de salida podría ayudarte a indicar a los equipos de emergencia junto a qué escalera estás.",
-        "Los negocios del barrio también podrían usar los números de salida para que sus clientes los encuentren más fácilmente. Una cafetería podría poner «Frente a la salida 3, al otro lado de la calle» en su sitio web o en el menú para llevar."
+        "No. La propuesta busca beneficiar a todas las personas que usan el metro, lleven cinco días o cinco décadas en Nueva York.",
+        "Conocer bien un barrio y poder comunicar una ubicación precisa son dos cosas distintas. Incluso en una estación que conoces de memoria, los números podrían facilitar acordar un punto de encuentro, dar indicaciones y decirles a otras personas dónde estás.",
+        "Los comercios locales también podrían usar los números para que sus clientes los encuentren. Una cafetería del barrio podría poner «Frente a la salida 3» en su sitio web o en sus menús para llevar, además de indicar el cruce más cercano."
       ],
       "linkPage": "lifelong",
-      "linkText": "Leer más: Pero si he vivido aquí toda mi vida…"
+      "linkText": "Más información: «Pero si he vivido aquí toda mi vida…»"
+    },
+    {
+      "id": "street-grid",
+      "q": "¿No es ya fácil orientarse con la cuadrícula de calles de Nueva York?",
+      "paragraphs": [
+        "Las cuadrículas y los nombres de las calles de Nueva York ayudan a orientarse. Los números de salida complementarían esas referencias.",
+        "El trazado de las calles varía mucho entre los cinco distritos. Algunas estaciones quedan fuera de las cuadrículas regulares. Incluso en barrios con un trazado predecible, la distribución de una estación subterránea no siempre coincide con las calles de la superficie.",
+        "Los números de salida darían una referencia adicional sin reducir la utilidad de los nombres de calles, las calles numeradas, las avenidas ni los puntos de referencia del barrio."
+      ]
+    },
+    {
+      "id": "other-cities",
+      "q": "¿Por qué debería Nueva York adoptar algo solo porque otras ciudades lo hacen?",
+      "paragraphs": [
+        "No tendría por qué hacerlo. Nueva York tiene su propia historia, geografía, infraestructura de transporte y formas de orientar a los pasajeros.",
+        "Otros sistemas muestran cómo funciona la numeración en la práctica. The Exit Project busca una propuesta adaptada a Nueva York. La participación pública es fundamental porque quienes usan el metro pueden ayudar a definir cómo funcionaría."
+      ]
+    },
+    {
+      "id": "street-signs",
+      "q": "¿Los números reemplazarían las indicaciones actuales de las salidas?",
+      "paragraphs": [
+        "No. Los números complementarían los letreros que identifican calles, cruces, esquinas, puntos de referencia y otros elementos geográficos.",
+        "Los letreros ayudan a ubicarse, pero a veces exigen saber en qué dirección se está mirando antes de salir a la calle. Los números darían una referencia sencilla y propia de cada estación, con menos dependencia del idioma o del conocimiento del barrio.",
+        "Esto ayuda a orientarse, dar indicaciones y acordar un punto de encuentro. En una emergencia, comunicar la ubicación con rapidez y precisión podría salvar vidas."
+      ]
+    },
+    {
+      "id": "memorization",
+      "q": "¿Tendría que memorizar los números de salida?",
+      "paragraphs": [
+        "No. Quienes prefieran guiarse por nombres de calles, puntos de referencia o por lo que ya conocen de la estación podrían seguir haciéndolo como hasta ahora.",
+        "Los números estarían disponibles cuando resulten útiles, como la demás información que ya aparece en los letreros del metro."
+      ]
+    },
+    {
+      "id": "internal-numbering",
+      "q": "¿No tiene ya la MTA un sistema interno de numeración?",
+      "paragraphs": [
+        "Sí. Los códigos alfanuméricos de la MTA se diseñaron para operaciones internas y no se muestran de manera uniforme para orientar al público.",
+        "Los números de salida visibles para el público podrían ser una oportunidad para crear un sistema común para los pasajeros, el personal de la MTA y los equipos de emergencia. Una forma clara de identificar las entradas y salidas podría beneficiar a quienes usan y operan el metro."
+      ]
     },
     {
       "id": "numbers",
@@ -270,6 +317,22 @@
       "paragraphs": [
         "Algunos complejos tienen más de 26 entradas y salidas. Después de la Z harían falta combinaciones como AA y AB. Con números basta con seguir contando.",
         "Por lo general, los números se reconocen con más facilidad en distintos idiomas que las etiquetas basadas en el alfabeto inglés. Eso es especialmente útil en una ciudad tan diversa como Nueva York."
+      ]
+    },
+    {
+      "id": "priorities",
+      "q": "¿No tiene la MTA problemas más importantes que resolver?",
+      "paragraphs": [
+        "El metro enfrenta retos importantes de fiabilidad, accesibilidad, seguridad e infraestructura. The Exit Project no propone dar prioridad a la numeración de salidas sobre ninguno de ellos.",
+        "Mejorar la orientación puede hacerse a la vez que se atienden esos retos. Los números podrían incorporarse gradualmente al sustituir letreros, renovar estaciones o actualizar los sistemas de orientación."
+      ]
+    },
+    {
+      "id": "implementation-cost",
+      "q": "¿Sería caro numerar las salidas?",
+      "paragraphs": [
+        "Cualquier cambio de señalización en toda la red tendría costos de planificación, instalación y actualización de recursos digitales.",
+        "Una opción sería incorporar los números a los programas existentes de sustitución de letreros y renovación de estaciones, sin cambiar todos los letreros de golpe. La MTA determinaría el calendario y el presupuesto."
       ]
     },
     {
@@ -293,6 +356,14 @@
       "paragraphs": [
         "Las estaciones conectadas por transbordos fuera de la zona de pago se tratan por separado. Aunque el transbordo sea gratuito, hay que salir de esa zona para cambiar de estación.",
         "Cada estación puede tener su propia numeración. Por ejemplo, puedes salir de una estación por la salida 1 y entrar a la siguiente por su propio acceso 1."
+      ]
+    },
+    {
+      "id": "why-vote",
+      "q": "¿Por qué se vota sobre los números de salida en vez de aplicar una convención uniforme?",
+      "paragraphs": [
+        "Los neoyorquinos conocen de primera mano sus estaciones de metro y los barrios a los que sirven. La votación permite incorporar ese conocimiento a una propuesta para toda la red.",
+        "Los resultados son recomendaciones. Si la MTA decide numerar las salidas, podría valorarlas junto con sus propios requisitos operativos, de accesibilidad y de orientación."
       ]
     },
     {
@@ -320,7 +391,51 @@
     {
       "id": "nominations",
       "q": "¿Cómo funcionan las nominaciones de establecimientos locales?",
-      "paragraphs": []
+      "paragraphs": [
+        "Las estaciones de metro son parte de los barrios a los que sirven. The Exit Project permite reconocer a los establecimientos que contribuyen al carácter de esos barrios y mostrar cómo los números de salida podrían ayudar a llegar de la estación a destinos cercanos.",
+        "Participar es totalmente opcional y no afecta el resultado de la votación sobre los números de salida."
+      ],
+      "sections": [
+        {
+          "heading": "Cómo nominar un establecimiento",
+          "items": [
+            "Cada participante puede nominar un establecimiento local por estación o complejo de estaciones.",
+            "Los establecimientos pueden nominarse a sí mismos e invitar a sus clientes a participar.",
+            "Se prohíbe ofrecer pagos u otros incentivos a cambio de nominaciones."
+          ]
+        },
+        {
+          "heading": "¿Qué establecimientos reúnen los requisitos?",
+          "paragraphs": [
+            "El establecimiento debe estar abierto al público general, quedar a cinco minutos a pie como máximo de una salida y operar en un lugar habitual al momento del reconocimiento. También pueden participar los camiones de comida que operan en un lugar fijo.",
+            "Pueden participar tiendas independientes, restaurantes, cafeterías, pubs, salones, cadenas locales con sede en Nueva York, bibliotecas, museos, galerías, teatros y otros destinos del barrio abiertos al público.",
+            "Se permiten requisitos de compra, pago de entrada o reserva. También pueden participar bares que aplican restricciones legales de edad."
+          ]
+        },
+        {
+          "heading": "¿Qué establecimientos quedan excluidos?",
+          "items": [
+            "Cadenas nacionales e internacionales, incluidas las franquicias.",
+            "Lugares de culto, dispensarios de cannabis y locales de entretenimiento para adultos.",
+            "Viviendas privadas y negocios que solo operan en internet.",
+            "Establecimientos reservados a socios, empleados, residentes o personas vinculadas a una institución en particular."
+          ]
+        },
+        {
+          "heading": "¿Cómo se eligen los establecimientos?",
+          "paragraphs": [
+            "The Exit Project toma la decisión final teniendo en cuenta las nominaciones, la distancia a pie y la importancia del establecimiento para el barrio. La cantidad de nominaciones es uno de los criterios de selección.",
+            "Una nominación basta para que se considere el establecimiento. Cada salida puede asociarse con un establecimiento o con ninguno, y cada local puede asociarse con una sola salida."
+          ]
+        },
+        {
+          "heading": "¿Qué significa recibir un reconocimiento?",
+          "paragraphs": [
+            "El reconocimiento celebra a los establecimientos locales y su relación con los barrios a los que sirve el metro. No supone publicidad pagada, patrocinio ni una propuesta para dar a las salidas el nombre de un negocio.",
+            "El reconocimiento no implica que el establecimiento respalde The Exit Project ni que la MTA respalde al establecimiento."
+          ]
+        }
+      ]
     },
     {
       "id": "results",
@@ -329,6 +444,15 @@
         "Al cerrar cada votación, contamos cuántas personas eligieron cada número para cada salida. Asignamos la combinación más votada que permita dar a cada salida restante un número distinto que alguien haya elegido para ella. Mantenemos esa asignación y repetimos el proceso.",
         "En caso de empate, tiene prioridad la salida más al norte, luego la más al este y después el número menor. Si persiste el empate, usamos el identificador de la salida. Las nominaciones no afectan el recuento.",
         "Puedes consultar los resultados definitivos en la página de cada estación en Estaciones. La votación termina a las 00:00 del 3 de enero de 2028, hora de Nueva York. Tenemos previsto presentar a la MTA una propuesta para cada estación."
+      ]
+    },
+    {
+      "id": "using-proposed-numbers",
+      "q": "¿Puedo usar hoy los números propuestos para dar indicaciones?",
+      "paragraphs": [
+        "¡Claro! Cualquiera puede usar los números elegidos en The Exit Project para dar indicaciones, acordar dónde encontrarse o describir un lugar.",
+        "Son números extraoficiales y es posible que no aparezcan en letreros, mapas ni aplicaciones. Ten presente que otras personas quizá no conozcan el proyecto.",
+        "Al comunicarte con los servicios de emergencia, sigue usando los letreros oficiales y las descripciones habituales de la ubicación."
       ]
     },
     {
@@ -409,6 +533,12 @@
     "complexIds": "Complejos:"
   },
   "updateNotes": {
+    "v1": [
+      "¡Ya puedes votar! ¡The Exit Project ha comenzado!",
+      "Actualizamos las páginas de Preguntas frecuentes y «Pero si he vivido aquí toda mi vida…».",
+      "Actualizamos la lista de idiomas previstos para el lanzamiento.",
+      "Mejoramos los tiempos de carga de las páginas en conexiones más lentas."
+    ],
     "v0_9_9": [
       "El formulario de comentarios ahora se abre en el idioma que elegiste.",
       "Ahora puedes compartir un enlace directo a cualquier pregunta de la sección de Preguntas frecuentes.",
